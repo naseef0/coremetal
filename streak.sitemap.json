@@ -9,7 +9,26 @@
       "rootLayout": "MainLayout",
       "widgets": [
         { "id": "PageHead", "type": "PageHead" },
-        { "id": "HomeIntro", "type": "HomeIntro" }
+        { "id": "TopBar", "type": "TopBar" },
+        { "id": "SiteHeader", "type": "SiteHeader" },
+        { "id": "Hero", "type": "Hero" },
+        { "id": "Figures", "type": "Figures" },
+        { "id": "LogoStrip", "type": "LogoStrip" },
+        { "id": "CategoryList", "type": "CategoryList" },
+        { "id": "ProductTabs", "type": "ProductTabs" },
+        { "id": "Exports", "type": "TextWithPicture" },
+        { "id": "Reasons", "type": "Reasons" },
+        { "id": "CertificateList", "type": "CertificateList" },
+        { "id": "IndustryList", "type": "IndustryList" },
+        { "id": "CustomSizes", "type": "TextWithPicture" },
+        { "id": "Stockyards", "type": "TextWithPicture" },
+        { "id": "ArticleList", "type": "ArticleList" },
+        { "id": "FaqList", "type": "FaqList" },
+        { "id": "QuoteForm", "type": "QuoteForm" },
+        { "id": "TextBlock", "type": "TextBlock" },
+        { "id": "SiteFooter", "type": "SiteFooter" },
+        { "id": "WhatsAppFloat", "type": "WhatsAppFloat" },
+        { "id": "CookieChoice", "type": "CookieChoice" }
       ]
     }
   }
