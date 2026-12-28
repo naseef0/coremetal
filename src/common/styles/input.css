@@ -1,1 +1,161 @@
 @import "tailwindcss";
+
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/fonts/archivo-latin-400-800.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@theme {
+  --font-sans: "Archivo", Arial, sans-serif;
+
+  --color-brand: #034ea1;
+  --color-brand-deep: #023c7d;
+  --color-graphite: #1e252b;
+  --color-graphite-soft: #343d45;
+  --color-steel: #56626d;
+  --color-line: #cfd6dc;
+  --color-mist: #edf0f2;
+
+  --breakpoint-nav: 70rem;
+
+  --text-display: clamp(2rem, 0.95rem + 5.4vw, 4.25rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.03em;
+  --text-title: clamp(2.125rem, 1.6rem + 1.9vw, 3.25rem);
+  --text-title--line-height: 1.06;
+  --text-title--letter-spacing: -0.025em;
+  --text-heading: clamp(1.75rem, 1.5rem + 0.9vw, 2.375rem);
+  --text-heading--line-height: 1.12;
+  --text-heading--letter-spacing: -0.02em;
+  --text-sub: clamp(1.25rem, 1.18rem + 0.3vw, 1.5rem);
+  --text-sub--line-height: 1.2;
+  --text-sub--letter-spacing: -0.01em;
+  --text-lead: clamp(1.125rem, 1.08rem + 0.2vw, 1.25rem);
+  --text-lead--line-height: 1.45;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.55;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.4;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 6rem;
+    -webkit-tap-highlight-color: rgb(3 78 161 / 0.15);
+  }
+  body {
+    background: #fff;
+    color: var(--color-graphite);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    /* The space of Archivo is narrow. */
+    word-spacing: 0.06em;
+  }
+  h1, h2, h3 { text-wrap: balance; font-weight: 700; word-spacing: 0.08em; }
+  p, li, dd { text-wrap: pretty; }
+  a, button, summary, input, select, textarea { touch-action: manipulation; }
+  button, summary { cursor: pointer; }
+  summary { list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  :focus-visible { outline: 3px solid var(--color-brand); outline-offset: 3px; }
+  .on-dark :focus-visible { outline-color: #fff; }
+  [hidden] { display: none !important; }
+}
+
+@layer components {
+  .wrap { margin-inline: auto; width: 100%; max-width: 95rem; padding-inline: 1.25rem; }
+  @media (width >= 48rem) { .wrap { padding-inline: 2.5rem; } }
+  @media (width >= 80rem) { .wrap { padding-inline: 4rem; } }
+
+  .btn {
+    display: inline-flex; min-height: 3rem; align-items: center; justify-content: center; gap: 0.625rem;
+    border: 2px solid transparent; border-radius: 2px; padding: 0.625rem 1.375rem;
+    font-size: 1rem; font-weight: 600; line-height: 1.2; text-align: center; white-space: nowrap;
+    transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+  }
+  .btn-main { background: var(--color-brand); color: #fff; }
+  .btn-main:hover { background: var(--color-brand-deep); }
+  .btn-quiet { border-color: currentColor; color: var(--color-brand); }
+  .btn-quiet:hover { background: var(--color-brand); border-color: var(--color-brand); color: #fff; }
+  .on-dark .btn-quiet { color: #fff; }
+  .on-dark .btn-quiet:hover { background: #fff; border-color: #fff; color: var(--color-graphite); }
+
+  .arrow-link {
+    display: inline-flex; min-height: 1.75rem; align-items: center; gap: 0.5rem;
+    color: var(--color-brand); font-size: 1rem; font-weight: 600; text-underline-offset: 0.3em;
+  }
+  .arrow-link:hover, .tile:hover .arrow-link { text-decoration: underline; text-decoration-thickness: 2px; }
+  .on-dark .arrow-link { color: #fff; }
+
+  /* The whole tile leads to the target of its one link. */
+  .tile { position: relative; }
+  .tile .arrow-link::after { content: ""; position: absolute; inset: 0; }
+
+  /* Main menu: opens on hover and with the keyboard without a script. data-closed on the item keeps it shut, for Escape. */
+  .menu-panel { visibility: hidden; opacity: 0; transition: opacity 0.12s, visibility 0.12s; }
+  .menu-item:is(:hover, :focus-within, [data-open]):not([data-closed]) > .menu-panel { visibility: visible; opacity: 1; }
+  .menu-item > a::after {
+    content: ""; position: absolute; inset-inline: 0.75rem; bottom: 0; height: 3px; background: var(--color-brand);
+    transform: scaleX(0); transition: transform 0.15s;
+  }
+  .menu-item:is(:hover, :focus-within) > a::after { transform: scaleX(1); }
+
+  /* data-scrolled on the header makes it a little lower. */
+  .header-row { height: 4rem; transition: height 0.15s; }
+  @media (width >= 70rem) { .header-row { height: 5rem; } }
+  [data-scrolled] .header-row { height: 3.5rem; }
+  /* What the row loses, the space below it gets, so the page does not move. */
+  #site-header { transition: margin-bottom 0.15s; }
+  #site-header[data-scrolled] { margin-bottom: 0.5rem; }
+  @media (width >= 70rem) { #site-header[data-scrolled] { margin-bottom: 1.5rem; } }
+
+  /* Phone menu: a native popover, so it opens, closes and answers Escape without a script. */
+  .phone-menu {
+    position: fixed; inset: 0 auto 0 0; margin: 0; border: 0; padding: 0;
+    width: min(24rem, 88vw); height: 100dvh; max-height: none; overscroll-behavior: contain;
+    background: #fff; color: var(--color-graphite); transform: translateX(-100%);
+    transition: transform 0.22s ease-out, display 0.22s allow-discrete, overlay 0.22s allow-discrete;
+  }
+  .phone-menu:popover-open { display: flex; flex-direction: column; transform: none; }
+  @starting-style { .phone-menu:popover-open { transform: translateX(-100%); } }
+  .phone-menu::backdrop { background: rgb(30 37 43 / 0.6); }
+
+  details[open] > summary .plus-bar { transform: scaleY(0); }
+  .plus-bar { transform-box: fill-box; transform-origin: center; transition: transform 0.15s; }
+
+  .strip { display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: var(--color-steel) transparent; }
+  .strip > * { flex: none; scroll-snap-align: start; }
+
+  .field {
+    width: 100%; min-height: 3rem; border: 1px solid #7b8792; border-radius: 2px; background: #fff;
+    padding: 0.625rem 0.875rem; color: var(--color-graphite); font-size: 1rem;
+  }
+  .field:focus-visible { border-color: var(--color-brand); outline-width: 2px; outline-offset: 0; }
+  .field[aria-invalid="true"] { border: 2px solid var(--color-graphite); }
+  select.field {
+    appearance: none; padding-inline-end: 2.75rem;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%231e252b' stroke-width='2'%3E%3Cpath d='m1 1 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 1rem center;
+  }
+  input[type="file"].field { padding: 0.5rem; }
+  input[type="file"].field::file-selector-button {
+    margin-inline-end: 0.875rem; border: 0; border-radius: 2px; background: var(--color-mist);
+    padding: 0.375rem 0.875rem; color: var(--color-graphite); font-weight: 600; cursor: pointer;
+  }
+
+  /* Client logos: moves only when the visitor allows motion, and stops when pointed at. */
+  .logo-track { display: flex; width: max-content; }
+  @media (prefers-reduced-motion: no-preference) {
+    .logo-track { animation: logos 40s linear infinite; }
+    .logo-strip:is(:hover, :focus-within) .logo-track { animation-play-state: paused; }
+  }
+  @keyframes logos { to { transform: translateX(-50%); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after, ::backdrop { transition-duration: 0.01ms !important; }
+  }
+}

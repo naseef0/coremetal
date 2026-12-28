@@ -1,0 +1,13 @@
+source_row,col_1,col_2,col_3,col_4,col_5
+1,GA4 tracking plan: phone clicks and quote clicks are the two main ones
+3,Event name,Fires when,Where,Details to send,Key event?
+4,phone_click,A visitor taps or clicks a phone number (tel: link),"Top bar, footer, Contact Us, FAQs, mobile menu","page, placement",Yes
+5,quote_click,"A visitor clicks 'Get a Quote', 'Send Your List' or 'Send Your BOQ'","Header, hero, page bands, mobile menu","page, placement, button text",Yes
+6,quote_form_submit,A quote form is sent successfully (thank-you state shown),"Homepage, Services and Contact Us forms","page, form name",Yes
+7,whatsapp_click,A visitor opens WhatsApp from any button except the Enquiry Cart send button,"Top bar, floating icon, product pages, bands","page, placement, product",Yes
+8,enquiry_submit,An enquiry cart is sent,Enquiry Cart and sticky bar,"method (whatsapp / email), number of items",Yes
+9,add_to_enquiry,A product is added to the enquiry,Product cards and product pages,"product, category",No
+10,email_click,A visitor clicks an email address,"Footer, Contact Us, FAQs","page, placement",No
+11,file_download,A PDF is downloaded,"Product list, certificates, data sheets",file name,No (GA4 can record this automatically)
+12,NOTE,"The live site already contains Google tag or Analytics code. Find out who owns that account before setting up a new one, so past data is kept.",,,
+13,NOTE,"Don't send names, phone numbers, emails or message text to GA4. Load GA4 only after the visitor accepts analytics cookies.",,,

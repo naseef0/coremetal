@@ -1,0 +1,284 @@
+page,section,field,content,link,behaviour,source_row
+/,Page SEO,url,https://coremetal.net/,,Page address,2
+/,Page SEO,meta title,Structural Steel Supplier in the UAE | Core Metal,,,3
+/,Page SEO,meta description,"Structural steel stockist in Sharjah and Jebel Ali. Beams, hollow sections, plates, pipes, GI, stainless steel and aluminium for UAE projects. Get a quote.",,,4
+/ (hidden),Page SEO,primary keyword,structural steel supplier in uae,,Planning only: not page text,5
+/ (hidden),Page SEO,secondary keyword 1,steel stockist in uae,,Planning only: not page text,6
+/ (hidden),Page SEO,secondary keyword 2,hollow sections supplier uae,,Planning only: not page text,6
+/ (hidden),Page SEO,secondary keyword 3,steel suppliers in sharjah,,Planning only: not page text,6
+/,Top Bar,certificate line,ISO 9001:2015 Certified Company,,,11
+/ (hidden),Top Bar,hours,,,Hidden until the client gives working days and hours,11
+/,Top Bar,phone,Call: +971 6 5013 111,tel:+97165013111,Sends phone_click,11
+/ (hidden),Top Bar,whatsapp,WhatsApp,,Hidden until the number is given. Sends whatsapp_click,11
+/ (hidden),Top Bar,product list,Download Product List (PDF),,Hidden until the file is given,11
+/ (hidden),Header,logo,Core Metal logo,/,Image description. The logo links to the home page,12
+/,Header,menu 1,About Us,/about-us/,Opens a dropdown on hover; a click opens the page,Navigation 9
+/,Header,menu 1 item 1,Company Overview,/about-us/,,Navigation 27
+/,Header,menu 1 item 2,Stockyards & Supply,/stockyards/,,Navigation 28
+/,Header,menu 1 item 3,Quality & Certifications,/quality-certifications/,,Navigation 29
+/,Header,menu 2,Products,/shop/,Opens the mega menu on hover; a click opens the page,Navigation 10
+/,Header,menu 2 group 1,MS: Beams & Columns,/product-category/ms-products/,,Navigation 36
+/,Header,menu 2 group 1 item 1,Universal Beams,/product/universal-beams/,,Navigation 37
+/,Header,menu 2 group 1 item 2,Universal Columns,/product/universal-columns/,,Navigation 38
+/,Header,menu 2 group 1 item 3,H Beam: HEA and HEB,/product/h-beam-hea-and-heb/,,Navigation 39
+/,Header,menu 2 group 1 item 4,I Beams,/product/i-beams/,Shown on one line with JIS Beams: I Beams & JIS Beams,Navigation 40
+/,Header,menu 2 group 1 item 5,JIS Beams,/product/jis-beams/,Shown on one line with I Beams,Navigation 40
+/,Header,menu 2 group 2,"MS: Channels, Angles & Bars",/product-category/ms-products/,,Navigation 36
+/,Header,menu 2 group 2 item 1,Parallel Flange Channel,/product/parallel-flange-channel/,,Navigation 37
+/,Header,menu 2 group 2 item 2,U Channel / UPN,/product/u-channel-upn/,,Navigation 38
+/,Header,menu 2 group 2 item 3,Mild Steel Angles,/product/mild-steel-angles/,,Navigation 39
+/,Header,menu 2 group 2 item 4,Flat Bar,/product/mild-steel-flat-bar/,Shown on one line with Round Bar: Flat Bar & Round Bar,Navigation 40
+/,Header,menu 2 group 2 item 5,Round Bar,/product/ms-round-bar/,Shown on one line with Flat Bar,Navigation 40
+/,Header,menu 2 group 3,"MS: Plates, Sheets & Coils",/product-category/ms-products/,,Navigation 36
+/,Header,menu 2 group 3 item 1,Mild Steel Plate,/product/mild-steel-plate/,,Navigation 37
+/,Header,menu 2 group 3 item 2,Mild Steel Sheets,/product/mild-steel-sheets/,,Navigation 38
+/,Header,menu 2 group 3 item 3,Mild Steel Coils,/product/ms-coils/,,Navigation 39
+/,Header,menu 2 group 4,MS: Sections & Pipes,/product-category/ms-products/,,Navigation 36
+/,Header,menu 2 group 4 item 1,Hollow Sections,/product/hollow-sections/,,Navigation 37
+/,Header,menu 2 group 4 item 2,Seamless Pipes,/product/seamless-pipes/,,Navigation 38
+/,Header,menu 2 group 4 item 3,MS ERW/SAW/LSAW Pipes,/product/ms-erw-saw-lsaw-pipes/,,Navigation 39
+/,Header,menu 2 group 5,GI Products,/product-category/gi-products/,,Navigation 45
+/,Header,menu 2 group 5 item 1,Hot Dipped GI Pipe,/product/hot-dipped-gi-pipe/,,Navigation 46
+/,Header,menu 2 group 5 item 2,Hot Dipped GI Sheet,/product/hot-dipped-gi-sheet/,,Navigation 47
+/,Header,menu 2 group 5 item 3,Hot Dipped GI Coils,/product/hot-dipped-gi-coils/,,Navigation 48
+/,Header,menu 2 group 5 item 4,GI Gratings,/product/gi-gratings/,,Navigation 49
+/,Header,menu 2 group 6,Stainless Steel,/product-category/stainless-steel/,,Navigation 45
+/,Header,menu 2 group 6 item 1,Stainless Steel Pipe,/product/stainless-steel-pipe/,,Navigation 46
+/,Header,menu 2 group 6 item 2,Stainless Steel Sheet,/product/stainless-steel-sheet/,,Navigation 47
+/,Header,menu 2 group 7,Aluminium Products,/product-category/aluminium-products/,,Navigation 45
+/,Header,menu 2 group 7 item 1,Aluminium Sheets,/product/aluminium-sheets/,,Navigation 46
+/,Header,menu 2 group 7 item 2,Aluminium Coil,/product/aluminium-coil/,,Navigation 47
+/,Header,menu 2 group 8,Heavy & Special Pipes,,Group label only: not a link,Navigation 45
+/,Header,menu 2 group 8 item 1,Heavy Thickness Pipes,/product-category/heavy-thickness-pipes/,,Navigation 46
+/,Header,menu 2 group 8 item 2,Special Shape Products,/product-category/special-shape-products/,,Navigation 47
+/,Header,menu 2 button,View All Products,/shop/,Arrow after the text,Navigation 51
+/,Header,menu 3,Industries,/industries/,Opens a dropdown on hover; a click opens the page,Navigation 11
+/,Header,menu 3 item 1,Fabrication,/industries/#fabrication,,Navigation 72
+/,Header,menu 3 item 2,General Contracting,/industries/#contracting,,Navigation 73
+/,Header,menu 3 item 3,Oil & Gas,/industries/#oil-gas,,Navigation 74
+/,Header,menu 3 item 4,Petrochemical,/industries/#petrochemical,,Navigation 75
+/,Header,menu 3 item 5,Pipelines,/industries/#pipelines,,Navigation 76
+/,Header,menu 3 item 6,Engineering,/industries/#engineering,Client must confirm this industry,Navigation 77
+/,Header,menu 3 item 7,View All Industries,/industries/,Bold; arrow after the text,Navigation 82
+/,Header,menu 4,Services,/services/,Single link,Navigation 12
+/,Header,menu 5,Resources,/news/,Opens a dropdown on hover; a click opens the page,Navigation 14
+/,Header,menu 5 item 1,News & Blog,/news/,,Navigation 90
+/,Header,menu 5 item 2,FAQs,/faqs/,,Navigation 91
+/ (hidden),Header,menu 5 item 3,Download Product List (PDF),,Hidden until the file is given; opens in a new tab,Navigation 92
+/,Header,menu 6,Contact Us,/contact-us/,Single link,Navigation 15
+/,Header,search,Search,/shop/,Icon at every screen size; this text is its accessible name,12
+/,Header,enquiry cart,Enquiry Cart,/enquiry-cart/,Icon at every screen size; this text is its accessible name. Shows the live number of items,12
+/,Header,button,Get a Quote,/#quote,Main button. Sends quote_click. The ticket replaces the sheet's /contact-us/#quote,12
+/ (hidden),Header,phone menu whatsapp,WhatsApp Us,,Full-width button in the phone menu; hidden until the number is given,Navigation 107
+/,Hero,eyebrow,"IMPORTERS, EXPORTERS AND STOCKISTS OF STRUCTURAL STEEL",,,16
+/,Hero,h1,Structural Steel Supplier in the UAE,,,17
+/,Hero,subtext,"Beams, hollow sections, plates, pipes and sheets for fabricators, contractors and energy projects. Held in our own stockyards and supplied across the UAE and GCC.",,,18
+/,Hero,button 1,Browse Products,/shop/,,20
+/,Hero,button 2,Get a Quote,/#quote,Sends quote_click,20
+/ (hidden),Figures,figure 1,100+,,Products. Hidden: the sheet lists 32 products,35
+/ (hidden),Figures,label 1,Products,,Hidden with its figure,36
+/,Figures,figure 2,100+,,Counts up once on scroll; the final value is in the page source,35
+/,Figures,label 2,Customers,,,36
+/,Figures,figure 3,"100,000+",,Counts up once on scroll; the final value is in the page source,35
+/,Figures,label 3,Sq Ft Stockyard in Jebel Ali,,,36
+/ (hidden),Figures,label 4,Years in Business,,Hidden until the founding year is given,36
+/ (hidden),Client Logos,small heading,Trusted by Fabricators and Contractors Across the UAE,,Hidden with the strip until approved logos are supplied,38
+/,Categories,h2,Shop by Category,,,43
+/,Categories,subtext,"Mild steel, GI, stainless steel and aluminium, plus heavy-wall pipes and special shapes.",,,44
+/,Categories,category 1 title,MS Products,,,47
+/,Categories,category 1 description,"Beams, columns, channels, angles, plates, coils, hollow sections and pipes.",,,48
+/,Categories,category 1 link,View Products,/product-category/ms-products/,Arrow after the text,49
+/,Categories,category 2 title,GI Products,,,47
+/,Categories,category 2 description,"Hot dipped GI pipes, sheets, coils and gratings.",,,48
+/,Categories,category 2 link,View Products,/product-category/gi-products/,Arrow after the text,49
+/,Categories,category 3 title,Stainless Steel,,,47
+/,Categories,category 3 description,"Pipes and sheets in grades 304, 304L, 316 and 316L.",,,48
+/,Categories,category 3 link,View Products,/product-category/stainless-steel/,Arrow after the text,49
+/,Categories,category 4 title,Aluminium Products,,,47
+/,Categories,category 4 description,Coils in AA 1100 to 6000 series and sheets in AA 1100 H14.,,,48
+/,Categories,category 4 link,View Products,/product-category/aluminium-products/,Arrow after the text,49
+/,Categories,category 5 title,Heavy Thickness Pipes,,,52
+/,Categories,category 5 description,"Conical, half, small-diameter and heavy-wall pipes.",,,53
+/,Categories,category 5 link,View Products,/product-category/heavy-thickness-pipes/,Arrow after the text,54
+/,Categories,category 6 title,Special Shape Products,,,52
+/,Categories,category 6 description,"Elliptical, oval, hexagonal and other custom tube shapes.",,,53
+/,Categories,category 6 link,View Products,/product-category/special-shape-products/,Arrow after the text,54
+/,Categories,button,View All Categories,/shop/,,56
+/,Popular Products,h2,Popular Products,,,60
+/,Popular Products,view all,View All,/shop/,Arrow after the text,60
+/,Popular Products,subtext,"Beams, sections and plate our customers ask for. Add them to your enquiry in one click.",,,61
+/ (hidden),Popular Products,tab 1,Beams & Channels,,The row of tabs shows as soon as two tabs have products,63
+/ (hidden),Popular Products,tab 2,Hollow Sections & Pipes,,Hidden until the client picks its products,63
+/ (hidden),Popular Products,tab 3,Plates & Sheets,,Hidden until the client picks its products,63
+/,Popular Products,product tag,Beams & Channels,,On the picture of each of the four products,65
+/,Popular Products,product 1 title,Universal Beams,/product/universal-beams/,,67
+/,Popular Products,product 1 size,127 x 76 to 1016 x 305 mm,,,68
+/,Popular Products,product 1 grade,"S275, S355",,,68
+/,Popular Products,product 2 title,H Beam: HEA and HEB,/product/h-beam-hea-and-heb/,,67
+/,Popular Products,product 2 size 1,HEA 96 x 100 to 990 x 300 mm,,,68
+/,Popular Products,product 2 size 2,HEB 100 x 100 to 1000 x 300 mm,,,68
+/,Popular Products,product 3 title,I Beams,/product/i-beams/,,67
+/,Popular Products,product 3 size,100 x 50 to 750 x 210 mm,,,68
+/,Popular Products,product 3 grade,"S235 to S355, SS400",,,68
+/,Popular Products,product 4 title,Parallel Flange Channel,/product/parallel-flange-channel/,,67
+/ (hidden),Popular Products,product 4 size,100 x 50 x 10 to 430 x 100 mm,,Hidden until the client settles the figures: the Product Data tab says 430 x 100 x 64 mm,68
+/,Popular Products,product 4 grade,"S235 to S355, SS400",,,68
+/,Popular Products,product button,Add to Enquiry,,On each product. A button and not a link,69
+/ (hidden),Popular Products,product whatsapp,Ask on WhatsApp,,On each product; hidden until the number is given. Sends whatsapp_click with the product,70
+/,Exports,eyebrow,EXPORTS,,,74
+/,Exports,h2,Steel Supply Across the GCC and Beyond,,,75
+/,Exports,subtext,"We import, stock and export structural steel, so buyers outside the UAE can order from the same stockyards as our local customers.",,,76
+/,Exports,point 1,Stock and Import: supplied from our yards or sourced through our manufacturer partners.,,Tick before the text,78
+/,Exports,point 2,Bulk Quantities: regular supply to large projects as well as day-to-day orders.,,Tick before the text,79
+/ (hidden),Exports,point 3,"One Contact: one team handles your quote, documents and shipping.",,Hidden until the client confirms it,80
+/,Exports,markets label,We supply:,,,82
+/,Exports,market 1,UAE,,,82
+/,Exports,market 2,GCC,,,82
+/,Exports,market 3,Middle East,,,82
+/,Exports,market 4,Europe,,,82
+/,Exports,market 5,North America,,,82
+/,Exports,market 6,Far East Asia,,,82
+/,Exports,button,Talk to Our Export Team,/contact-us/,The Contact Us ticket preselects 'Export enquiry',84
+/,Reasons,h2,Why Buyers Work With Core Metal,,,86
+/,Reasons,subtext,"A wide size range, quality material and quick delivery from our own yards.",,,87
+/,Reasons,reason 1 title,Wide Size Range,,,90
+/,Reasons,reason 1 text,"From 25 x 25 mm hollow sections to beams more than 1,000 mm deep.",,,91
+/,Reasons,reason 2 title,Quality Material,,,90
+/,Reasons,reason 2 text,"Steel to recognised grades, including S275, S355, SS400 and A36.",,,91
+/,Reasons,reason 3 title,Immediate Delivery,,,90
+/,Reasons,reason 3 text,"Stock held in Sharjah and Jebel Ali, ready to load.",,,91
+/,Reasons,reason 4 title,Bulk Supply,,,90
+/,Reasons,reason 4 text,"Large quantities for major projects, plus everyday orders for regular customers.",,,91
+/,Reasons,button,See Our Stockyards,/stockyards/,,95
+/,Certificates,h2,Certified Quality,,,99
+/,Certificates,subtext,Our quality system is certified to ISO 9001:2015.,,Shortened until the PDF is given. The sheet goes on: 'Open the certificate to see the details.',100
+/,Certificates,certificate 1 name,ISO 9001:2015,,,103
+/,Certificates,certificate 1 detail,Quality management,,'Valid until' follows when the date is given,104
+/ (hidden),Certificates,certificate 1 link,View certificate (PDF),,Hidden until the PDF is given,105
+/ (hidden),Certificates,certificate 2 name,Mill Test Certificates,,Card hidden until the client confirms it,103
+/ (hidden),Certificates,certificate 2 detail,Supplied with the material on request,,Card hidden until the client confirms it,104
+/ (hidden),Certificates,certificate 2 link,Request a certificate,,Card hidden until the client confirms it. The sheet gives no target,105
+/,Certificates,button,View All Certifications,/quality-certifications/,,107
+/,Industries,h2,Steel for Your Industry,,,111
+/,Industries,view all,View All Industries,/industries/,Arrow after the text,111
+/,Industries,subtext,A fabrication workshop and a pipeline contractor need very different steel. Find what fits your work.,,,112
+/,Industries,industry 1 title,Fabrication,,,115
+/,Industries,industry 1 description,"Beams, plates, angles and flat bar for workshops.",,,116
+/,Industries,industry 1 link,View Steel,/industries/#fabrication,Arrow after the text,117
+/,Industries,industry 2 title,General Contracting,,,115
+/,Industries,industry 2 description,"Structural sections, hollow sections and sheets for building projects.",,,116
+/,Industries,industry 2 link,View Steel,/industries/#contracting,Arrow after the text,117
+/,Industries,industry 3 title,Oil & Gas,,,115
+/,Industries,industry 3 description,Seamless and welded pipes to API and ASTM standards.,,,116
+/,Industries,industry 3 link,View Steel,/industries/#oil-gas,Arrow after the text,117
+/,Industries,industry 4 title,Petrochemical,,,120
+/,Industries,industry 4 description,"Pipes, plates and stainless steel for plant work.",,,121
+/,Industries,industry 4 link,View Steel,/industries/#petrochemical,Arrow after the text,122
+/,Industries,industry 5 title,Pipelines,,,120
+/,Industries,industry 5 description,"ERW, SAW, LSAW and seamless pipes from 1/2"" to 60"".",,,121
+/,Industries,industry 5 link,View Steel,/industries/#pipelines,Arrow after the text,122
+/,Industries,industry 6 title,Engineering,,Client must confirm this industry,120
+/,Industries,industry 6 description,"Round bar, plate and heavy-wall pipe for engineering work.",,,121
+/,Industries,industry 6 link,View Steel,/industries/#engineering,Arrow after the text,122
+/,Custom Sizes,eyebrow,CUSTOM SIZES & SPECIAL SHAPES,,,127
+/,Custom Sizes,h2,Sizes and Shapes Beyond the Standard List,,,128
+/,Custom Sizes,subtext,"Several of our products can be supplied in customised sizes or lengths. For less common jobs, we also offer conical, half, elliptical, oval and hexagonal pipes and tubes. Send us your drawing and we'll quote.",,,129
+/,Custom Sizes,tag 1,Conical pipes,,,130
+/,Custom Sizes,tag 2,Half pipes,,,130
+/,Custom Sizes,tag 3,Elliptical tube,,,130
+/,Custom Sizes,tag 4,Oval tube,,,130
+/,Custom Sizes,tag 5,Hexagonal tube,,,130
+/,Custom Sizes,button 1,Ask About Custom Sizes,/services/,,132
+/ (hidden),Custom Sizes,button 2,Send Drawing on WhatsApp,,Hidden until the number is given. Chat with a prefilled message. Sends whatsapp_click,132
+/,Stockyards,eyebrow,OUR STOCKYARDS,,,136
+/,Stockyards,h2,Stock in Sharjah and Jebel Ali,,,137
+/,Stockyards,subtext,"We keep a full range of mild steel products in our own yards, so you can order for a large project or pick up what you need for this week's work.",,,138
+/,Stockyards,tag 1,"Sharjah: 10,000+ sq ft",,,139
+/,Stockyards,tag 2,"Jebel Ali: 100,000+ sq ft",,,139
+/,Stockyards,button 1,See Our Stockyards,/stockyards/,,141
+/,Stockyards,button 2,Get a Quote,/#quote,Sends quote_click,141
+/ (hidden),Reviews,h2,What Our Customers Say,,Section hidden: no Google Business profile given,145
+/ (hidden),Reviews,link,Read all reviews on Google,,Section hidden: no Google Business profile given,153
+/ (hidden),News,h2,News & Insights,,Section hidden until articles exist,157
+/ (hidden),News,view all,View All Articles,/news/,Section hidden until articles exist,157
+/ (hidden),News,article link,Read More,,On each article; section hidden until articles exist,163
+/,FAQs,h2,Frequently Asked Questions,,,168
+/,FAQs,view all,View All FAQs,/faqs/,Arrow after the text,168
+/,FAQs,question 1,Do you deliver across the UAE?,,Open at first; the others are closed,170
+/,FAQs,answer 1,Yes. We supply customers across the UAE from our stockyards in Sharjah and Jebel Ali. Delivery timing depends on the material and quantity.,,,171
+/,FAQs,question 2,Is there a minimum order quantity?,,,172
+/,FAQs,answer 2,It depends on the product and size. Tell us what you need and we'll confirm.,,,173
+/,FAQs,question 3,Can you supply non-standard sizes?,,,174
+/,FAQs,answer 3,"Yes, on several products, including angles, sheets, round bar and pipes. Send us your drawing or cutting list and our team will confirm what's possible.",,,175
+/,FAQs,question 4,Which steel grades do you stock?,,,176
+/,FAQs,answer 4,"Our mild steel range covers S235, S275, S355, SS400 and A36, depending on the product. Stainless steel comes in 304, 304L, 316 and 316L. The grades are listed on each product page.",,,177
+/,FAQs,question 5,Do you provide mill test certificates?,,,178
+/,FAQs,answer 5,Ask for them when you send your enquiry and we'll tell you what's available for your material.,,,179
+/,FAQs,question 6,How do I get a price quote?,,,180
+/,FAQs,answer 6,Add the products you need to your enquiry or send us your bill of quantities. Our sales team replies with prices and delivery details.,,Shortened until the reply time is given. The sheet ends: 'within [X] working hours.',181
+/,Quote Form,h2,Tell Us What You Need,,,185
+/,Quote Form,subtext 1,"Send us your product list, sizes and quantities, and our team will reply.",,Shortened until the reply time is given. The sheet ends: 'within [X] working hours.',186
+/,Quote Form,subtext 2,"For a quick chat,",,Followed by the call text. The sheet's 'message us on WhatsApp or' is left out until the number is given,186
+/,Quote Form,phone,call +971 6 5013 111.,tel:+97165013111,Sends phone_click,186
+/ (hidden),Quote Form,whatsapp,WhatsApp Us,,Hidden until the number is given. Sends whatsapp_click,188
+/,Quote Form,field 1,Full Name *,,Required,185
+/,Quote Form,field 2,Company Name *,,Required,186
+/,Quote Form,field 3,Mobile / WhatsApp Number *,,Required,187
+/,Quote Form,field 4,Emirate *,,Required dropdown with the seven emirates,188
+/,Quote Form,field 5,Products Needed,,Optional,189
+/,Quote Form,field 6,Quantity (pieces / metres / tonnes),,Optional,190
+/,Quote Form,field 7,Upload BOQ / Drawing (optional),,Optional file,191
+/,Quote Form,emirate 1,Abu Dhabi,,Option. Proposed: the sheet gives no list,
+/,Quote Form,emirate 2,Dubai,,Option. Proposed: the sheet gives no list,
+/,Quote Form,emirate 3,Sharjah,,Option. Proposed: the sheet gives no list,
+/,Quote Form,emirate 4,Ajman,,Option. Proposed: the sheet gives no list,
+/,Quote Form,emirate 5,Umm Al Quwain,,Option. Proposed: the sheet gives no list,
+/,Quote Form,emirate 6,Ras Al Khaimah,,Option. Proposed: the sheet gives no list,
+/,Quote Form,emirate 7,Fujairah,,Option. Proposed: the sheet gives no list,
+/,Quote Form,button,Request a Quote,,Sends the form,192
+/,Quote Form,thanks,"Thanks, we've got your message. Our team will reply.",,"Shown after sending. Shortened until the reply time is given. The sheet ends: 'within [X] working hours on business days.'",Contact Us 25
+/,Quote Form,error required,Please fill in this field.,,Under an empty required field. Proposed text,
+/,Quote Form,error file,"Please choose a PDF, Word, JPG or PNG file of up to 10 MB.",,Under a wrong file. Proposed text,
+/,Quote Form,failed,Your request was not sent. Please try again or call us.,,Shown after a failure. Proposed text,
+/,Enquiry,added message,Added to your enquiry,,Shown and announced after Add to Enquiry. Proposed text,
+/,Cookie Choice,text,We would like to use analytics cookies to see how visitors use this website. They load only if you accept.,,Proposed text,
+/,Cookie Choice,accept,Accept,,Proposed text,
+/,Cookie Choice,decline,Decline,,Proposed text,
+/,Cookie Choice,settings,Cookie settings,,Button in the footer that opens the choice again. Proposed text,
+/,SEO Text,h2,Structural Steel Stockist in the UAE,,,196
+/,SEO Text,paragraph 1,"Core Metal L.L.C is a structural steel stockist, importer and exporter in the UAE. We started as the mild steel importing and trading arm of Greenland Group and now supply fabricators, contractors and companies in oil and gas, petrochemicals and pipelines.",,,197
+/,SEO Text,paragraph 2,"Our mild steel range covers universal beams and columns, HEA and HEB sections, I beams, JIS beams, channels, angles, flat and round bar, plates, sheets, coils, hollow sections and pipes. We also supply hot dipped GI pipes, sheets, coils and gratings, stainless steel pipes and sheets, and aluminium coils and sheets. For less common jobs, there are heavy-wall, conical and half pipes, plus elliptical, oval and hexagonal tubes.",,,197
+/,SEO Text,paragraph 3,"We hold stock in Sharjah and Jebel Ali, so we can support large projects as well as the regular orders our customers place week to week. Browse the range online, add what you need to your enquiry or send us your bill of quantities, and our sales team will reply with prices and delivery details.",,,197
+/,Footer,tagline,"Importers, Exporters and Stockists of Structural Steel",,,201
+/,Footer,address,"P.O. Box 95801, Sharjah, UAE",,,202
+/,Footer,phone,Phone: +971 6 5013 111,tel:+97165013111,Sends phone_click,203
+/,Footer,email,Email: mail@coremetal.net,mailto:mail@coremetal.net,,204
+/ (hidden),Footer,facebook,Facebook,,Hidden until the address is given,205
+/,Footer,column 1 heading,Products,,,200
+/,Footer,column 1 item 1,MS Products,/product-category/ms-products/,,201
+/,Footer,column 1 item 2,GI Products,/product-category/gi-products/,,202
+/,Footer,column 1 item 3,Stainless Steel,/product-category/stainless-steel/,,203
+/,Footer,column 1 item 4,Aluminium Products,/product-category/aluminium-products/,,204
+/,Footer,column 1 item 5,Heavy Thickness Pipes,/product-category/heavy-thickness-pipes/,,205
+/,Footer,column 1 item 6,Special Shape Products,/product-category/special-shape-products/,,206
+/,Footer,column 2 heading,Industries,,,200
+/,Footer,column 2 item 1,Fabrication,/industries/#fabrication,,201
+/,Footer,column 2 item 2,General Contracting,/industries/#contracting,,202
+/,Footer,column 2 item 3,Oil & Gas,/industries/#oil-gas,,203
+/,Footer,column 2 item 4,Petrochemical,/industries/#petrochemical,,204
+/,Footer,column 2 item 5,Pipelines,/industries/#pipelines,,205
+/,Footer,column 2 item 6,View All Industries,/industries/,,206
+/,Footer,column 3 heading,Company,,,200
+/,Footer,column 3 item 1,About Us,/about-us/,,201
+/,Footer,column 3 item 2,Stockyards & Supply,/stockyards/,,202
+/,Footer,column 3 item 3,Quality & Certifications,/quality-certifications/,,203
+/,Footer,column 3 item 4,Services,/services/,,204
+/,Footer,column 3 item 5,Contact Us,/contact-us/,,205
+/,Footer,column 4 heading,Resources,,,200
+/,Footer,column 4 item 1,News & Blog,/news/,,201
+/,Footer,column 4 item 2,FAQs,/faqs/,,202
+/ (hidden),Footer,column 4 item 3,Download Product List,,Hidden until the file is given,203
+/,Footer,copyright,Core Metal L.L.C. All Rights Reserved.,,"After © and the year of the build. The sheet has 2026",207
+/,Footer,privacy policy,Privacy Policy,/privacy-policy/,,207
+/,Footer,terms,Terms & Conditions,/terms-and-conditions/,,207
+/ (hidden),Floating Button,whatsapp,WhatsApp,,Icon at the bottom right; hidden until the number is given. Sends whatsapp_click,207

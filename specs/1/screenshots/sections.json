@@ -1,0 +1,127 @@
+{
+ "pages": {
+  "/": {
+   "Header": {
+    "large-phone": "654c195b56662686",
+    "phone": "cd7775129d36d2fd",
+    "tablet": "66a8d412fe0306ef",
+    "laptop": "4ff0cb781a31d126",
+    "desktop": "bd9a95c272c402c9",
+    "wide": "dc2f35b5cc7b9ac9"
+   },
+   "Section \"Structural Steel Supplier in t\"": {
+    "large-phone": "855b1ec0f3f9070a",
+    "phone": "ed0d32f957e12a22",
+    "tablet": "0d0299312f1e2985",
+    "laptop": "213e30a1e4ac9293",
+    "desktop": "eb1c56317558515d",
+    "wide": "e78c692b7bc39f88"
+   },
+   "Section \"Customers 100+ Sq Ft Stockyard\"": {
+    "large-phone": "6277edfa24aa8b4a",
+    "phone": "f91f3e4d70cf10f5",
+    "tablet": "15118ce582e4fd80",
+    "laptop": "95e5ac6e60e90817",
+    "desktop": "e68f39ab76b393b2",
+    "wide": "7a0ecdf3c0429ca0"
+   },
+   "Section \"Shop by Category\"": {
+    "large-phone": "e5d79ed3ba58171c",
+    "phone": "1f41e1bffea24cb2",
+    "tablet": "d442a6116f7aca79",
+    "laptop": "2efead6f16cb77b1",
+    "desktop": "3a34fc45ed41b113",
+    "wide": "809880489e3667ae"
+   },
+   "Section \"Popular Products\"": {
+    "large-phone": "8145e0c79be768f5",
+    "phone": "ed9b7250fe039d82",
+    "tablet": "f60458857ecbb4a6",
+    "laptop": "c7dc3381b02ad8ac",
+    "desktop": "c6b886444c034373",
+    "wide": "72b2924c6d2a9319"
+   },
+   "Section \"Steel Supply Across the GCC an\"": {
+    "large-phone": "6899c727482cabd0",
+    "phone": "024e84fe0e05f1fe",
+    "tablet": "79e77c50045b8b93",
+    "laptop": "3c3f0c84f7a7e04c",
+    "desktop": "815f27d5ababaa5c",
+    "wide": "fd11f0c8cff04b8a"
+   },
+   "Section \"Why Buyers Work With Core Meta\"": {
+    "large-phone": "c3485de150e8b1f0",
+    "phone": "6d8fb349a0554dda",
+    "tablet": "50497a7c0a01b37d",
+    "laptop": "397bb7614395b88e",
+    "desktop": "44a5c5fb0f4f28e0",
+    "wide": "5dcb4935b9a42edd"
+   },
+   "Section \"Certified Quality\"": {
+    "large-phone": "cccfe347511fc2db",
+    "phone": "caa082c781b46b9b",
+    "tablet": "f9bf508a80a4ec0f",
+    "laptop": "097129d415a365fc",
+    "desktop": "551d6054506566c4",
+    "wide": "404ea91ce9c0e809"
+   },
+   "Section \"Steel for Your Industry\"": {
+    "large-phone": "52f10797798f939c",
+    "phone": "27fb6e3b77e26833",
+    "tablet": "a58b9ce0c49c857f",
+    "laptop": "62322943bbd07773",
+    "desktop": "1a988a08dfe1dd70",
+    "wide": "19c9ee4acf0b883b"
+   },
+   "Section \"Sizes and Shapes Beyond the St\"": {
+    "large-phone": "1d4fc27a6aa709ef",
+    "phone": "9689344195697953",
+    "tablet": "1bdde20f5833883e",
+    "laptop": "3f71a8f07b2b7b1a",
+    "desktop": "9fb2b4064fc29098",
+    "wide": "f5f5ea60eb000b7f"
+   },
+   "Section \"Stock in Sharjah and Jebel Ali\"": {
+    "large-phone": "fa115e05832233d0",
+    "phone": "3053c79f1e85daa4",
+    "tablet": "2cb1fa8e6f7980a1",
+    "laptop": "34a83b5fa22794bc",
+    "desktop": "b9f62db2e8f4a46e",
+    "wide": "8abb19271aec71f1"
+   },
+   "Section \"Frequently Asked Questions\"": {
+    "large-phone": "d29598e92153d91e",
+    "phone": "1889beeab96336b0",
+    "tablet": "1e6520a243116e4a",
+    "laptop": "7a408c43c06f0c9c",
+    "desktop": "f3f24aa781413f93",
+    "wide": "b3eeafef52962027"
+   },
+   "Section \"Tell Us What You Need\"": {
+    "large-phone": "7aa8a6a5e6bad29a",
+    "phone": "b12d6cf32fdbc129",
+    "tablet": "e4b0c054fe785ac7",
+    "laptop": "67f04d55487f4c4e",
+    "desktop": "4f25f57d138bc4ae",
+    "wide": "3f73fff6ba7e7693"
+   },
+   "Section \"Structural Steel Stockist in t\"": {
+    "large-phone": "3b738c5b5d5bd893",
+    "phone": "3a4761f00dc4ff68",
+    "tablet": "9f0c8cacfd8d4108",
+    "laptop": "bd4850f9c37584b3",
+    "desktop": "c8870dedcfa64e41",
+    "wide": "60cb3b1988128d4a"
+   },
+   "Footer": {
+    "large-phone": "ceb995a6596af411",
+    "phone": "7dbbbebed74366bf",
+    "tablet": "cb11432b5eed3759",
+    "laptop": "7fdaf52b3181f8d8",
+    "desktop": "64295b50f709b47d",
+    "wide": "a0adb60d61fb363a"
+   }
+  }
+ },
+ "alike": []
+}

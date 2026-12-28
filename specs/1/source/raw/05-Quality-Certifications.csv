@@ -1,0 +1,64 @@
+source_row,col_1,col_2,col_3,col_4,col_5,col_6,col_7,col_8,col_9,col_10,col_11,col_12
+1,PAGE SEO,,,,,,,,,,
+2,URL,"/quality-certifications/ [suggested, new page]",,,,,,,,,
+3,Meta Title,Quality & Certifications | ISO 9001 Steel | Core Metal,,,,,,,,,54 characters
+4,Meta Description,"How Core Metal looks after quality: an ISO 9001:2015 certified system, recognised steel grades and material documents for your project files and tenders.",,,,,,,,,153 characters
+7,,,,,Website flow,,,,,,
+9,Header,"Global header (same on every page, see Navigation tab)",,,,,,,,,
+11,Breadcrumb,Home  >  About Us  >  Quality & Certifications,,,,,,,,,
+12,Background,"▶  Background image: close-up of a quality check (measuring plate thickness, reading a grade stamp)",,,,,,,,,Half-screen hero | View Certificates scrolls down to the certificates section | Request Documents scrolls to the documents section
+13,Eyebrow,QUALITY & CERTIFICATIONS,,,,,,,,,
+14,H1,Steel You Can Check and Trust,,,,,,,,,
+15,Subtext,"Core Metal is an ISO 9001:2015 certified company. Here's how we look after quality, and the documents you can ask for.",,,,,,,,,
+17,Button,,,View Certificates,,Request Documents,,,,,
+19,,,,,Section Break,,,,,,
+21,Eyebrow,OUR QUALITY PROMISE,,,,Image (checking material in the yard),,,,,"2-column split: text left, image right | List shown as ticks | Based on the live Quality Policy"
+22,H2,"Right First Time, Every Time",,,,,,,,,
+23,Paragraph,"Our aim is simple: supply products and service that meet your expectations or go beyond them. We work as a team, keep improving our processes and check each order before it leaves.",,,,,,,,,
+24,List,✓ ISO 9001:2015 certified   ✓ Recognised steel grades   ✓ Documents on request [to confirm],,,,,,,,,
+26,,,,,Section Break,,,,,,
+28,H2,Our Certifications,,,,,,,,,"Only ISO 9001:2015 is shown on the live site [certificate PDF and expiry date to provide] | Show only valid, in-date certificates and hide empty cards | Each card opens the PDF in a new tab",
+29,Subtext,Click any certificate to view or download it.,,,,,,,,,,
+31,Logo,ISO logo,,Document icon,,Certificate logo,,Certificate logo,,,,
+32,Name,ISO 9001:2015,,Mill Test Certificates [to confirm],,[Other certificate],,[Other certificate],,,,
+33,What it means,Our quality management system is certified to the international ISO 9001 standard.,,The manufacturer's record of the chemical and mechanical test results for a batch of steel.,,[What it means],,[What it means],,,,
+34,Valid until,Valid until [MM/YYYY],,Supplied per order,,Valid until [MM/YYYY],,Valid until [MM/YYYY],,,,
+35,Link,View certificate (PDF) →,,Request a certificate →,,View certificate (PDF) →,,View certificate (PDF) →,,,,
+43,,,,,Section Break,,,,,,
+45,H2,Checks at Every Stage,,,,,,,,,Steps reveal one by one on scroll | [Steps to confirm with Core Metal's quality team]
+46,Subtext,From the mill to your site.,,,,,,,,,
+48,Step,01,,02,,03,,04,,,
+49,Title,Trusted Sources,,Incoming Material,,Before Loading,,Order Records,,,
+50,Description,We buy from established manufacturers and producers.,,"Size, grade and quantity are checked when material arrives.",,Your items are checked against your order before they're loaded.,,"We keep a record of what was supplied, so we can answer questions later.",,,
+53,,,,,Section Break,,,,,,
+55,H2,Which Material Do You Need?,,,,,,,,,Helps buyers pick the right material | General guidance only [technical team to check] | Each card → its Product Category page
+56,Subtext,A quick guide to the materials we supply.,,,,,,,,,
+58,Material,Mild Steel,,Galvanised (GI),,Stainless Steel,,Aluminium,,,
+59,Safe for,Structures  |  Fabrication  |  General use,,Outdoor use  |  Walkways  |  Ducting,,Plant  |  Process pipework  |  Architectural,,Light structures  |  Cladding  |  Fabrication,,,
+60,Note,Needs paint or coating to resist rust,,Zinc coating of 120 to 275 g/m² helps protect against rust [unit to confirm],,316 resists chlorides better than 304,,About a third of the weight of steel,,,
+61,Link,View Products →,,View Products →,,View Products →,,View Products →,,,
+64,,,,,Section Break,,,,,,
+66,Eyebrow,DOCUMENTS ON REQUEST,,,,Image (certificates / clipboard),,,,,Request Documents → Contact Us form with 'Documents' selected | WhatsApp → chat with prefilled message,"This section is for the bigger buyers: main contractors, oil and gas companies and consultants. Before they approve a supplier, their procurement or QA/QC teams usually ask for paperwork such as the ISO certificate, mill test certificates and data sheets. Many also need it for a tender or material submittal.
+
+Without this section, that buyer has to email and ask, or moves on to a supplier that makes it obvious. With it, the site tells them what Core Metal can supply and gives them a button to request it."
+67,H2,Need Paperwork for a Submittal or Tender?,,,,,,,,,
+68,Paragraph,"Tell us which products and which documents you need, and we'll let you know what we can send. [Available documents to confirm]",,,,,,,,,
+69,List,ISO certificate  |  Mill test certificates  |  Product data,,,,,,,,,
+71,Button,Request Documents,,WhatsApp Us,,,,,,,
+73,,,,,Section Break,,,,,,
+75,H2,Quality FAQs,,,,,,,,View All FAQs → (Link),Accordion: first question open 
+77,Q,Are you ISO certified?,,,,,,,+,,
+78,A,Yes. Core Metal is an ISO 9001:2015 certified company.,,,,,,,,,
+79,Q,Can you share mill test certificates?,,,,,,,+,,
+80,A,[To confirm] Tell us which products you need them for when you send your enquiry.,,,,,,,,,
+81,Q,Which standards do your products follow?,,,,,,,+,,
+82,A,"It depends on the product. Our mild steel sections come in grades such as S235, S275, S355 and SS400, and our pipes follow API and ASTM standards. Each product page lists the details.",,,,,,,,,
+83,Q,What happens if there's a quality issue with my order?,,,,,,,+,,
+84,A,"Contact our team with your order details and photos, and we'll look into it. [Return and replacement policy to confirm]",,,,,,,,,
+86,,,,,Section Break,,,,,,
+88,H2,"Quality Steel, Order After Order",,,,,,,,,Full-width band | Browse Products → Products Overview | Get a Quote → Contact Us quote form
+89,Subtext,Browse the range or send us your list. Our team replies within [X] working hours.,,,,,,,,,
+91,Button,,,Browse Products,,Get a Quote,,,,,
+93,,,,,Section Break,,,,,,
+95,Footer,Global footer (same as homepage),,,,,,,,,
+97,REF,https://coremetal.net/about-us/ <https://coremetal.net/about-us/>,,<--- Current Quality Policy text,,,,,,,

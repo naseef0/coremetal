@@ -1,0 +1,54 @@
+source_row,col_1,col_2,col_3,col_4,col_5,col_6,col_7,col_8,col_9,col_10,col_11
+1,PAGE SEO,,,,,,,,,,"TEMPLATE: one page per product. Hollow Sections shown as the example, using the specs on the live page"
+2,URL,"/product/hollow-sections/ [live URL, keep all product URLs]",,,,,,,,,
+3,Meta Title,"Hollow Sections in the UAE, S275 and S355 | Core Metal",,,,,,,,,54 characters | Format: Product name + location or grade | Core Metal
+4,Meta Description,"Steel hollow sections from 25 x 25 to 800 x 600 mm, 1.50 to 35 mm thick, in S275, S355 and SS400. Add your sizes to your enquiry for a quick quote.",,,,,,,,,147 characters
+6,,,,,Website flow,,,,,,
+8,Header,"Global header (same on every page, see Navigation tab)",,,,,,,,,
+10,Breadcrumb,Home  >  Products  >  MS Products  >  Hollow Sections,,,,,,,,,
+12,H1,"Main product image
+(click to zoom)",,,,Hollow Sections,,,,,"2-column block: image gallery left, product info right | Thumbnails: section end, stacked in yard, size diagram, in use | No buttons in the image area"
+13,Category,,,,,Category: MS Products,,,,,
+14,Tags,,,,,S275  |  S355  |  SS400  |  Jumbo sizes available,,,,,
+15,Short Text,,,,,"Square and rectangular hollow sections for frames, columns, trusses and general fabrication. [Applications to confirm]",,,,,
+16,Grade,,,,,[ S275 ✓ ]   [ S355 ]   [ SS400 ],,,,,"Grade is a chip, size and thickness are typed in or picked from a list | The page and the enquiry line update without leaving the page | Only show options that exist for this product"
+17,Size,,,,,Size (mm): [ e.g. 100 x 100 ▾ ]   Thickness (mm): [ e.g. 6 ▾ ],,,,,
+18,Length,,,,,Length: [Standard lengths to confirm],,,,,
+19,Quantity,Thumb 1  |  Thumb 2  |  Thumb 3  |  Thumb 4,,,,[ –   1   + ]   [ Pieces ▾ / Metres / Tonnes ],,,,,
+20,Buttons,,,,,Add to Enquiry,,Ask on WhatsApp,,,"Add to Enquiry: adds the selected grade, size, thickness and quantity, the button turns to '✓ Added', and the sticky enquiry bar appears | Ask on WhatsApp: opens WhatsApp with 'Hi, I'd like a price for [product, grade, size, qty]' | Custom size link → Services page (only if the product can be customised)"
+21,Note,,,,,Our team replies with a price within [X] working hours.  |  Need a different size? Ask us →,,,,,
+23,,,,,Section Break,,,,,,
+25,H2,Specifications,,,,,,,,,"Simple 2-column table | Fields change by category (GI: coating, stainless steel: finish) | Values below are from the live product page, except those in [brackets]"
+27,Table,Product,,Hollow Sections,,,,,,,
+28,,Material,,Mild steel,,,,,,,
+29,,Standard / grade,,"S275, S355 and SS400",,,,,,,
+30,,Smallest size,,25 x 25 mm,,,,,,,
+31,,Largest size,,800 x 600 mm,,,,,,,
+32,,Thickness,,1.50 mm to 35 mm,,,,,,,
+33,,Length,,[to confirm],,,,,,,
+34,,Weight,,[kg per metre table to provide],,,,,,,
+35,,Suitable for,,[Uses to confirm],,,,,,,
+36,,Documents,,[Mill test certificate: to confirm],,,,,,,
+37,Download,↓ Download size and weight table (PDF),,,,,,,,,Only if Core Metal has a data sheet for the product | Opens the PDF in a new tab
+39,,,,,Section Break,,,,,,
+41,H2,Product Description,,,,,,,,,
+43,Paragraph,"Hollow sections are strong in every direction for their weight, which makes them a common choice for columns, frames and trusses. Core Metal supplies them from small 25 x 25 mm sections up to jumbo sizes of 800 x 600 mm, in thicknesses from 1.50 to 35 mm. Choose from S275, S355 or SS400 to match your drawing.
+
+[2–3 lines per product containing the product name, sizes and grade]",,,,,,,,,"Short, specific text for each product, not copied from the category page | Helps the page rank for its own name and size"
+45,,,,,Section Break,,,,,,
+47,H2,Goes Well With,,,,,,,,,Matching items for this product | Same card as the listing with + Add to Enquiry | Hide if there are none
+49,IMG,Product image,,Product image,,Product image,,,,,
+50,Name,Mild Steel Plate,,Mild Steel Angles,,Mild Steel Flat Bar,,,,,
+51,Size,4 to 100 mm thick,,25 x 25 to 250 x 250 mm,,20 to 2000 mm wide,,,,,
+52,Button,Add to Enquiry,,Add to Enquiry,,Add to Enquiry,,,,,
+55,,,,,Section Break,,,,,,
+57,H2,Related Products,,,,,,,,View All MS Products → (Link),4 related products | Same card as the category page | Slider on mobile
+59,IMG,Product image,,Product image,,Product image,,Product image,,,
+60,Name,Universal Columns,,Universal Beams,,Elliptical Tube,,Seamless Pipes,,,
+61,Size,152 x 152 to 356 x 406 mm,,127 x 76 to 1016 x 305 mm,,120 x 60 x 3.2 to 500 x 250 x 16 mm,,"1/2"" to 60""",,,
+62,Button,Add to Enquiry,,Add to Enquiry,,Add to Enquiry,,Add to Enquiry,,,
+65,,,,,Section Break,,,,,,
+67,Sticky Bar,Same sticky enquiry bar as the listing pages (appears after the first add),,,,,,,,,
+69,,,,,Section Break,,,,,,
+71,Footer,Global footer (same as homepage),,,,,,,,,
+73,REF,https://coremetal.net/product/hollow-sections/ <https://coremetal.net/product/hollow-sections/>,,"<--- Current page: the same four spec lines shown twice, no quote button",,,,,,,

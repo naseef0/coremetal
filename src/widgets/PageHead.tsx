@@ -1,3 +1,5 @@
+import { Preload } from "streak-forge/components";
+
 type Props = {
   data?: {
     title?: string;
@@ -11,6 +13,8 @@ type Props = {
     noindex?: boolean;
     /** Structured data. Use only facts the page shows. */
     jsonLd?: Record<string, unknown>[];
+    /** The pictures of the first screen, each for its own screen width */
+    preloads?: { href: string; media?: string }[];
   };
 };
 
@@ -35,6 +39,8 @@ const PageHead = (props: Props) => {
         // "<" is escaped, so text in the data cannot close the script tag
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(item).replace(/</g, "\\u003c") }} />
       ))}
+      <Preload href="/fonts/archivo-latin-400-800.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+      {(d?.preloads ?? []).map((p) => <Preload href={p.href} as="image" media={p.media} fetchPriority="high" />)}
       <link rel="stylesheet" href="/styles/tailwind.css" />
     </>
   );

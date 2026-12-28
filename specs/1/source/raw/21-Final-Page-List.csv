@@ -1,0 +1,24 @@
+source_row,col_1,col_2,col_3,col_4,col_5,col_6,col_7,col_8,col_9,col_10
+1,No,List Of Pages,Subpages,Why we need it,Page Status
+2,1,Home,,"First impression: who Core Metal is, key numbers, quick links to products",Revamped
+3,,About Us,,,
+4,2,,Company Overview,"Story, mission, vision and scale of the business",Revamped
+5,3,Stockyards & Supply,,"Shows the Sharjah and Jebel Ali yards, the stock held and how orders are loaded",New
+6,4,Quality & Certifications,,Shows the ISO 9001:2015 certificate and the documents buyers and tenders ask for,New
+8,,Products,,,
+9,5,,Products Overview,Landing page for the Products menu: category tiles and search,Revamped
+10,6,,Product Category,One page per category (6 today); the main pages for search traffic,Revamped
+11,7,,Product Details,"One page per product with specs, Add to Enquiry and WhatsApp buttons",Revamped
+12,8,,Enquiry Cart,Collects the chosen products and sends the enquiry by WhatsApp or email,New
+13,9,Services,,"Bulk supply, custom sizes, import and export, and delivery",New,,,,,
+14,10,Industries,,"The industries Core Metal supplies, all on one page",New
+16,11,News & Blog,,"Company news and steel guides, for SEO and freshness",New
+17,12,News & Blog Details,,One page per article,New
+18,13,FAQs,,Answers common buyer questions,New
+19,14,Contact Us,,"Quote form with file upload, plus phone, WhatsApp, email and map. The ""Get a Quote"" button leads here",Revamped
+22,15,Privacy Policy,,"Legally required for forms, analytics and WhatsApp enquiries",Revamped
+23,16,Terms & Conditions,,Standard legal page,New
+25,,"System pages (404, 500, Thank You, search results) are built in addition to this list.",,,
+27,,,,"Revamped (existing page, redesigned)",7
+28,,,,"New (not on the current site, or only a placeholder today)",9
+29,,,,Total pages,16

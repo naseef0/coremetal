@@ -1,0 +1,38 @@
+source_row,col_1,col_2,col_3,col_4,col_5,col_6,col_7,col_8,col_9,col_10,col_11
+1,URL,/enquiry-cart/,,,,,,,,,
+2,Meta Title,Your Enquiry | Core Metal,,,,,,,,,25 characters
+3,Indexing,"noindex, nofollow",,,,,,,,,
+5,,,,,Website flow,,,,,,
+7,Header,"Global header (same on every page, see Navigation tab) | Enquiry icon shows the item count",,,,,,,,,
+9,Breadcrumb,Home  >  Your Enquiry,,,,,,,,,
+10,H1,Your Enquiry,,,,,,3 items,,,"Plain heading, no banner and no buttons | Desktop: product list on the left, 'Your Details' form on the right (form stays in view while scrolling) | Mobile: list first, form below"
+11,Subtext,"Check your items, add your details and send. We'll reply with a price and delivery timing within [X] working hours.",,,,,,,,,
+14,,,,,Section Break,,,,,,
+16,H2,Products,,,,,,Clear all,,,
+17,Table,Product,,Size / Grade,,Quantity,,Remove,,,"Each row: small image, name (links back to the product), size, grade, quantity with unit (pieces / metres / tonnes), remove | Changes save automatically, no 'Update' button | Quantity can also be typed"
+18,,[img]  Universal Beams,,203 x 133 x 25  |  S275  |  12 m [example],,–   20   +   pieces,,✕,,,
+19,,[img]  Hollow Sections,,100 x 100 x 6 mm  |  S355  |  [length],,–   150   +   metres,,✕,,,
+20,,[img]  Mild Steel Plate,,12 mm  |  S275  |  2 x 6 m,,–   5   +   tonnes,,✕,,,
+21,Link,Add more products,,,,,,,,,→ Products Overview | The list stays saved in the browser
+23,,,,,Section Break,,,,,,
+25,H2,Your Details,,,,,,,,,Same 4 required fields as the homepage quote form | * = required | Inline error under a field if it's left empty
+26,Form,Full Name *,,,,Company Name *,,,,,
+27,,Mobile / WhatsApp * (+971),,,,Email,,,,,
+28,,Emirate * ▾,,,,"Needed by (date, optional)",,,,,
+29,,"Notes (e.g. delivery site, project name, cutting or document needs)",,,,,,,,,
+30,Checkbox,☐  I need custom sizes or cutting,,,,,,,,,Optional tick | Flags the enquiry for the technical team [cutting service to confirm]
+31,Buttons,Send on WhatsApp,,,,Send by Email,,,,,"Send on WhatsApp: opens WhatsApp with the full list (product, size, grade, qty) and the buyer's details already typed | Send by Email: sends the enquiry to mail@coremetal.net [sales email to confirm] and a copy to the buyer | Both also save the enquiry on the website | [WhatsApp number to provide] | GA4: enquiry_submit on success, with the method (whatsapp or email)"
+32,,Our team replies within [X] working hours.  |  Your details are only used to reply to this enquiry.,,,,,,,,,
+34,,,,,Section Break,,,,,,
+36,,After Sending (thank-you state),,,,,,,,,
+38,Message,"✓  Thanks, [Name]. Your enquiry has been sent.",,,,,,,,,Enquiry list is cleared after sending | Continue Browsing → Products Overview
+39,,Reference: ENQ-[XXXX]  |  Our team will reply within [X] working hours. Need it faster? Message us on WhatsApp.,,,,,,,,,
+40,,,,WhatsApp Us,,Continue Browsing,,,,,
+42,,,,,Section Break,,,,,,
+44,,Empty State,,,,,,,,,Shown when the enquiry has no items
+46,Message,Your enquiry is empty,,,,,,,,,Browse Products → Products Overview | Send Your List → Contact Us quote form (file upload)
+47,,"Browse our products and tap '+ Add to Enquiry' on anything you need, or send us your bill of quantities directly.",,,,,,,,,
+48,,,,Browse Products,,Send Your List,,,,,
+50,,,,,Section Break,,,,,,
+52,Footer,Global footer (same as homepage),,,,,,,,,
+54,REF,https://coremetal.net/contact-us/ <https://coremetal.net/contact-us/>,,"<--- Current site has no enquiry cart, and the 'Get Quote Now' form on this page is broken (shows [wpforms id=""167""] as text)",,,,,,,

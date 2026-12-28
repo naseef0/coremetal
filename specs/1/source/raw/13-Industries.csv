@@ -1,0 +1,40 @@
+source_row,col_1,col_2,col_3,col_4,col_5,col_6,col_7,col_8,col_9,col_10,col_11,col_12
+1,PAGE SEO,,,,,,,,,,One page for all industries. No Industry Details pages: each industry links to the Products page with its Industry filter on
+2,URL,"/industries/ [suggested, new page]",,,,,,,,,
+3,Meta Title,Steel for Construction and Oil & Gas | Core Metal,,,,,,,,,49 characters
+4,Meta Description,"Structural steel, pipes and plates for fabrication, contracting, oil and gas, petrochemical and pipeline work in the UAE. See what each industry orders.",,,,,,,,,152 characters
+6,,,,,Website flow,,,,,,
+8,Header,"Global header (same on every page, see Navigation tab)",,,,,,,,,
+10,Breadcrumb,Home  >  Industries,,,,,,,,,
+11,H1,Steel for the Industries That Build the UAE,,,,,,,,,"Centred text banner, no image and no buttons | Row of 6 small line icons: tapping one scrolls to that industry's card below | Scrolls sideways on mobile"
+12,Subtext,"A workshop, a building site and a pipeline all need different steel. Find your industry below and see which products fit.",,,,,,,,,
+13,Icon Strip,[icon] Fabrication   [icon] General Contracting   [icon] Oil & Gas   [icon] Petrochemical   [icon] Pipelines   [icon] Engineering,,,,,,,,,
+15,,,,,Section Break,,,,,,
+17,H2,Who We Supply,,,,,,,,,"Industry cards: 4 in the first row, 2 centred in the second | Image of that industry using steel | 'Usually orders' items link to the product or category page | 'Shop for …' → Products Overview with that Industry filter on (no Industry Details page) | Each card has its own anchor (#fabrication, #contracting, #oil-gas, #petrochemical, #pipelines, #engineering) so the Industries menu and homepage tiles jump straight to it | [What each industry orders to confirm with Core Metal's sales team]",
+19,IMG,Industry image,,Industry image,,Industry image,,Industry image,,,,
+20,Title,Fabrication,,General Contracting,,Oil & Gas,,Petrochemical,,,,
+21,Intro,"Sections, plate and bar for steel workshops.",,Structural steel for buildings and site work.,,Pipes and plate for energy projects.,,"Pipe, plate and stainless steel for plant work.",,,,
+22,Orders,Usually orders: Angles  |  Flat Bar  |  Plates  |  Hollow Sections,,Usually orders: Beams  |  Columns  |  Hollow Sections  |  GI Sheets,,Usually orders: Seamless Pipes  |  Welded Pipes  |  Plates  |  GI Gratings,,Usually orders: Stainless Steel  |  Seamless Pipes  |  Plates  |  GI Gratings,,,,
+23,Link,Shop for Fabrication →,,Shop for Contracting →,,Shop for Oil & Gas →,,Shop for Petrochemical →,,,,
+25,IMG,,,Industry image,,Industry image,,,,,,
+26,Title,,,Pipelines,,Engineering [to confirm],,,,,,
+27,Intro,,,Line pipe in a wide range of diameters.,,"Heavy-wall pipe, round bar and plate for engineered parts.",,,,,,
+28,Orders,,,Usually orders: Seamless Pipes  |  ERW  |  SAW  |  LSAW,,Usually orders: Round Bar  |  Heavy Thickness Pipes  |  Plates,,,,,,
+29,Link,,,Shop for Pipelines →,,Shop for Engineering →,,,,,,
+38,,,,,Section Break,,,,,,
+40,H2,Starting a New Project?,,,,Image: drawings and steel sections on a site table,,,,,"Split band: text left, image right | One button: opens the Contact Us quote form at the file upload field"
+41,Subtext,"Send us your bill of quantities or drawings, and we'll price the steel and tell you what we hold in stock.",,,,,,,,,
+42,Button,Send Your BOQ,,,,,,,,,
+44,,,,,Section Break,,,,,,
+46,H2,Trusted by Fabricators and Contractors Across the UAE,,,,,,,,,"Client logo strip, greyscale, slow auto-scroll | Same logos as the homepage | [Client logos and permission to confirm]"
+48,Logos,[Logo]   [Logo]   [Logo]   [Logo]   [Logo]   [Logo]   [Logo]   [Logo],,,,,,,,,
+50,,,,,Section Break,,,,,,
+52,H2,Industry FAQs,,,,,,,,View All FAQs → (Link),Accordion: first question open
+54,Q,Do you supply small workshops as well as large projects?,,,,,,,+,,
+55,A,Yes. We supply large projects in bulk and also look after the regular day-to-day orders our customers place. [to confirm],,,,,,,,,
+56,Q,Can you help me choose the right section or grade?,,,,,,,+,,
+57,A,We can tell you what's available and suggest close alternatives. The final choice of section and grade should always come from your engineer.,,,,,,,,,
+58,Q,My industry isn't listed. Can you still help?,,,,,,,+,,
+59,A,Most likely. Send us your list and we'll tell you what we can supply.,,,,,,,,,
+61,,,,,Section Break,,,,,,
+63,Footer,Global footer (same as homepage),,,,,,,,,
