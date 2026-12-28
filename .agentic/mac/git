@@ -1,0 +1,5 @@
+#!/bin/sh
+# Only for agents on a Mac. Git stops when it may not read the settings in your home folder, which is closed to agents.
+# Claude Code removes this setting from an agent's commands, so it is set here.
+export GIT_CONFIG_GLOBAL=/dev/null
+exec /usr/bin/git "$@"

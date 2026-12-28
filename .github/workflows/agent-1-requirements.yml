@@ -1,0 +1,23 @@
+name: "Agent 1: Business Analyst"
+on:
+  workflow_dispatch:
+    inputs:
+      issue: { description: "Ticket number", required: true, type: string }
+  issues:
+    types: [labeled]
+
+permissions: {}
+
+jobs:
+  run:
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'agent-ready'
+    concurrency: { group: "agentic-agent/${{ inputs.issue || github.event.issue.number }}", cancel-in-progress: false }
+    permissions: { contents: write, issues: write, pull-requests: write, actions: write, statuses: write }
+    uses: ./.github/workflows/agentic-run.yml
+    with:
+      stage: business-analyst
+      issue: ${{ inputs.issue || format('{0}', github.event.issue.number) }}
+    secrets:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      AGENTIC_LEDGER_TOKEN: ${{ secrets.AGENTIC_LEDGER_TOKEN }}
+      AGENTIC_TEST_ENV: ${{ secrets.AGENTIC_TEST_ENV }}

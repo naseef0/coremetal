@@ -1,0 +1,15 @@
+node_modules/
+out/
+.cache/
+.streak/
+.streak-cache/
+.prebuild/
+public/styles/tailwind.css
+.env
+.env.*
+!.env.example
+test-results/
+playwright-report/
+.agentic-run/
+*.log
+.DS_Store

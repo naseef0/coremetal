@@ -1,0 +1,29 @@
+# Approval 3. GitHub always runs the first two events in the default branch's version, so a pull request cannot change its own check.
+# agentic-quality.yml starts it on the default branch when the free checks end, because the approval needs their result.
+# It never checks out or runs anything from the pull request.
+name: "Approval 3"
+on:
+  workflow_run:
+    workflows: ["Review sent"]
+    types: [completed]
+  pull_request_target:
+    types: [opened, reopened, synchronize, ready_for_review]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency: { group: agentic-approval, cancel-in-progress: false }
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { contents: read, issues: write, pull-requests: write, statuses: write, actions: write }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ github.event.repository.default_branch }}" }
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          AGENTIC_LEDGER_TOKEN: ${{ secrets.AGENTIC_LEDGER_TOKEN }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: node .agentic/scripts/approval.mjs

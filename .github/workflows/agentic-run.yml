@@ -1,0 +1,189 @@
+# Runs one agent. Called by the stage workflows, not started directly.
+# The agent job can only read the repository. The publish job checks and pushes its work.
+name: "Agent run (shared)"
+on:
+  workflow_call:
+    inputs:
+      stage: { required: true, type: string }
+      issue: { required: true, type: string }
+      round: { required: false, type: string, default: "1" }
+    secrets:
+      ANTHROPIC_API_KEY: { required: true }
+      AGENTIC_LEDGER_TOKEN: { required: true }
+      AGENTIC_TEST_ENV: { required: false }
+      SANITY_TEST_TOKEN: { required: false }
+      PEXELS_API_KEY: { required: false }
+
+permissions: {}
+
+env:
+  STAGE: ${{ inputs.stage }}
+  ISSUE: ${{ inputs.issue }}
+  ROUND: ${{ inputs.round }}
+  DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+
+jobs:
+  gate:
+    name: Check approvals
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { contents: read, issues: write, pull-requests: read, statuses: read }
+    outputs:
+      proceed: ${{ steps.gate.outputs.proceed }}
+      round: ${{ steps.gate.outputs.round }}
+      mode: ${{ steps.gate.outputs.mode }}
+      sha: ${{ steps.gate.outputs.sha }}
+      app_dir: ${{ steps.gate.outputs.app_dir }}
+      timeout: ${{ steps.gate.outputs.timeout }}
+      max_usd: ${{ steps.gate.outputs.max_usd }}
+      limited_by: ${{ steps.gate.outputs.limited_by }}
+      attempt: ${{ steps.gate.outputs.attempt }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ github.event.repository.default_branch }}", fetch-depth: 0 }
+      - id: gate
+        env: { GH_TOKEN: "${{ github.token }}", EVENT_NAME: "${{ github.event_name }}", LABEL: "${{ github.event.label.name }}", AGENTIC_LEDGER_TOKEN: "${{ secrets.AGENTIC_LEDGER_TOKEN }}" }
+        run: node .agentic/scripts/gate.mjs
+
+  agent:
+    name: Run the agent (read-only)
+    needs: gate
+    if: needs.gate.outputs.proceed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ fromJSON(needs.gate.outputs.timeout) }}
+    permissions: { contents: read, issues: read, pull-requests: read }
+    outputs:
+      started: ${{ steps.start.outputs.started || 'no' }}
+    steps:
+      - run: echo "AGENTIC_JOB_START=$(date +%s)" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v4
+        with: { ref: "${{ needs.gate.outputs.sha }}", fetch-depth: 0, persist-credentials: false }
+      - name: Use the approved agent rules from the default branch
+        run: |
+          rm -rf .agentic .claude .github
+          git checkout --quiet "origin/$DEFAULT_BRANCH" -- .agentic .claude .github
+          git reset --quiet
+      - uses: ./.github/actions/agentic-setup
+        with:
+          app_dir: ${{ needs.gate.outputs.app_dir }}
+          install: ${{ inputs.stage != 'business-analyst' && inputs.stage != 'site-planner' && inputs.stage != 'code-reviewer' }}
+          public_env: ${{ vars.AGENTIC_PUBLIC_ENV }}
+      - run: npm install --global --silent @anthropic-ai/claude-code@2.1.357
+      - name: Save the ticket for the agent
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: node .agentic/scripts/context.mjs
+      # Before the agent starts, because agents cannot reach websites.
+      - name: Record the old website
+        if: inputs.stage == 'business-analyst' || inputs.stage == 'site-planner'
+        timeout-minutes: 25
+        continue-on-error: true
+        run: node .agentic/scripts/old-site.mjs
+      # Before the agent starts, so it never holds this key. Without the key, the agent uses grey boxes.
+      - name: Get stand-in photos
+        if: inputs.stage == 'ui-developer'
+        timeout-minutes: 5
+        continue-on-error: true
+        env: { PEXELS_API_KEY: "${{ secrets.PEXELS_API_KEY }}" }
+        run: node .agentic/scripts/photos.mjs "$ISSUE"
+      - id: start
+        run: echo "started=true" >> "$GITHUB_OUTPUT"
+      - name: Run
+        env: { ANTHROPIC_API_KEY: "${{ secrets.ANTHROPIC_API_KEY }}", ROUND: "${{ needs.gate.outputs.round }}", MODE: "${{ needs.gate.outputs.mode }}", AGENTIC_MAX_USD: "${{ needs.gate.outputs.max_usd }}", GATE_ATTEMPT: "${{ needs.gate.outputs.attempt }}" }
+        run: node .agentic/scripts/run-agent.mjs
+      - name: Collect changes
+        run: node .agentic/scripts/collect.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agent-output
+          include-hidden-files: true
+          path: |
+            .agentic-run/changes.patch
+            .agentic-run/result.json
+
+  publish:
+    name: Check and push changes
+    needs: [gate, agent]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { contents: write, issues: write, pull-requests: write }
+    outputs:
+      sha: ${{ steps.publish.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ github.event.repository.default_branch }}", fetch-depth: 0 }
+      - uses: actions/download-artifact@v4
+        with: { name: agent-output, path: .agentic-run }
+      - id: publish
+        env: { GH_TOKEN: "${{ github.token }}", BASE_SHA: "${{ needs.gate.outputs.sha }}", MODE: "${{ needs.gate.outputs.mode }}", AGENTIC_TEST_ENV: "${{ secrets.AGENTIC_TEST_ENV }}" }
+        run: node .agentic/scripts/publish.mjs
+
+  quality:
+    needs: [gate, publish]
+    # The Code Reviewer and a technical plan change no code, so there is nothing new to check.
+    if: needs.gate.outputs.mode != 'plan' && inputs.stage != 'business-analyst' && inputs.stage != 'site-planner' && inputs.stage != 'code-reviewer'
+    permissions: { contents: read, statuses: write, actions: write }
+    uses: ./.github/workflows/agentic-quality.yml
+    with:
+      sha: ${{ needs.publish.outputs.sha }}
+      issue: ${{ inputs.issue }}
+      app_dir: ${{ needs.gate.outputs.app_dir }}
+
+  fill:
+    name: Fill the Sanity test dataset
+    needs: [gate, publish, quality]
+    if: inputs.stage == 'js-developer' && needs.quality.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { contents: read }
+    outputs:
+      state: ${{ steps.fill.outputs.state }}
+      documents: ${{ steps.fill.outputs.documents }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ needs.publish.outputs.sha }}", fetch-depth: 0, persist-credentials: false }
+      - name: Use the approved scripts from the default branch
+        run: |
+          rm -rf .agentic
+          git checkout --quiet "origin/$DEFAULT_BRANCH" -- .agentic
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      # Installed outside the project. Nothing the agent wrote runs in this job, because it holds a key.
+      - run: npm install --global --silent @sanity/cli@8.43.1
+        working-directory: ${{ runner.temp }}
+      - id: fill
+        env: { SANITY_TEST_TOKEN: "${{ secrets.SANITY_TEST_TOKEN }}" }
+        run: node .agentic/scripts/fill-sanity.mjs "$ISSUE"
+
+  finish:
+    name: Report and pick the next step
+    needs: [gate, agent, publish, quality, fill]
+    if: always() && needs.gate.outputs.proceed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { contents: write, issues: write, pull-requests: write, actions: write }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ github.event.repository.default_branch }}", fetch-depth: 0 }
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: { name: agent-output, path: .agentic-run }
+      - uses: actions/download-artifact@v4
+        if: needs.quality.result != 'skipped'
+        continue-on-error: true
+        with: { name: quality, path: .agentic-run }
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          AGENTIC_LEDGER_TOKEN: ${{ secrets.AGENTIC_LEDGER_TOKEN }}
+          AGENT: ${{ needs.agent.result }}
+          STARTED: ${{ needs.agent.outputs.started }}
+          LIMITED_BY: ${{ needs.gate.outputs.limited_by }}
+          ROUND: ${{ needs.gate.outputs.round }}
+          MODE: ${{ needs.gate.outputs.mode }}
+          GATE_ATTEMPT: ${{ needs.gate.outputs.attempt }}
+          SHA: ${{ needs.publish.outputs.sha }}
+          PUBLISH: ${{ needs.publish.result }}
+          QUALITY: ${{ needs.quality.result }}
+          FILLED: ${{ needs.fill.result == 'failure' && 'failed' || needs.fill.outputs.state }}
+          FILLED_DOCUMENTS: ${{ needs.fill.outputs.documents }}
+          AGENTIC_TEST_ENV: ${{ secrets.AGENTIC_TEST_ENV }}
+        run: node .agentic/scripts/finish.mjs

@@ -1,0 +1,19 @@
+# Started by a person. Reads the shared log and shows a page in the Actions tab. It calls no AI and changes nothing.
+name: "Report"
+on:
+  workflow_dispatch:
+    inputs:
+      what: { description: "A ticket number, or: lessons, models", required: true, type: string }
+
+permissions: {}
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { contents: read }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ github.event.repository.default_branch }}" }
+      - env: { AGENTIC_LEDGER_TOKEN: "${{ secrets.AGENTIC_LEDGER_TOKEN }}", WHAT: "${{ inputs.what }}" }
+        run: node .agentic/scripts/report.mjs "$WHAT"

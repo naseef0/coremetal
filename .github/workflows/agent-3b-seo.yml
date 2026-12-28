@@ -1,0 +1,22 @@
+name: "Agent 3b: SEO and GEO"
+on:
+  workflow_dispatch:
+    inputs:
+      issue: { description: "Ticket number", required: true, type: string }
+      round: { description: "Round. 1 is the first attempt", required: false, default: "1", type: string }
+
+permissions: {}
+
+jobs:
+  run:
+    concurrency: { group: "agentic-agent/${{ inputs.issue }}", cancel-in-progress: false }
+    permissions: { contents: write, issues: write, pull-requests: write, actions: write, statuses: write }
+    uses: ./.github/workflows/agentic-run.yml
+    with:
+      stage: seo
+      issue: ${{ inputs.issue }}
+      round: ${{ inputs.round || '1' }}
+    secrets:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      AGENTIC_LEDGER_TOKEN: ${{ secrets.AGENTIC_LEDGER_TOKEN }}
+      AGENTIC_TEST_ENV: ${{ secrets.AGENTIC_TEST_ENV }}

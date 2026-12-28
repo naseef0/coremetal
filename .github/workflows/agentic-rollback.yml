@@ -1,0 +1,62 @@
+# Started by a person. Makes a pull request that undoes a merged ticket, and tests it. It merges and deploys nothing.
+name: "Rollback"
+on:
+  workflow_dispatch:
+    inputs:
+      issue: { description: "Ticket number", required: true, type: string }
+      reason: { description: "Why it must be undone", required: true, type: string }
+
+permissions: {}
+
+# The same group as the agents, so nothing else works on the ticket at the same time.
+concurrency: { group: "agentic-agent/${{ inputs.issue }}", cancel-in-progress: false }
+
+env:
+  ISSUE: ${{ inputs.issue }}
+  DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+
+jobs:
+  prepare:
+    name: Undo the merge on a branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { contents: write, issues: write, pull-requests: write, statuses: write }
+    outputs:
+      sha: ${{ steps.prepare.outputs.sha }}
+      app_dir: ${{ steps.app.outputs.app_dir }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ github.event.repository.default_branch }}", fetch-depth: 0 }
+      - id: app
+        run: echo "app_dir=$(node -p 'JSON.parse(require("fs").readFileSync(".agentic/config.json")).appDir')" >> "$GITHUB_OUTPUT"
+      - id: prepare
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ACTOR: ${{ github.triggering_actor }}
+          REASON: ${{ inputs.reason }}
+          AGENTIC_LEDGER_TOKEN: ${{ secrets.AGENTIC_LEDGER_TOKEN }}
+        run: node .agentic/scripts/rollback.mjs
+
+  quality:
+    name: Test the rollback
+    needs: prepare
+    permissions: { contents: read, statuses: write, actions: write }
+    uses: ./.github/workflows/agentic-quality.yml
+    with:
+      sha: ${{ needs.prepare.outputs.sha }}
+      # The ticket's own requirements are undone too, so the whole site is checked.
+      issue: site
+      app_dir: ${{ needs.prepare.outputs.app_dir }}
+
+  result:
+    name: Say how it went
+    needs: [prepare, quality]
+    if: always() && needs.prepare.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { contents: read, issues: write, pull-requests: read }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ github.event.repository.default_branch }}" }
+      - env: { GH_TOKEN: "${{ github.token }}", QUALITY: "${{ needs.quality.result }}" }
+        run: node .agentic/scripts/rollback.mjs result

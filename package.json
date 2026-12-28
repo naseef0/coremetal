@@ -1,0 +1,27 @@
+{
+  "name": "streak-site",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "css-build": "tailwindcss -i ./src/common/styles/input.css -o ./public/styles/tailwind.css",
+    "css-dev": "tailwindcss -i ./src/common/styles/input.css -o ./public/styles/tailwind.css --watch",
+    "dev:streak": "streak-forge dev",
+    "dev": "concurrently -k -n TAILWIND,STREAK \"bun run css-dev\" \"bun run dev:streak\"",
+    "build": "bun run css-build && streak-forge build",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "streak-forge": "4.1.20-beta.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@tailwindcss/cli": "4.3.5",
+    "@types/bun": "1.5.0",
+    "concurrently": "10.1.0",
+    "lighthouse": "12.8.2",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.1.2"
+  }
+}

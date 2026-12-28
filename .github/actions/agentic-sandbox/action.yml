@@ -1,0 +1,20 @@
+name: Set up the sandbox
+description: Installs what limits agents and checks. Stops the job, before any cost, if the limits cannot work
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        sudo apt-get update -qq
+        sudo apt-get install -y -qq --no-install-recommends bubblewrap socat
+        # Ubuntu's own rule for bwrap takes away a permission that Claude's sandbox needs. This is the rule from Claude Code's documentation.
+        echo "Rules for bwrap before: $(sudo grep -h bwrap /sys/kernel/security/apparmor/profiles | tr '\n' ';')"
+        for f in $(sudo grep -lsE '(^|[^a-z_])/usr/bin/bwrap' /etc/apparmor.d/* || true); do sudo apparmor_parser -R "$f" || true; sudo rm -f "$f"; done
+        printf '%s\n' 'abi <abi/4.0>,' 'include <tunables/global>' 'profile bwrap /usr/bin/bwrap flags=(unconfined) {' '  userns,' '}' | sudo tee /etc/apparmor.d/bwrap > /dev/null
+        sudo apparmor_parser -r /etc/apparmor.d/bwrap
+        # Ubuntu 24.04 blocks the sandbox by default. This machine is deleted after the run.
+        if [ -f /proc/sys/kernel/apparmor_restrict_unprivileged_userns ]; then sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0; fi
+        bwrap --ro-bind / / --dev /dev --proc /proc --unshare-pid --unshare-net true
+        # The same step that Claude's sandbox takes inside bwrap.
+        bwrap --ro-bind / / --dev /dev --proc /proc --unshare-user --unshare-pid unshare --user --map-root-user --mount true
+        socat -V > /dev/null

@@ -1,0 +1,43 @@
+name: Set up the site
+description: Installs Bun, the project's packages and a browser
+inputs:
+  app_dir: { required: true, description: Website folder }
+  install: { default: "true", description: Install the project's packages }
+  public_env: { default: "", description: Settings that are not secret, in .env format }
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with: { node-version: 22 }
+    - uses: oven-sh/setup-bun@v2
+      with: { bun-version: 1.2.21 }
+    - uses: ./.github/actions/agentic-sandbox
+    - name: Install packages
+      if: inputs.install == 'true'
+      shell: bash
+      env:
+        APP_DIR: ${{ inputs.app_dir }}
+        PUBLIC_ENV: ${{ inputs.public_env }}
+      run: |
+        cd "$APP_DIR"
+        if [ -f bun.lock ]; then bun install --frozen-lockfile --ignore-scripts; elif [ -f package.json ]; then bun install --ignore-scripts; fi
+        cd "$GITHUB_WORKSPACE"
+        STUDIO=$(node -p 'JSON.parse(require("fs").readFileSync(".agentic/config.json")).studioDir || ""')
+        if [ -n "$STUDIO" ] && [ -f "$STUDIO/bun.lock" ]; then (cd "$STUDIO" && bun install --frozen-lockfile --ignore-scripts); elif [ -n "$STUDIO" ] && [ -f "$STUDIO/package.json" ]; then (cd "$STUDIO" && bun install --ignore-scripts); fi
+        node .agentic/scripts/public-env.mjs
+    - name: Install a browser
+      shell: bash
+      env:
+        APP_DIR: ${{ inputs.app_dir }}
+      run: |
+        # The checks use this separate copy. The project's own copy only runs the browser tests.
+        npm install --silent --ignore-scripts --prefix "$RUNNER_TEMP/playwright" @playwright/test@1.66.1 lighthouse@12.8.2
+        "$RUNNER_TEMP/playwright/node_modules/.bin/playwright" install --with-deps chromium
+        echo "PLAYWRIGHT_ROOT=$RUNNER_TEMP/playwright" >> "$GITHUB_ENV"
+        # The browser tests need the browser of the project's own version. A fresh copy of that version downloads it,
+        # because an agent may have changed the packages, and nothing of the project may run in this step.
+        VERSION=$(node -p 'try { JSON.parse(require("fs").readFileSync(process.env.APP_DIR + "/node_modules/@playwright/test/package.json")).version } catch { "" }')
+        if [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] && [ "$VERSION" != "1.66.1" ]; then
+          npm install --silent --ignore-scripts --prefix "$RUNNER_TEMP/project-playwright" "@playwright/test@$VERSION"
+          "$RUNNER_TEMP/project-playwright/node_modules/.bin/playwright" install chromium
+        fi

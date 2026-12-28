@@ -1,0 +1,25 @@
+# Started by a person, after somebody has deployed the site. It only reads the live site.
+name: "Live site check"
+on:
+  workflow_dispatch:
+    inputs:
+      issue: { description: "Ticket number", required: true, type: string }
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: { contents: read, issues: write }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ github.event.repository.default_branch }}" }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ inputs.issue }}
+          ACTOR: ${{ github.triggering_actor }}
+          AGENTIC_LEDGER_TOKEN: ${{ secrets.AGENTIC_LEDGER_TOKEN }}
+        run: node .agentic/scripts/live-check.mjs

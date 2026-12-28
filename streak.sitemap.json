@@ -1,0 +1,16 @@
+[
+  {
+    "url": "/",
+    "renderConfig": {
+      "renderId": "homeRenderId",
+      "version": "1.0.0",
+      "metadata": {},
+      "dataHandler": "HomeDataHandler",
+      "rootLayout": "MainLayout",
+      "widgets": [
+        { "id": "PageHead", "type": "PageHead" },
+        { "id": "HomeIntro", "type": "HomeIntro" }
+      ]
+    }
+  }
+]

@@ -1,0 +1,26 @@
+name: Bug
+description: Something on an existing site does not work as it should
+title: "[Bug] "
+body:
+  - type: input
+    id: pages
+    attributes: { label: Pages affected, placeholder: "/cart" }
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes: { label: Steps to reproduce, placeholder: "1. Open the site" }
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes: { label: Expected result }
+    validations: { required: true }
+  - type: textarea
+    id: actual
+    attributes: { label: Actual result, description: "How often it happens, and any error message as text. Agents cannot open attached screenshots." }
+    validations: { required: true }
+  - type: input
+    id: where
+    attributes: { label: Where, placeholder: "iPhone, Safari, live site" }
+  - type: textarea
+    id: notes
+    attributes: { label: Anything else, description: "Do not paste passwords or keys." }

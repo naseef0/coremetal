@@ -1,0 +1,131 @@
+name: "Agent 5: Release"
+on:
+  workflow_dispatch:
+    inputs:
+      issue: { description: "Ticket number", required: true, type: string }
+  pull_request:
+    types: [closed]
+
+permissions: {}
+
+# The same group as the other agents, so only one works on a ticket at a time.
+# Only a merged pull request from this repository joins it. Any other one could push a waiting agent out of the queue.
+concurrency: { group: "agentic-${{ github.event_name == 'workflow_dispatch' && format('agent/{0}', inputs.issue) || (github.event.pull_request.merged && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref) || format('ignored-{0}', github.run_id) }}", cancel-in-progress: false }
+
+env:
+  STAGE: release
+  ISSUE: ${{ inputs.issue }}
+  HEAD_REF: ${{ github.head_ref }}
+  DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+
+jobs:
+  gate:
+    name: Check the merge
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.merged && startsWith(github.head_ref, 'agent/') && github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { contents: read, issues: write, pull-requests: read }
+    outputs:
+      proceed: ${{ steps.gate.outputs.proceed }}
+      sha: ${{ steps.gate.outputs.sha }}
+      previous: ${{ steps.gate.outputs.previous }}
+      app_dir: ${{ steps.gate.outputs.app_dir }}
+      timeout: ${{ steps.gate.outputs.timeout }}
+      issue: ${{ steps.ticket.outputs.issue }}
+      max_usd: ${{ steps.gate.outputs.max_usd }}
+      limited_by: ${{ steps.gate.outputs.limited_by }}
+      attempt: ${{ steps.gate.outputs.attempt }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ github.event.repository.default_branch }}", fetch-depth: 0 }
+      - id: ticket
+        run: |
+          ISSUE="${ISSUE:-${HEAD_REF#agent/}}"
+          [[ "$ISSUE" =~ ^[1-9][0-9]*$ ]] || { echo "Not a ticket branch"; exit 1; }
+          echo "ISSUE=$ISSUE" >> "$GITHUB_ENV"
+          echo "issue=$ISSUE" >> "$GITHUB_OUTPUT"
+      - id: gate
+        env: { GH_TOKEN: "${{ github.token }}", EVENT_NAME: "${{ github.event_name }}", AGENTIC_LEDGER_TOKEN: "${{ secrets.AGENTIC_LEDGER_TOKEN }}" }
+        run: node .agentic/scripts/gate.mjs
+
+  quality:
+    name: Final checks
+    needs: gate
+    if: needs.gate.outputs.proceed == 'true'
+    permissions: { contents: read, statuses: write, actions: write }
+    uses: ./.github/workflows/agentic-quality.yml
+    with:
+      sha: ${{ needs.gate.outputs.sha }}
+      issue: ${{ needs.gate.outputs.issue }}
+      app_dir: ${{ needs.gate.outputs.app_dir }}
+      final: true
+
+  agent:
+    name: Write the release notes (read-only)
+    needs: [gate, quality]
+    if: always() && needs.gate.outputs.proceed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ fromJSON(needs.gate.outputs.timeout) }}
+    permissions: { contents: read, issues: read, pull-requests: read }
+    env:
+      ISSUE: ${{ needs.gate.outputs.issue }}
+    outputs:
+      started: ${{ steps.start.outputs.started || 'no' }}
+    steps:
+      - run: echo "AGENTIC_JOB_START=$(date +%s)" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v4
+        with: { ref: "${{ needs.gate.outputs.sha }}", fetch-depth: 0, persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: { name: quality, path: .agentic-run }
+      - run: npm install --global --silent @anthropic-ai/claude-code@2.1.357
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ needs.gate.outputs.sha }}
+          PREVIOUS: ${{ needs.gate.outputs.previous }}
+        run: |
+          git checkout --quiet "origin/$DEFAULT_BRANCH" -- .agentic .claude .github
+          node .agentic/scripts/context.mjs
+          printf '{"merged":"%s","previous":"%s"}\n' "$SHA" "$PREVIOUS" > .agentic-run/release-context.json
+      - uses: ./.github/actions/agentic-sandbox
+      - id: start
+        run: echo "started=true" >> "$GITHUB_OUTPUT"
+      - env: { ANTHROPIC_API_KEY: "${{ secrets.ANTHROPIC_API_KEY }}", AGENTIC_MAX_USD: "${{ needs.gate.outputs.max_usd }}", GATE_ATTEMPT: "${{ needs.gate.outputs.attempt }}" }
+        run: node .agentic/scripts/run-agent.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agent-output
+          include-hidden-files: true
+          path: .agentic-run/result.json
+
+  finish:
+    name: Post the checklist
+    needs: [gate, quality, agent]
+    if: always() && needs.gate.outputs.proceed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { contents: read, issues: write, pull-requests: read, statuses: write }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ github.event.repository.default_branch }}", fetch-depth: 0 }
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: { name: agent-output, path: .agentic-run }
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: { name: quality, path: .agentic-run }
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ needs.gate.outputs.issue }}
+          SHA: ${{ needs.gate.outputs.sha }}
+          PREVIOUS: ${{ needs.gate.outputs.previous }}
+          QUALITY: ${{ needs.quality.result }}
+          AGENTIC_LEDGER_TOKEN: ${{ secrets.AGENTIC_LEDGER_TOKEN }}
+          AGENT: ${{ needs.agent.result }}
+          STARTED: ${{ needs.agent.outputs.started }}
+          LIMITED_BY: ${{ needs.gate.outputs.limited_by }}
+          GATE_ATTEMPT: ${{ needs.gate.outputs.attempt }}
+          AGENTIC_TEST_ENV: ${{ secrets.AGENTIC_TEST_ENV }}
+        run: node .agentic/scripts/finish-release.mjs

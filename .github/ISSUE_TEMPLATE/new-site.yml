@@ -1,0 +1,31 @@
+name: New site
+description: Build a Streak.js site from an architecture sheet
+title: "[New site] "
+body:
+  - type: input
+    id: sheet
+    attributes: { label: Architecture sheet, description: "Path in this repository, such as intake/client.xlsx. Leave empty if there is none, and add the plan-ready label to have one drafted." }
+  - type: textarea
+    id: material
+    attributes: { label: Client material, description: "Without a sheet: paths of the brief, profile or brochure in intake/" }
+  - type: input
+    id: old
+    attributes: { label: Old website, description: "Its address, if there is one. Only this site is recorded.", placeholder: "https://www.example.com" }
+  - type: input
+    id: design
+    attributes: { label: Design, description: "Folder of exported Figma images, such as intake/design/, if there is one" }
+  - type: textarea
+    id: goal
+    attributes: { label: What is needed and why }
+    validations: { required: true }
+  - type: dropdown
+    id: content
+    attributes: { label: Content source, options: [Sheet only, Sanity, Not decided] }
+    validations: { required: true }
+  - type: dropdown
+    id: shop
+    attributes: { label: Shop, options: [No products, Product catalogue without cart, Full shop, Not decided] }
+    validations: { required: true }
+  - type: textarea
+    id: notes
+    attributes: { label: Anything else, description: "Do not paste passwords or keys." }

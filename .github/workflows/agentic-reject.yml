@@ -1,0 +1,24 @@
+name: "Send work back or resume"
+on:
+  issue_comment:
+    types: [created]
+
+permissions: {}
+
+jobs:
+  reject:
+    if: "!github.event.issue.pull_request && (startsWith(github.event.comment.body, '/reject') || startsWith(github.event.comment.body, '/resume') || startsWith(github.event.comment.body, '/missed'))"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { contents: read, issues: write, pull-requests: write, statuses: write, actions: write }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ github.event.repository.default_branch }}" }
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          AGENTIC_LEDGER_TOKEN: ${{ secrets.AGENTIC_LEDGER_TOKEN }}
+          ACTOR: ${{ github.event.sender.login }}
+          BODY: ${{ github.event.comment.body }}
+          ISSUE: ${{ github.event.issue.number }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: node .agentic/scripts/reject.mjs

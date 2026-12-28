@@ -1,0 +1,78 @@
+{
+  "tracker": "github",
+  "profile": "streakjs",
+  "appDir": ".",
+  "automation": "connected",
+  "deploymentChecked": false,
+  "streakForge": { "version": "4.1.20-beta.0" },
+  "site": { "name": "coremetal", "url": "https://coremetal.com" },
+  "seo": { "files": "static", "hiddenPages": ["cart", "404", "500"] },
+  "languages": ["en"],
+  "contentSource": "sanity",
+  "studioDir": "studio",
+  "sanityTest": { "projectId": "", "dataset": "test" },
+  "shopLevel": "catalogue",
+  "approvers": {
+    "productOwner": ["naseef0"],
+    "designLead": ["naseef0"],
+    "techLead": ["naseef0"],
+    "releaseOwner": ["naseef0"]
+  },
+  "models": {
+    "site-planner": "sonnet",
+    "business-analyst": "opus",
+    "ui-developer": "opus",
+    "design-reviewer": "opus",
+    "js-developer": "opus",
+    "seo": "sonnet",
+    "code-reviewer": "opus",
+    "qa": "opus",
+    "release": "sonnet"
+  },
+  "modelsAfterFailure": { "ui-developer": "opus", "js-developer": "opus", "seo": "opus" },
+  "lessons": { "casesForProposal": 2, "ticketsToCompare": 5 },
+  "network": {
+    "ui-developer": [
+      { "host": "fonts.googleapis.com", "why": "Finding a font. The public list of Google Fonts" },
+      { "host": "fonts.gstatic.com", "why": "Downloading that font into public/fonts" }
+    ],
+    "js-developer": [{ "host": "registry.npmjs.org", "why": "Adding a package. The public list of JavaScript packages" }]
+  },
+  "publicSettings": ["SANITY_PROJECT_ID", "SANITY_DATASET"],
+  "budget": {
+    "ledgerRepo": "",
+    "monthlyUsd": 100,
+    "monthlyAlertPercent": 70,
+    "ticketWarnUsd": 20,
+    "ticketStopUsd": 35,
+    "marginUsd": 0.5,
+    "minRunUsd": 1
+  },
+  "technicalPlan": {
+    "pages": 6,
+    "criteria": 20,
+    "types": ["new site", "conversion"],
+    "shopLevels": ["full"],
+    "riskWords": ["payment", "checkout", "login", "password", "personal data", "file upload", "migration"]
+  },
+  "fastLane": { "enabled": true, "confirmedBy": "techLead", "types": ["change request"], "pages": 2, "criteria": 6 },
+  "limits": {
+    "fixRounds": 3,
+    "sameFaultRounds": 2,
+    "timeoutMinutes": 40,
+    "maxBudgetUsd": 10,
+    "stageBudgetUsd": { "release": 1 },
+    "maxTurns": {
+      "site-planner": 80,
+      "business-analyst": 60,
+      "ui-developer": 120,
+      "design-reviewer": 80,
+      "js-developer": 120,
+      "seo": 100,
+      "code-reviewer": 50,
+      "qa": 100,
+      "release": 8
+    }
+  },
+  "quality": { "pages": "spec", "maxPages": 200, "lighthouse": { "min": 95, "maxPages": 5 } }
+}

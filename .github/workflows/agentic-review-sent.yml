@@ -1,0 +1,17 @@
+# Only tells "Approval 3" that a review came in. GitHub runs this file in the pull request's own version,
+# so it has no permissions and decides nothing.
+name: "Review sent"
+on:
+  pull_request_review:
+    types: [submitted, dismissed]
+
+permissions: {}
+
+jobs:
+  sent:
+    if: startsWith(github.event.pull_request.head.ref, 'agent/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions: {}
+    steps:
+      - run: echo "A review was sent."
