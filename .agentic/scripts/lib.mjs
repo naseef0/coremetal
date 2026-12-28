@@ -632,6 +632,8 @@ const squash = (s) => decode(s).replace(/[\u2018\u2019]/g, "'").replace(/[\u201c
 
 /** Pages the approved requirements leave for later, without the last "/". Links to them pass until the final check. */
 export const notBuiltYet = (md) => new Set([...(section(md ?? "", "Pages not built yet") ?? "").matchAll(/^\s*[-*]\s+`?(\/[^\s`#?]+)`?\s*$/gm)].map((m) => m[1].replace(/\/$/, "")));
+/** The same for the whole site: a page that one ticket left for later is still missing in the next ticket, until a ticket builds it. specs: the text of every requirements file. */
+export const notBuiltOnSite = (specs) => { const built = new Set(specs.flatMap((md) => parseSpec(md).pages.map((p) => p.replace(/\/$/, "")))); return new Set(specs.flatMap((md) => [...notBuiltYet(md)]).filter((p) => !built.has(p))); };
 
 /** Approved copy and links from content.csv that the rendered page does not contain. */
 export function copyProblems(rows, url, html) {

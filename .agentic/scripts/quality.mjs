@@ -11,7 +11,7 @@ import { lighthouseScores } from "./lighthouse.mjs";
 import { designProblems } from "./design-lib.mjs";
 import { studioCheck } from "./studio-lib.mjs";
 import { crawlFileProblems, hiddenProblems, languageProblems, seoProblems, trackerProblems } from "./seo-lib.mjs";
-import { notBuiltYet, trackingSetting, SECRET, envValues, secretValues, redact, ROOT, RUN_DIR, UNCONFIRMED, appPath, arg, copyProblems, limitedChecks, loadPlaywright, parseCsv, flag, parseSpec, readConfig, reviewProblems, sectionProblems, specProblems, ticketId } from "./lib.mjs";
+import { notBuiltOnSite, trackingSetting, SECRET, envValues, secretValues, redact, ROOT, RUN_DIR, UNCONFIRMED, appPath, arg, copyProblems, limitedChecks, loadPlaywright, parseCsv, flag, parseSpec, readConfig, reviewProblems, sectionProblems, specProblems, ticketId } from "./lib.mjs";
 
 const config = readConfig(), app = appPath(config), final = flag("final"), quick = flag("quick") && !final;
 if (flag("report")) {
@@ -142,7 +142,8 @@ async function checkRunningSite() {
     const pages = (config.quality.pages === "spec" && listed.length ? listed : all).slice(0, config.quality.maxPages);
     const bad = [], wrongCopy = [], checked = [];
     // Agreed by the product owner, in the approved requirements. The final check still counts them as broken.
-    const later = final ? new Set() : notBuiltYet(spec), skipped = new Set();
+    const folder = path.join(ROOT, "specs"), every = fs.existsSync(folder) ? fs.readdirSync(folder).filter((f) => /^\d+\.md$/.test(f)).map((f) => fs.readFileSync(path.join(folder, f), "utf8")) : [];
+    const later = final ? new Set() : notBuiltOnSite(every), skipped = new Set();
     const contentFile = id && path.join(ROOT, `specs/${id}/content.csv`);
     const content = contentFile && fs.existsSync(contentFile) ? parseCsv(fs.readFileSync(contentFile, "utf8")) : null;
     for (const url of pages) {
