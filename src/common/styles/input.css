@@ -43,6 +43,13 @@
 }
 
 @layer base {
+  /* Heights of the header row. --header-loss is the most it loses on scroll: the hero (Hero.tsx) starts that far under it. */
+  :root {
+    --header-phone: 4rem;
+    --header-desktop: 5rem;
+    --header-low: 3.5rem;
+    --header-loss: calc(var(--header-desktop) - var(--header-low));
+  }
   html {
     scroll-padding-top: 6rem;
     -webkit-tap-highlight-color: rgb(3 78 161 / 0.15);
@@ -106,13 +113,13 @@
   .menu-item:is(:hover, :focus-within) > a::after { transform: scaleX(1); }
 
   /* data-scrolled on the header makes it a little lower. */
-  .header-row { height: 4rem; transition: height 0.15s; }
-  @media (width >= 70rem) { .header-row { height: 5rem; } }
-  [data-scrolled] .header-row { height: 3.5rem; }
+  .header-row { height: var(--header-phone); transition: height 0.15s; }
+  @media (width >= 70rem) { .header-row { height: var(--header-desktop); } }
+  [data-scrolled] .header-row { height: var(--header-low); }
   /* What the row loses, the space below it gets, so the page does not move. */
   #site-header { transition: margin-bottom 0.15s; }
-  #site-header[data-scrolled] { margin-bottom: 0.5rem; }
-  @media (width >= 70rem) { #site-header[data-scrolled] { margin-bottom: 1.5rem; } }
+  #site-header[data-scrolled] { margin-bottom: calc(var(--header-phone) - var(--header-low)); }
+  @media (width >= 70rem) { #site-header[data-scrolled] { margin-bottom: var(--header-loss); } }
 
   /* Phone menu: a native popover, so it opens, closes and answers Escape without a script. */
   .phone-menu {
