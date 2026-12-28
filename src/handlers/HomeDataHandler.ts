@@ -17,6 +17,7 @@ const HomeDataHandler = async (_metadata?: unknown, { common }: { common?: Await
       "@id": organization,
       name: footer.name,
       url: home,
+      ...(common.SiteHeader.logo ? { logo: new URL(common.SiteHeader.logo.src, home).href } : {}),
       telephone: common.site.phone,
       email: footer.email.href.replace(/^mailto:/, ""),
       address: footer.address,
