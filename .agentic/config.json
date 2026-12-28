@@ -2,7 +2,7 @@
   "tracker": "github",
   "profile": "streakjs",
   "appDir": ".",
-  "automation": "manual",
+  "automation": "connected",
   "streakForge": {
     "version": "4.1.20-beta.0"
   },
