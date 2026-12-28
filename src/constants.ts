@@ -1,9 +1,6 @@
 /** The live address, for canonical links. The same as site.url in .agentic/config.json. */
 export const SITE_URL = "https://coremetal.net";
 
-/** The client's logo, shown while Site settings have none. */
-export const CLIENT_LOGO = { src: "/assets/images/client-logo.jpg", width: 695, height: 123, alt: "Core Metal logo" };
-
 /** The quote form on the home page. */
 export const QUOTE_TARGET = "/#quote";
 

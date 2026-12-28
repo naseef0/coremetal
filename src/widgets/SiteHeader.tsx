@@ -2,17 +2,18 @@ import Icon, { Plus } from "@/components/Icon";
 import { Script, type GDom } from "streak-forge/components";
 import EnquiryScript from "@/components/EnquiryScript";
 import { ArrowLink, Button, linkTo, WhatsAppLink } from "@/components/Links";
-import { CLIENT_LOGO, HEADER_SCROLL } from "@/constants";
+import { HEADER_SCROLL } from "@/constants";
 import type { LinkItem, MenuItem, Picture, WhatsApp } from "@/types";
 
 type Props = {
-  data?: { name?: string; /** CLIENT_LOGO stands in without it */ logo?: Picture; menu?: MenuItem[]; search?: LinkItem; cart?: LinkItem; quote?: LinkItem; phone?: LinkItem; whatsapp?: WhatsApp };
+  data?: { name?: string; /** The name as text stands in without it */ logo?: Picture; menu?: MenuItem[]; search?: LinkItem; cart?: LinkItem; quote?: LinkItem; phone?: LinkItem; whatsapp?: WhatsApp };
 };
 
 const LINK = "block py-1.5 underline-offset-4 hover:text-brand hover:underline";
 
 const Logo = ({ d, className }: { d: Props["data"]; className: string }) => {
-  const logo = d?.logo ?? CLIENT_LOGO;
+  const logo = d?.logo;
+  if (!logo) return <span className="text-[1.375rem] font-extrabold tracking-[-0.03em] md:text-2xl">{d?.name ?? ""}</span>;
   return <img src={logo.src} width={logo.width} height={logo.height} alt={logo.alt || d?.name} className={`h-auto max-h-12 object-contain object-left ${className}`} />;
 };
 

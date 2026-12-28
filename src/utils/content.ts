@@ -1,7 +1,6 @@
 // Turns Sanity's fields into the small shapes that widgets use. What an editor filled in wrongly stops the build with a clear message.
 import { imageFile } from "@/services/sanity";
 import type { LinkItem, Picture } from "@/types";
-import { standIn } from "@/utils/stand-ins";
 
 /** Use these in every query: `button${LINK}`, `"picture": picture${IMAGE}`. localFile exists only in the import file, before Sanity has the picture. */
 export const LINK = `{label, "path": page->path, href}`;
@@ -51,8 +50,7 @@ const pictureOf = (raw: RawImage, alt: string, { width, height, whole }: Size, w
   if (raw?.localFile) {
     const [, src] = /^image@file:\/\/\.(\/assets\/[\w./-]+)$/.exec(raw.localFile) ?? [];
     if (!src) throw new Error(`${where}: "${raw.localFile}" is not a file in public/assets`);
-    const photo = standIn(src);
-    return { src: photo?.src ?? src, alt: alt || (photo?.alt ?? ""), width, height };
+    return { src, alt, width, height };
   }
   const file = imageFile(raw?.asset);
   if (!file) throw new Error(`${where} has no picture`);
