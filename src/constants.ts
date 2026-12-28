@@ -1,6 +1,9 @@
 /** The live address, for canonical links. The same as site.url in .agentic/config.json. */
 export const SITE_URL = "https://coremetal.net";
 
+/** The client's logo, shown while Site settings have none. */
+export const CLIENT_LOGO = { src: "/assets/images/client-logo.jpg", width: 695, height: 123, alt: "Core Metal logo" };
+
 /** The quote form on the home page. */
 export const QUOTE_TARGET = "/#quote";
 
@@ -29,4 +32,4 @@ export const ADDED_MESSAGE_MS = 4_000;
 export const COUNT_UP_MS = 1_400;
 
 /** Pixels scrolled before the header gets lower, and before it is high again. The space between them prevents flicker. */
-export const HEADER_SCROLL = { low: 120, high: 40 };
+export const HEADER_SCROLL = { low: 120, high: 60 };

@@ -51,7 +51,7 @@ const ProductTabs = (props: Props) => {
         ) : null}
       </div>
       {tabs.map((t, i) => (
-        <div id={`product-panel-${i}`} role={many ? "tabpanel" : undefined} aria-labelledby={many ? `product-tab-${i}` : undefined} hidden={i > 0}>
+        <div id={`product-panel-${i}`} data-hides-whatsapp-float role={many ? "tabpanel" : undefined} aria-labelledby={many ? `product-tab-${i}` : undefined} hidden={i > 0}>
           <ul className="strip scroll-px-5 gap-3 px-5 pt-6 pb-4 md:scroll-px-10 md:px-10 lg:mx-auto lg:grid lg:max-w-[95rem] lg:gap-0 lg:overflow-visible lg:pt-4 lg:pb-0 xl:px-16">
             {t.products.slice(0, 8).map((p) => <Row product={p} tab={t.name} d={d} />)}
           </ul>
