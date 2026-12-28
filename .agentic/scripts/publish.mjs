@@ -11,9 +11,17 @@ if (fs.existsSync(patch) && fs.statSync(patch).size) {
   git("checkout", "--quiet", "-B", branch, sha);
   git("apply", "--index", "--binary", "--whitespace=nowarn", patch);
   const raw = git("diff", "--cached", "--raw", "--no-renames", "-z").split("\0").filter(Boolean);
-  const files = [], links = [];
-  for (let i = 0; i < raw.length; i += 2) { files.push(raw[i + 1]); if (["120000", "160000"].includes(raw[i].split(" ")[1])) links.push(raw[i + 1]); }
-  const bad = [...new Set([...forbiddenPaths(stage, id, files, config.appDir, config.studioDir, process.env.MODE), ...links])];
+  const files = [], links = [], added = [];
+  for (let i = 0; i < raw.length; i += 2) { files.push(raw[i + 1]); if (["120000", "160000"].includes(raw[i].split(" ")[1])) links.push(raw[i + 1]); if (raw[i].endsWith(" A")) added.push(raw[i + 1]); }
+  let bad = [...new Set([...forbiddenPaths(stage, id, files, config.appDir, config.studioDir, process.env.MODE), ...links])];
+  // A new test file that QA put in the wrong folder is left out, so a paid report is not lost for it. Anything else still stops the run.
+  const tests = path.posix.join(config.appDir, "tests/"), extra = stage === "qa" ? bad.filter((f) => added.includes(f) && f.startsWith(tests)) : [];
+  if (extra.length && extra.length === bad.length) {
+    git("rm", "--quiet", "--cached", "--force", "--", ...extra.map((f) => `:(literal)${f}`));
+    for (const f of extra) fs.rmSync(f, { force: true });
+    files.splice(0, files.length, ...files.filter((f) => !extra.includes(f))); bad = [];
+    comment(id, `**${title}: ${extra.length} file(s) left out**\n\nTests belong in \`${tests}e2e/\`. The rest was saved:\n${extra.slice(0, 30).map((f) => `- \`${f.replace(/[`\r\n]/g, "")}\``).join("\n")}`);
+  }
   if (bad.length) {
     comment(id, `**${title}: changes not saved**\n\nThe agent changed files outside its job, so nothing was pushed:\n${bad.slice(0, 30).map((f) => `- \`${f.replace(/[`\r\n]/g, "")}\``).join("\n")}`);
     console.error(`Blocked: ${bad.join(", ")}`);
@@ -27,9 +35,9 @@ if (fs.existsSync(patch) && fs.statSync(patch).size) {
     files.splice(0, files.length, ...git("diff", "--cached", "--name-only", "-z").split("\0").filter(Boolean));
     comment(id, `**${title}: only the plan was saved**\n\nIts plan calls this ticket large or risky, so the code it wrote was left out. The tech lead must approve the plan first.`);
   }
-  const added = git("diff", "--cached", "--no-ext-diff", "--no-textconv", "--text", "-U0").split("\n").filter((l) => l.startsWith("+")).join("\n");
+  const lines = git("diff", "--cached", "--no-ext-diff", "--no-textconv", "--text", "-U0").split("\n").filter((l) => l.startsWith("+")).join("\n");
   // The test settings are compared exactly, because not every key has a shape we know.
-  if (SECRET.test(added) || secretValues(process.env.AGENTIC_TEST_ENV).some((v) => added.includes(v))) {
+  if (SECRET.test(lines) || secretValues(process.env.AGENTIC_TEST_ENV).some((v) => lines.includes(v))) {
     comment(id, `**${title}: changes not saved**\n\nThe changes contain something that looks like a key, so nothing was pushed. Check whether it is real, and replace it if so.`);
     console.error("Blocked: possible key in the changes");
     process.exit(1);
