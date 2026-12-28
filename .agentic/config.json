@@ -3,7 +3,6 @@
   "profile": "streakjs",
   "appDir": ".",
   "automation": "manual",
-  "ledgerRepo": "naseef0/agentic-ledger",
   "streakForge": {
     "version": "4.1.20-beta.0"
   },
@@ -86,7 +85,7 @@
     "SANITY_DATASET"
   ],
   "budget": {
-    "ledgerRepo": "",
+    "ledgerRepo": "naseef0/agentic-ledger",
     "monthlyUsd": 100,
     "monthlyAlertPercent": 70,
     "ticketWarnUsd": 20,
@@ -150,5 +149,6 @@
       "min": 95,
       "maxPages": 5
     }
-  }
+  },
+  "deploymentChecked": true
 }

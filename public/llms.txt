@@ -1,7 +1,7 @@
-# coremetal
+# Core Metal
 
 > A starting point for a Streak.js website.
 
 ## Pages
 
-- [Starter site](https://coremetal.com/): A starting point for a Streak.js website.
+- [Starter site](https://coremetal.net/): A starting point for a Streak.js website.
