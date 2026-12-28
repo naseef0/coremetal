@@ -87,6 +87,7 @@ export const content = (lang: string, first = lang) => {
     const label = text(raw?.label, `${where}: the link`);
     return { label, href: address(raw?.path ? pagePath(raw.path) : raw?.href, `${where}: the link "${label}"`) };
   };
+  const picture = (raw: RawImage, size: Size, where: string) => pictureOf(raw, optionalText(raw?.alt), size, where);
   return {
     optionalText,
     text,
@@ -94,6 +95,8 @@ export const content = (lang: string, first = lang) => {
     link,
     optionalLink: (raw: RawLink, where: string) => (raw ? link(raw, where) : undefined),
     links: (raw: RawLink[] | null | undefined, where: string) => (raw ?? []).map((item) => link(item, where)),
-    picture: (raw: RawImage, size: Size, where: string) => pictureOf(raw, optionalText(raw?.alt), size, where),
+    picture,
+    /** Sanity keeps the description after an editor removes the file, so only the file tells whether there is a picture. */
+    optionalPicture: (raw: RawImage, size: Size, where: string) => (raw?.asset || raw?.localFile ? picture(raw, size, where) : undefined),
   };
 };

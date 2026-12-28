@@ -1,11 +1,11 @@
 // Reads one page and turns each of its sections into the data of the widget with the same name.
-import { SITE_URL } from "@/constants";
+import { REASON_ICONS, SITE_URL } from "@/constants";
 import { query } from "@/services/sanity";
 import type { ProfileShape, TubeShape } from "@/types";
 import { address, content, filled, IMAGE, LINK, type Localized, plain, type RawImage, type RawLink, referred } from "@/utils/content";
 import { phoneLink, quoteFormUrl, SHARE_IMAGE, type Site } from "@/utils/settings";
 
-const { text, optionalText, link, optionalLink, links, picture } = content("en");
+const { text, optionalText, link, optionalLink, links, picture, optionalPicture } = content("en");
 
 type Text = Localized | null | undefined;
 type Tile = { name?: Text; description?: Text; path?: string | null; picture?: RawImage };
@@ -83,6 +83,13 @@ const tiles = (list: (Tile | null)[] | null | undefined, linkLabel: Text, where:
     };
   });
 
+/** An icon that only the Studio knows would leave an empty space. */
+const reasonIcon = (value: string | null | undefined, where: string) => {
+  const found = REASON_ICONS.find((name) => name === value);
+  if (!found) throw new Error(`${where} has an unknown icon: "${value ?? ""}"`);
+  return found;
+};
+
 const heading = (s: RawSection, at: string) => text(s.heading, `${at}: the heading`);
 
 const MAPPINGS = {
@@ -92,7 +99,7 @@ const MAPPINGS = {
     text: optionalText(s.text),
     buttons: links(s.buttons, at),
     picture: picture(s.picture, { width: 2000, height: 1100 }, at),
-    phonePicture: s.phonePicture ? picture(s.phonePicture, { width: 900, height: 1200 }, `${at}: for phones`) : undefined,
+    phonePicture: optionalPicture(s.phonePicture, { width: 900, height: 1200 }, `${at}: for phones`),
   }),
   figures: (s: RawSection, at: string) => ({
     figures: (s.figures ?? []).map((f, i) => ({ value: plain(f.value, `${at}: figure ${i + 1}`), label: text(f.label, `${at}: the label of figure ${i + 1}`) })),
@@ -156,8 +163,8 @@ const MAPPINGS = {
   reasons: (s: RawSection, at: string) => ({
     heading: heading(s, at),
     text: optionalText(s.text),
-    reasons: filled(s.reasons, at).map((r, i) => ({ icon: r.icon ?? "", title: text(r.title, `${at}: the heading of point ${i + 1}`), text: text(r.text, `${at}: the text of point ${i + 1}`) })),
-    pictures: (s.pictures ?? []).map((p, i) => picture(p, { width: 900, height: 600 }, `${at}, picture ${i + 1},`)),
+    reasons: filled(s.reasons, at).map((r, i) => ({ icon: reasonIcon(r.icon, `${at}: point ${i + 1}`), title: text(r.title, `${at}: the heading of point ${i + 1}`), text: text(r.text, `${at}: the text of point ${i + 1}`) })),
+    pictures: (s.pictures ?? []).flatMap((p, i) => optionalPicture(p, { width: 900, height: 600 }, `${at}, picture ${i + 1},`) ?? []),
     button: optionalLink(s.button, at),
   }),
   certificateList: (s: RawSection, at: string) => ({
@@ -170,7 +177,7 @@ const MAPPINGS = {
         detail: optionalText(c.detail),
         valid: c.expiryDate ? `${text(s.expiryLabel, `${at}: the text before the expiry date`)} ${readableDate(c.expiryDate, where)}` : undefined,
         link: c.pdf ? { label: text(s.linkLabel, `${at}: the text of the links`), href: address(c.pdf, where), newTab: true } : undefined,
-        logo: c.logo ? picture(c.logo, { width: 256, height: 160, whole: true }, where) : undefined,
+        logo: optionalPicture(c.logo, { width: 256, height: 160, whole: true }, where),
       };
     }),
     button: optionalLink(s.button, at),
@@ -193,7 +200,7 @@ const MAPPINGS = {
         date: readableDate(isoDate, where),
         isoDate,
         href: address(a.path, where),
-        picture: a.picture ? picture(a.picture, { width: 900, height: 600 }, where) : undefined,
+        picture: optionalPicture(a.picture, { width: 900, height: 600 }, where),
       };
     }),
   }),
@@ -233,7 +240,7 @@ type Block = keyof Mappings;
 /** The head of a page, and its sections by the name of their block. */
 export const pageData = (raw: RawPage | null, path: string, site: Site) => {
   if (!raw) throw new Error(`The page ${path} is not published`);
-  const at = `The page ${path}`, title = text(raw.seo?.title, `${at}: the search title`), share = raw.seo?.image ? picture(raw.seo.image, SHARE_IMAGE, `${at}: the share image`) : site.shareImage;
+  const at = `The page ${path}`, title = text(raw.seo?.title, `${at}: the search title`), share = optionalPicture(raw.seo?.image, SHARE_IMAGE, `${at}: the share image`) ?? site.shareImage;
   /** Every section of one kind, in the editor's order. */
   const all = <T extends Block>(type: T) =>
     (raw.sections ?? []).filter((s) => s._type === type).map((s, i) => MAPPINGS[type](s, `${at}, section ${type}${i ? ` ${i + 1}` : ""}`, site, raw.articles ?? []) as ReturnType<Mappings[T]>);

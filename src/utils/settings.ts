@@ -3,7 +3,7 @@ import { query } from "@/services/sanity";
 import type { LinkItem, MenuItem, Picture, WhatsApp } from "@/types";
 import { address, content, filled, IMAGE, LINK, type Localized, plain, type RawImage, type RawLink } from "@/utils/content";
 
-const { text, optionalText, link, links, picture } = content("en");
+const { text, optionalText, link, links, optionalPicture } = content("en");
 
 type RawLine = { links?: RawLink[] | null };
 type RawGroup = { title?: Localized | null; link?: RawLink; lines?: RawLine[] | null };
@@ -83,13 +83,13 @@ export const settingsData = (raw: RawSettings | null, year = new Date().getFullY
     return file ? { label: text(label, `${at}: the text of the product list`), href: address(file, `${at}: the product list`), newTab: true } : undefined;
   };
   const productList = pdf(raw.productList?.label), footerList = pdf(raw.productList?.footerLabel);
-  const site: Site = { name, phone: number, whatsapp, shareImage: raw.shareImage ? picture(raw.shareImage, SHARE_IMAGE, `${at}: the share image`) : undefined };
+  const site: Site = { name, phone: number, whatsapp, shareImage: optionalPicture(raw.shareImage, SHARE_IMAGE, `${at}: the share image`) };
   return {
     site,
     TopBar: { certificate: optionalText(raw.certificateLine), hours: optionalText(raw.hours), productList, phone, whatsapp },
     SiteHeader: {
       name,
-      logo: raw.logo ? picture(raw.logo, { width: 352, height: 72, whole: true }, `${at}: the logo`) : undefined,
+      logo: optionalPicture(raw.logo, { width: 352, height: 72, whole: true }, `${at}: the logo`),
       menu: filled(raw.mainMenu, `${at}: the main menu`).map((item, i) => menuItem(item, `${at}: menu item ${i + 1}`, productList)),
       search: link(raw.search, `${at}: the search icon`),
       cart: link(raw.cart, `${at}: the enquiry cart`),

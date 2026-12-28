@@ -2,7 +2,7 @@ import { CheckmarkCircleIcon } from "@sanity/icons/CheckmarkCircle";
 import { defineArrayMember, defineField, defineType } from "sanity";
 import { linkField, namePreview, sectionPreview, textField } from "../objects/fields";
 
-/** The same names as ICONS in src/widgets/Reasons.tsx. */
+/** The same names as REASON_ICONS in src/constants.ts. The site's build stops on any other. */
 const ICONS = [
   { value: "range", title: "A small and a large beam" },
   { value: "quality", title: "A stamped plate" },

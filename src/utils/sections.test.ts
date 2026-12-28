@@ -12,6 +12,30 @@ test("the head has the full address and hides a page only if the editor says so"
   expect(() => pageData(null, "/", site)).toThrow("not published");
 });
 
+test("a description without a file never stops the build where the picture is optional", () => {
+  const empty = { alt: en("Beams"), asset: null }, shareImage = { src: "/assets/images/share.webp", width: 1200, height: 630 };
+  const seo = { title: en("T"), description: en("D"), image: empty };
+  const data = pageData({
+    path: "/", seo, articles: [{ title: en("A"), date: "2026-01-31", path: "/a/", picture: empty }],
+    sections: [
+      { _type: "hero", heading: en("H"), picture, phonePicture: empty },
+      { _type: "reasons", heading: en("H"), reasons: [{ icon: "bulk", title: en("R"), text: en("T") }], pictures: [empty, picture] },
+      { _type: "certificateList", heading: en("H"), certificates: [{ name: en("ISO"), logo: empty }] },
+      { _type: "articleList", heading: en("H"), linkLabel: en("Read") },
+    ],
+  }, "/", { ...site, shareImage });
+  expect(data.head.shareImage).toBe("https://coremetal.net/assets/images/share.webp");
+  expect([data.only("hero").phonePicture, data.only("certificateList").certificates[0]?.logo, data.only("articleList").articles[0]?.picture]).toEqual([undefined, undefined, undefined]);
+  expect(data.only("reasons").pictures).toHaveLength(1);
+});
+
+test("an icon the site cannot draw stops the build", () => {
+  const reasons = (icon?: string) => page([{ _type: "reasons", heading: en("H"), reasons: [{ icon, title: en("R"), text: en("T") }] }]).only("reasons").reasons[0]?.icon;
+  expect(reasons("range")).toBe("range");
+  expect(() => reasons("crane")).toThrow('point 1 has an unknown icon: "crane"');
+  expect(() => reasons()).toThrow("unknown icon");
+});
+
 test("a section that is gone or there twice stops the build", () => {
   const text = { _type: "textBlock", heading: en("H"), paragraphs: [en("P")] };
   expect(page([text]).only("textBlock").paragraphs).toEqual(["P"]);

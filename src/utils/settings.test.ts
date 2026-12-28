@@ -11,6 +11,11 @@ const SETTINGS: RawSettings = {
   cookies: { text: en("Cookies?"), accept: en("Yes"), decline: en("No"), settings: en("Settings") }, productList: { label: en("List (PDF)"), footerLabel: en("List") },
 };
 
+test("a logo or share image with a description but no file counts as empty", () => {
+  const empty = { alt: en("Logo"), asset: null }, data = settingsData({ ...SETTINGS, logo: empty, shareImage: empty });
+  expect([data.SiteHeader.logo, data.site.shareImage]).toEqual([undefined, undefined]);
+});
+
 test("one phone number gives both links", () => {
   expect(phoneLink("Call:", "+971 6 1234 567")).toEqual({ label: "Call: +971 6 1234 567", href: "tel:+97161234567" });
   const data = settingsData(SETTINGS, 2030);

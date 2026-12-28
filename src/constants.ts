@@ -7,6 +7,9 @@ export const QUOTE_TARGET = "/#quote";
 /** What this site keeps in the visitor's browser. enquiry: a JSON list of product addresses, each once. */
 export const STORAGE = { consent: "site-consent", enquiry: "site-enquiry" };
 
+/** The drawings in Reasons.tsx. The Studio offers the same names in studio/schemaTypes/blocks/reasons.ts. */
+export const REASON_ICONS = ["range", "quality", "delivery", "bulk"] as const;
+
 /** The analytics events of the approved plan. */
 export const CLICK_EVENTS = { phone: "phone_click", whatsapp: "whatsapp_click", quote: "quote_click" };
 

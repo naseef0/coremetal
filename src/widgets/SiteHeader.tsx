@@ -17,14 +17,14 @@ const MegaMenu = ({ item }: { item: MenuItem }) => (
       <ul className="grid grid-cols-4 gap-x-8 gap-y-7">
         {(item.groups ?? []).map((group) => (
           <li>
-            {group.href ? <a href={group.href} className="block py-1 font-bold hover:text-brand">{group.label}</a> : <p className="py-1 font-bold">{group.label}</p>}
+            {group.href ? <a {...linkTo({ label: group.label, href: group.href })} className="block py-1 font-bold hover:text-brand">{group.label}</a> : <p className="py-1 font-bold">{group.label}</p>}
             <ul className="mt-1.5 border-t border-line pt-1.5 text-[0.9375rem] text-steel">
               {group.lines.map((line) => (
                 <li className="flex flex-wrap gap-x-1.5">
                   {line.map((l, i) => (
                     <>
                       {i ? <span className="py-1.5">&amp;</span> : null}
-                      <a href={l.href} className={LINK}>{l.label}</a>
+                      <a {...linkTo(l)} className={LINK}>{l.label}</a>
                     </>
                   ))}
                 </li>
@@ -75,7 +75,7 @@ const PhoneMenu = ({ d }: { d: Props["data"] }) => (
                 </ul>
               </details>
             ) : (
-              <a href={item.href} className="flex min-h-13 items-center text-lg font-semibold">{item.label}</a>
+              <a {...linkTo(item)} className="flex min-h-13 items-center text-lg font-semibold">{item.label}</a>
             )}
           </li>
         ))}
@@ -196,7 +196,7 @@ const SiteHeader = (props: Props) => {
           <ul className="flex h-full">
             {(d?.menu ?? []).map((item) => (
               <li className={`menu-item flex ${item.groups ? "" : "relative"}`}>
-                <a href={item.href} className="relative flex items-center px-3 text-[0.9375rem] font-semibold hover:text-brand">{item.label}</a>
+                <a {...linkTo(item)} className="relative flex items-center px-3 text-[0.9375rem] font-semibold hover:text-brand">{item.label}</a>
                 {item.groups ? <MegaMenu item={item} /> : item.links ? <Dropdown item={item} /> : null}
               </li>
             ))}

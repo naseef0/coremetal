@@ -22,8 +22,8 @@ export const page = defineType({
       title: "Address",
       type: "string",
       group: "content",
-      description: "For example /about. A developer must add new addresses to the site too.",
-      validation: (rule) => rule.required().custom((value) => !value || /^\/([a-z0-9-]+(\/[a-z0-9-]+)*)?$/.test(value) || "Start with / and use lowercase letters, numbers and -"),
+      description: "For example /about-us/. The home page is /. A developer must add new addresses to the site too.",
+      validation: (rule) => rule.required().custom((value) => !value || /^\/([a-z0-9-]+\/)*$/.test(value) || "Start and end with /, and use lowercase letters, numbers and -"),
     }),
     defineField({
       name: "sections",

@@ -38,7 +38,7 @@ const SiteFooter = (props: Props) => {
         <div className="mt-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t border-white/25 pt-4 text-small text-white/80">
           <p>{d?.copyright ?? ""}</p>
           <ul className="flex flex-wrap gap-x-6">
-            {(d?.legal ?? []).map((l) => <li><a href={l.href} className={LINK}>{l.label}</a></li>)}
+            {(d?.legal ?? []).map((l) => <li><a {...linkTo(l)} className={LINK}>{l.label}</a></li>)}
             <li><button id="cookie-settings" type="button" className={LINK}>{d?.cookieSettings ?? ""}</button></li>
           </ul>
         </div>

@@ -1,7 +1,14 @@
 import { afterAll, beforeAll, expect, test } from "bun:test";
 import { content } from "./content";
 
-const { picture, link, text } = content("en");
+const { picture, optionalPicture, link, text } = content("en");
+
+test("an optional picture with a description but no file counts as empty", () => {
+  const size = { width: 800, height: 600 };
+  expect([null, {}, { alt: { en: "Logo" }, asset: null, localFile: null }].map((raw) => optionalPicture(raw, size, "Logo"))).toEqual([undefined, undefined, undefined]);
+  expect(optionalPicture({ asset, alt: { en: "Logo" } }, size, "Logo")).toEqual(picture({ asset, alt: { en: "Logo" } }, size, "Logo"));
+  expect(() => optionalPicture({ asset: "broken" }, size, "Logo")).toThrow("Logo has no picture");
+});
 
 const before = { SANITY_PROJECT_ID: process.env.SANITY_PROJECT_ID, SANITY_DATASET: process.env.SANITY_DATASET };
 beforeAll(() => void Object.assign(process.env, { SANITY_PROJECT_ID: "abcd1234", SANITY_DATASET: "test" }));
