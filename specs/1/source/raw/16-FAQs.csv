@@ -1,0 +1,74 @@
+source_row,col_1,col_2,col_3,col_4,col_5,col_6,col_7,col_8,col_9,col_10,col_11
+2,URL,"/faqs/ [suggested, new page]",,,,,,,,,
+3,Meta Title,"Steel Supply FAQs: Orders, Grades and Delivery | Core Metal",,,,,,,,,59 characters
+4,Meta Description,"Answers to common questions on ordering steel from Core Metal: quotes, minimum quantities, grades, custom sizes, delivery, payment and certificates.",,,,,,,,,148 characters
+5,Schema,FAQPage schema covering every question on the page + Breadcrumb schema,,,,,,,,,
+7,,,,,Website flow,,,,,,
+9,Header,"Global header (same on every page, see Navigation tab)",,,,,,,,,
+11,Breadcrumb,Home  >  FAQs,,,,,,,,,
+12,H1,Steel Supply FAQs,,,,,,,,,"Small, plain banner: no image and no buttons. The search box is the only action. As the user types, matching questions stay open and the rest hide. 'No results' shows a line with the WhatsApp link"
+13,Subtext,"Quick answers on ordering, grades, sizes, delivery and documents. Can't see your question? Message us and we'll help.",,,,,,,,,
+14,Search,,,"🔍  Type your question, e.g. 'minimum order'",,,,,,,"Search bar applicable only if needed,if its difficult to develop,you can ignore this"
+16,,,,,Section Break,,,,,,
+18,Layout,"TOPICS (left, sticky)",,"QUESTIONS (right, accordion)",,,,,,,"Desktop: topic list on the left stays in view, click to jump to that group | Mobile: topics turn into a row of swipeable chips under the search | One answer open at a time, first question of each group open by default"
+19,,"Topics
+
+• Ordering & Quotes
+
+• Products & Grades
+
+• Custom Sizes
+
+• Delivery & Payment
+
+• Quality & Documents
+
+• Export",,ORDERING & QUOTES,,,,,,,"Answers are written short and plain. Facts marked [to confirm] come from the Core Metal team | Links inside answers go to the matching page | Page FAQs on other pages are a short pick from this master list, so keep wording the same in both places"
+20,,,Q,How do I place an order?,,,,,+,,
+21,,,A,"Add the products you need to your enquiry, fill in your details and send it on WhatsApp or by email. Our team checks stock and replies with a quote. Nothing is charged until you confirm.",,,,,,,
+22,,,Q,Is there a minimum order?,,,,,+,,
+23,,,A,It depends on the product and size. Tell us what you need and we'll confirm. [MOQ to confirm],,,,,,,
+24,,,Q,Can I send a bill of quantities instead?,,,,,+,,
+25,,,A,"Yes. Upload it on the Contact Us page or send it on WhatsApp, and we'll price the items we can supply.",,,,,,,
+26,,,Q,How fast will I get a quote?,,,,,+,,
+27,,,A,Usually within [X] working hours. Enquiries sent after hours are answered the next working day. [to confirm],,,,,,,
+29,,,,PRODUCTS & GRADES,,,,,,,
+30,,,Q,What materials do you supply?,,,,,+,,
+31,,,A,"Mild steel, galvanised (GI) steel, stainless steel and aluminium, plus heavy-wall pipes and special tube shapes.",,,,,,,
+32,,,Q,Which steel grades do you supply?,,,,,+,,
+33,,,A,"Mild steel in S235, S275, S355, SS400 and A36, and stainless steel in 304, 304L, 316 and 316L. Not every product comes in every grade, so check the product page.",,,,,,,
+34,,,Q,I can't find the product I need. Can you help?,,,,,+,,
+35,,,A,"Send us the size, grade or drawing. We may be able to source it through our manufacturer partners.",,,,,,,
+37,,,,CUSTOM SIZES,,,,,,,
+38,,,Q,Can you supply customised sizes?,,,,,+,,
+39,,,A,"Yes, on several products, including angles, sheets, round bar, pipes and gratings. See the Services page for details. (Link: Services)",,,,,,,
+40,,,Q,Do you cut steel to size?,,,,,+,,
+41,,,A,[Cutting service to confirm] Send us your cutting list and we'll tell you what's possible.,,,,,,,
+42,,,Q,Do you supply special tube shapes?,,,,,+,,
+43,,,A,"Yes. We supply elliptical, oval, hexagonal and other cross-sections, plus conical and half pipes.",,,,,,,
+45,,,,DELIVERY & PAYMENT,,,,,,,
+46,,,Q,Do you deliver across the UAE?,,,,,+,,
+47,,,A,"Yes, we supply customers across the UAE from our yards in Sharjah and Jebel Ali. [Areas and charges to confirm]",,,,,,,
+48,,,Q,How long does delivery take?,,,,,+,,
+49,,,A,Stock items usually leave our yard within [X] working days. Imported or customised items take longer. [to confirm],,,,,,,
+50,,,Q,How can I pay?,,,,,+,,
+51,,,A,[Payment methods and credit terms to confirm],,,,,,,
+53,,,,QUALITY & DOCUMENTS,,,,,,,
+54,,,Q,Are you ISO certified?,,,,,+,,
+55,,,A,Yes. Core Metal is an ISO 9001:2015 certified company. (Link: Quality & Certifications),,,,,,,
+56,,,Q,Can I get mill test certificates?,,,,,+,,
+57,,,A,[To confirm] Ask for them when you enquire and we'll tell you what's available for your material.,,,,,,,
+59,,,,EXPORT,,,,,,,
+60,,,Q,Do you supply customers outside the UAE?,,,,,+,,
+61,,,A,Yes. We supply the GCC and other regions. Tell us the destination port and quantities when you enquire. [Current markets to confirm],,,,,,,
+62,,,Q,Can you help with export documents?,,,,,+,,
+63,,,A,[To confirm] Tell us which documents your customs or project team needs and we'll advise.,,,,,,,
+66,,,,,Section Break,,,,,,
+68,H2,Still Have a Question?,,,,,,,,,"Only place on the page with buttons | 3 simple contact cards, same details as Contact Us"
+69,Subtext,Our team replies on WhatsApp during working hours.,,,,,,,,,
+71,Icon,WhatsApp icon,,Phone icon,,Email icon,,,,,
+72,Title,WhatsApp Us,,Call Us,,Email Us,,,,,
+73,Text,Fastest way to get an answer,,+971 6 5013 111  |  [Hours to confirm],,mail@coremetal.net,,,,,
+74,Button,Chat on WhatsApp,,Call Now,,Send Email,,,,,
+77,,,,,Section Break,,,,,,
+79,Footer,Global footer (same as homepage),,,,,,,,,

@@ -1,0 +1,64 @@
+source_row,col_1,col_2,col_3,col_4,col_5,col_6,col_7,col_8,col_9,col_10,col_11
+1,PAGE SEO,,,,,,,,,,
+2,URL,"/stockyards/ [suggested, new page]",,,,,,,,,
+3,Meta Title,Steel Stockyards in Sharjah and Jebel Ali | Core Metal,,,,,,,,,54 characters
+4,Meta Description,"See where Core Metal keeps its structural steel: stockyards in Sharjah and Jebel Ali, a wide size range and bulk supply for projects across the UAE.",,,,,,,,,148 characters
+5,Primary Keyword,steel stockyard uae [search volume to check],,,,,,,,,
+6,Secondary Keywords,steel stockist jebel ali  |  steel suppliers in sharjah  |  structural steel stockist  [search volumes to check],,,,,,,,,
+8,,,,,Website flow,,,,,,
+10,Header,"Global header (same on every page, see Navigation tab)",,,,,,,,,
+12,Breadcrumb,Home  >  About Us  >  Stockyards & Supply,,,,,,,,,
+13,Background,"▶  Background video: cranes and forklifts moving steel in the yard (8–15 sec, muted)  |  Still image on mobile",,,,,,,,,"Half-screen hero | Watch Yard Video opens the full video in a pop-up [video to be provided, hide the button if there is none]"
+14,Eyebrow,STOCKYARDS & SUPPLY,,,,,,,,,
+15,H1,Steel Stockyards in Sharjah and Jebel Ali,,,,,,,,,
+16,Subtext,"We keep our material in our own yards, so it's ready to load when your project needs it.",,,,,,,,,
+18,Button,,,Get a Quote,,Watch Yard Video,,,,,
+20,,,,,Section Break,,,,,,
+22,Stats,"100,000+",,"10,000+",,[XX],,6,,,"Count-up on scroll | Yard areas are the figures on the live About page [to confirm] | The live 'Trailers & Trucks' counter shows '1+', which looks like an error: get the real number"
+23,,Sq Ft in Jebel Ali,,Sq Ft in Sharjah,,Trailers and Trucks,,Product Categories,,,
+26,,,,,Section Break,,,,,,
+28,Eyebrow,INSIDE OUR YARDS,,,,"Image (stockyard, wide shot)",,,,,"2-column split: text left, image right | Core Metal is a stockist, so don't describe it as a manufacturer"
+29,H2,Stock You Can Count On,,,,,,,,,
+30,Paragraph 1,"Our yards hold a full range of mild steel products, from beams and columns to plates, hollow sections and pipes. Keeping our own stock means we can answer quickly when you need material.",,,,,,,,,
+31,Paragraph 2,"For items we don't hold, we work with established manufacturers and import in bulk. [Stocked vs imported-to-order split to confirm]",,,,,,,,,
+33,,,,,Section Break,,,,,,
+35,H2,What We Keep in Stock,,,,,,,,,[Stock list to confirm with Core Metal] | Cards below are examples | Each card → its product or category page
+36,Subtext,The material that moves through our yards every week.,,,,,,,,,
+38,IMG,Stockyard image,,Stockyard image,,Stockyard image,,Stockyard image,,,
+39,Title,Beams and Columns,,Hollow Sections,,Plates and Sheets,,Pipes,,,
+40,Description,"Universal beams and columns, HEA, HEB, I beams and JIS beams.",,"Sizes from 25 x 25 to 800 x 600 mm, 1.50 to 35 mm thick.",,"Mild steel plate from 4 to 100 mm, plus sheets and coils.",,"Seamless, ERW, SAW and LSAW pipes from 1/2"" to 60"".",,,
+41,Link,View Products →,,View Products →,,View Products →,,View Products →,,,
+44,,,,,Section Break,,,,,,
+46,H2,How Your Order Moves,,,,,,,,,"Steps reveal one by one on scroll | Horizontal on desktop, vertical on mobile"
+47,Subtext,"From your enquiry to your site, here's what happens.",,,,,,,,,
+49,Step,01,,02,,03,,04,,,[Process steps to confirm with Core Metal's yard team]
+50,Title,Material Arrives,,Stored by Size and Grade,,Checked Before Loading,,Loaded and Delivered,,,
+51,Description,Steel arrives from our manufacturers and is checked against the order.,,"Material is stored by type, size and grade so it's easy to find.",,Your items are checked against your order before they leave the yard.,,Your order is loaded and sent to your site or workshop.,,,
+54,,,,,Section Break,,,,,,
+56,Eyebrow,HANDLING & TRANSPORT,,,,Image (crane or forklift loading a trailer),,,,,2-column split 
+57,H2,Handled and Moved With Care,,,,,,,,,
+58,Paragraph,"Long beams and heavy plate need the right equipment. Our yard team loads each order safely and plans transport to your site. [Equipment, fleet and loading capacity to confirm]",,,,,,,,,
+59,List,[Crane capacity]  |  [Forklifts]  |  [Trailers and trucks],,,,,,,,,
+61,,,,,Section Break,,,,,,
+63,Eyebrow,QUALITY,,,,Image (checking grade markings on steel),,,,,Button → Quality & Certifications page
+64,H2,"The Right Grade, Every Time",,,,,,,,,
+65,Paragraph,Steel has to match the drawing. We work under an ISO 9001:2015 quality system and check what we send against what you ordered.,,,,,,,,,
+66,List,ISO 9001:2015  |  Recognised steel grades  |  Order checks  |  Material documents [to confirm],,,,,,,,,
+68,Button,View Certifications,,,,,,,,,
+70,,,,,Section Break,,,,,,
+72,Eyebrow,CUSTOM SIZES & SPECIAL SHAPES,,,,Image (special shape tubes),,,,,Button 1 → Services page | Button 2 → WhatsApp with prefilled message
+73,H2,Need Something Non-Standard?,,,,,,,,,
+74,Paragraph,"We supply several products in customised sizes, along with conical, half, elliptical, oval and hexagonal pipes and tubes. [Cutting services and lead time to confirm]",,,,,,,,,
+76,Button,Ask About Custom Sizes,,WhatsApp Us,,,,,,,
+78,,,,,Section Break,,,,,,
+80,H2,Stockyard Gallery,,,,,,,,,"Click an image to open it full-screen | 6 to 9 real yard photos, no stock images"
+81,Subtext,A look around our yards.,,,,,,,,,
+83,IMG,Stockyard photo,,Stockyard photo,,Stockyard photo,,,,,
+85,IMG,Stockyard photo,,Stockyard photo,,Stockyard photo,,,,,
+88,,,,,Section Break,,,,,,
+90,H2,Need Steel in Bulk?,,,,,,,,,Full-width band | Get a Quote → Contact Us quote form | WhatsApp → chat with prefilled message
+91,Subtext,Send us your list or bill of quantities. Our team replies within [X] working hours.,,,,,,,,,
+93,Button,,,Get a Quote,,WhatsApp Us,,,,,
+95,,,,,Section Break,,,,,,
+97,Footer,Global footer (same as homepage),,,,,,,,,
+99,REF,https://coremetal.net/about-us/ <https://coremetal.net/about-us/>,,<--- Current site: stockyard areas and truck counter,,,,,,,

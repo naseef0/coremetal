@@ -1,0 +1,82 @@
+source_row,col_1,col_2,col_3,col_4,col_5,col_6,col_7,col_8,col_9,col_10,col_11
+1,URL,"/news/hea-heb-ub-uc-steel-beam-guide/  (short, keyword-led, no dates in the URL)",,,,,,,,,
+2,Meta Title,"HEA, HEB, UB and UC Steel Beams Explained | Core Metal",,,,,,,,,54 characters
+3,Meta Description,"What separates HEA, HEB, UB and UC steel sections, where each one is used, and what to check on size, grade and length before you order in the UAE.",,,,,,,,,147 characters
+4,Primary Keyword,"HEA vs HEB  |  Secondary: universal beam vs universal column, steel beam types, steel beams UAE  [search volumes to check]",,,,,,,,,
+5,Schema,"Article schema (headline, image, author, published and updated dates) + FAQPage schema for the article FAQs + Breadcrumb schema",,,,,,,,,
+7,,,,,Website flow,,,,,,
+9,Header,"Global header (same on every page, see Navigation tab)",,,,,,,,,
+11,Breadcrumb,"Home  >  News & Blog  >  HEA, HEB, UB and UC: Which Steel Beam Do You Need?",,,,,,,,,
+12,Tag,STEEL GUIDES,,,,,,,,,"Article header: category tag (links to that tab on News & Blog), H1, author, date and read time | No buttons | Author name and photo are dummy content"
+13,H1,"HEA, HEB, UB and UC: Which Steel Beam Do You Need?",,,,,,,,,
+14,Meta,"[Author photo]  [Author name], [Job title]   |   Published [date]   |   5 min read",,,,,,,,,
+15,Image,"Featured image: HEA, HEB, UB and UC sections side by side, seen from the end
+Caption: Similar shapes, different jobs.",,,,,,,,,
+17,,,,,Section Break,,,,,,
+19,Layout,"ARTICLE BODY (left, about 70%)",,,,,,"SIDEBAR (right, sticky)",,,"2-column layout on desktop: body left, sidebar right that stays in view while scrolling | Mobile: sidebar moves below the article, contents becomes a collapsible box at the top"
+20,In Short,"IN SHORT
+• HEA and HEB are European wide-flange sections. For the same nominal size, HEB is thicker and heavier.
+• Universal beams (UB) are deeper than they are wide, which suits floors and roofs.
+• Universal columns (UC) are close to square, which suits columns.
+• The section, size and grade should always come from your engineer's drawing.",,,,,,"Contents
+1. The four types at a glance
+2. How to tell them apart
+3. What to check before you order
+4. FAQs",,,"Draft article [Core Metal's technical team to check before publishing] | Keyword placed in H1, first paragraph, one H2 and the meta title | Links to the matching product pages in the table"
+21,Intro,"Ask for ""an H beam"" in the UAE and you could be offered several different sections. HEA vs HEB, universal beam or universal column: they look alike, but they carry load differently and aren't always interchangeable. This guide explains the difference in plain terms, so you can read your drawing and order the right one.",,,,,,,,,"Sidebar: contents, one small help card with a WhatsApp button"
+22,H2,The Four Types at a Glance,,,,,,,,,
+23,Paragraph,"All four are hot-rolled sections with two flanges joined by a web. What changes is how wide the flanges are compared with the depth, and how thick the steel is.",,,,,,,,,
+24,List,"• HEA: European wide-flange section, the lighter version
+• HEB: European wide-flange section, thicker and heavier than HEA
+• UB (universal beam): British section, deeper than it is wide
+• UC (universal column): British section, depth and width roughly equal",,,,,,,,,
+25,Paragraph,"Here's an example. An HEA 200 is 190 mm deep, 200 mm wide and weighs about 42 kg per metre. An HEB 200 is 200 mm deep, 200 mm wide and weighs about 61 kg per metre. Same name size, but the HEB has nearly half as much steel again.",,,,,,,,,
+26,Callout,"GOOD TO KNOW
+You may also see JIS beams, which follow Japanese sizes. They look similar, but the dimensions differ, so don't swap one for another without checking with your engineer.",,,,,,,,,
+27,Image,"Inline image: end view of all four sections with depth, flange width and web thickness marked
+Caption: Depth and flange width are the first two things to compare.",,,,,,,,,
+28,H2,How to Tell Them Apart,,,,,,"Not sure which one you need?
+Send us your drawing or list and we'll tell you what we have.
+[ WhatsApp Us ]",,,
+29,Paragraph,"Use this table as a starting point, then check the exact size against your drawing:",,,,,,,,,
+30,Table,Section,,Usually used for,,See at Core Metal,,,,,
+31,Table,HEA,,Beams and lighter columns where weight matters,,H Beam: HEA and HEB →,,,,,Product names in the table must match Core Metal's live product names
+32,Table,HEB,,Columns and heavily loaded beams,,H Beam: HEA and HEB →,,,,,
+33,Table,Universal beam (UB),,Floor and roof beams that work in bending,,Universal Beams →,,,,,
+34,Table,Universal column (UC),,"Columns, struts and short heavy members",,Universal Columns →,,,,,
+35,Table,JIS beam,,Projects designed to Japanese standards,,JIS Beams →,,,,,
+36,Table,I beam,,Beams where a narrow flange is enough,,I Beams →,,,,,
+37,Table,Channel (PFC or UPN),,"Edge members, frames and purlins",,Parallel Flange Channel →,,,,,
+38,Callout,"TIP
+Write the full section name on your enquiry, for example 'HEB 200, S355, 12 m, 20 pieces'. It saves a phone call and gets you a price faster.",,,,,,,,,
+39,H2,What to Check Before You Order,,,,,,,,,
+40,List,"1. Section type. HEA, HEB, UB, UC or JIS, exactly as on the drawing.
+2. Size and weight. Many sizes come in more than one weight per metre.
+3. Grade. S275 and S355 have different strengths, so don't assume one can replace the other.
+4. Length and quantity. Say if you need standard lengths or specific cuts.
+5. Documents. If your consultant needs a mill test certificate, ask for it with the quote.",,,,,,,,,
+41,Paragraph,"If a size is hard to find, ask about the nearest available section, but have your engineer approve any change before you buy.",,,,,,,,,
+42,FAQs,"FREQUENTLY ASKED QUESTIONS (accordion)
+
+Is HEB stronger than HEA?
+For the same nominal size and grade, yes. HEB has thicker flanges and a thicker web.
+
+Can I use a universal column as a beam?
+It can be done, but a universal beam is usually more efficient in bending. Your engineer should decide.
+
+What does S355 mean?
+It's a structural steel grade. The number is the minimum yield strength in MPa for thinner material.
+
+Which sizes can Core Metal supply?
+Universal beams from 127 x 76 to 1016 x 305 mm, universal columns from 152 x 152 to 356 x 406 mm, HEA from 96 x 100 to 990 x 300 mm and HEB from 100 x 100 to 1000 x 300 mm.",,,,,,,,,
+44,,,,,Section Break,,,,,,
+46,Author,[Photo],,"Written by [Author name], [Job title]",,,,,,,
+47,,,,[Two-line author bio: a real member of the Core Metal team],,,,,,,
+49,,,,,Section Break,,,,,,
+51,H2,Related Articles,,,,,,,,View All Articles → (Link),3 articles from the same category | Same card as News & Blog
+53,IMG,Article image,,Article image,,Article image,,,,,
+54,Tag,Steel Guides,,Steel Guides,,Steel Guides,,,,,
+55,Title,"SHS, RHS and CHS: Hollow Sections Explained",,S275 vs S355: How to Choose a Steel Grade,,PFC or UPN? Choosing the Right Channel,,,,,
+56,Link,Read More →,,Read More →,,Read More →,,,,,
+59,,,,,Section Break,,,,,,
+61,Footer,Global footer (same as homepage),,,,,,,,,

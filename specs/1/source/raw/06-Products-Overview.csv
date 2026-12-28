@@ -1,0 +1,85 @@
+source_row,col_1,col_2,col_3,col_4,col_5,col_6,col_7,col_8,col_9,col_10,col_11
+1,PAGE SEO,,,,,,,,,,
+2,URL,"/shop/ [live URL, keep]",,,,,,,,,
+3,Meta Title,"Steel Beams, Pipes and Plates in the UAE | Core Metal",,,,,,,,,53 characters
+4,Meta Description,"Browse mild steel, GI, stainless steel and aluminium products: beams, hollow sections, plates, sheets and pipes. Add items to your enquiry and get a quote.",,,,,,,,,155 characters
+6,,,,,Website flow,,,,,,
+8,Header,"Global header (same on every page, see Navigation tab)",,,,,,,,,
+10,Breadcrumb,Home  >  Products,,,,,,,,,
+11,H1,Steel Products,,,,,,,,,"Short banner, no image and no buttons: buyers come here to find products, so the search bar is the main action | Search shows live suggestions as they type"
+12,Subtext,"Mild steel, GI, stainless steel and aluminium, plus heavy-wall pipes and special shapes. Add what you need to your enquiry and we'll send a price.",,,,,,,,,
+13,Search,,,"[Search icon]  Search products, e.g. 'universal beam 203' or 'GI pipe 2 inch'",,,,,,,"Typing 3+ letters shows up to 6 matching products and categories | Enter or 'See all results' shows the matches in the All Products listing, where filters and sort still work on top of the search | No match: 'Try another word or send us your list' with Send Your List and WhatsApp buttons | Full details: 'Product Overview Navigation' tab"
+15,,,,,Section Break,,,,,,
+17,H2,Shop by Category,,,,,,,,,"All 6 categories, names and counts match the live site | Each tile → its Product Category page | Count updates automatically"
+19,IMG,Category image,,Category image,,Category image,,Category image,,,
+20,Title,MS Products,,GI Products,,Stainless Steel,,Aluminium Products,,,
+21,Count,16 products,,4 products,,2 products,,2 products,,,
+23,IMG,,,Category image,,Category image,,,,,Last row centred (2 tiles)
+24,Title,,,Heavy Thickness Pipes,,Special Shape Products,,,,,
+25,Count,,,4 products,,4 products,,,,,
+32,,,,,Section Break,,,,,,
+34,H2,All Products,,,,,,,,,"Main listing: filters on the left, products on the right (3 per row on desktop, 2 on mobile) | Filters open as a slide-up panel on mobile | Full click-by-click behaviour: see 'Product Overview Navigation' tab"
+36,Toolbar,Filters (Clear all),,Showing 1–24 of 32 products,,,,Sort by: Popular ▾,,,"Sort options: Popular, Newest, Name A–Z"
+37,IMG,"CATEGORY
+☐ MS Products (16)
+☐ GI Products (4)
+☐ Stainless Steel (2)
+☐ Aluminium Products (2)
+☐ Heavy Thickness Pipes (4)
+☐ Special Shape Products (4)
+
+PRODUCT TYPE
+☐ Beams & Columns
+☐ Channels & Angles
+☐ Bars
+☐ Plates & Sheets
+☐ Coils
+☐ Hollow Sections
+☐ Pipes & Tubes
+☐ Gratings
+
+GRADE / STANDARD
+☐ S235  ☐ S275  ☐ S355
+☐ SS400  ☐ A36
+☐ API / ASTM
+☐ 304 / 304L
+☐ 316 / 316L
+
+INDUSTRY
+☐ Fabrication
+☐ Contracting
+☐ Oil & Gas
+☐ More ▾
+
+☐ Custom size available",,Product image,,Product image,,Product image,,,"Card click → Product Details page | + Add to Enquiry adds the item without leaving the page and the button changes to '✓ Added (qty)' | No prices shown, buyers get prices in the quote | The live site sorts by price but shows no prices: remove that option"
+38,Tag,,,MS Products,,MS Products,,MS Products,,,
+39,Name,,,Universal Beams,,Hollow Sections,,Mild Steel Plate,,,
+40,Spec,,,127 x 76 to 1016 x 305 mm,,25 x 25 to 800 x 600 mm  |  1.50 to 35 mm thick,,"4 to 100 mm thick  |  1.5 x 6 to 3.05 x 12 [m, to confirm]",,,
+41,Grade,,,"Grade: S275, S355",,"Grade: S275, S355, SS400",,"Grade: A36, S275, S355, SS400",,,
+42,Button,,,+ Add to Enquiry,,+ Add to Enquiry,,+ Add to Enquiry,,,
+43,,,,,,,,,,,Sizes and grades are from the live product pages | [Core Metal to check the ranges are still current]
+44,IMG,,,Product image,,Product image,,Product image,,,
+45,Tag,,,GI Products,,Stainless Steel,,Aluminium Products,,,
+46,Name,,,Hot Dipped GI Pipe,,Stainless Steel Sheet,,Aluminium Sheets,,,
+47,Spec,,,"1/2"" to 6""  |  1.50 to 7.11 mm thick",,0.30 to 20 mm thick  |  1220 x 2440 mm or customised,,0.50 to 30 mm thick  |  1220 x 2440 mm or customised,,,
+48,Grade,,,Coating: 120 to 275 gram,,"Grade: 304, 304L, 316, 316L",,Grade: AA 1100 H14,,,
+49,Button,,,+ Add to Enquiry,,+ Add to Enquiry,,+ Add to Enquiry,,,
+51,Pagination,,,,,Load More Products,,,,,Load More (not numbered pages) so buyers keep their place | Each load adds 24 products
+53,,,,,Section Break,,,,,,
+55,Sticky Bar,Your enquiry: 3 items,,,,View Enquiry,,Send on WhatsApp,,,"Sticky bar at the bottom of the screen, only appears once something is added | View Enquiry → Enquiry Cart page | Send on WhatsApp → opens WhatsApp with the item list prefilled"
+57,,,,,Section Break,,,,,,
+59,H2,Can't Find What You Need?,,,,Send Us Your List,,WhatsApp Us,,,"Slim band: text left, two buttons right | Send Us Your List → Contact Us quote form (file upload allowed) | WhatsApp → chat"
+60,Subtext,"Send us your sizes, grades and quantities, or upload your bill of quantities, and our team will find the closest match.",,,,,,,,,
+62,,,,,Section Break,,,,,,
+64,H2,Ordering FAQs,,,,,,,,View All FAQs → (Link),Accordion: first question open | Add FAQ schema
+66,Q,Is there a minimum order quantity?,,,,,,,+,,
+67,A,It depends on the product and size. Add what you need and our team will confirm. [MOQ to confirm],,,,,,,,,
+68,Q,Do you deliver across the UAE?,,,,,,,+,,
+69,A,"Yes, we supply customers across the UAE. Timing depends on your location, the material and the quantity. [to confirm]",,,,,,,,,
+70,Q,Why can't I see prices?,,,,,,,+,,
+71,A,"Steel prices move often and depend on size, grade and quantity, so we send a quote for your list instead. Our team replies within [X] working hours.",,,,,,,,,
+73,,,,,Section Break,,,,,,
+75,SEO Text,"Core Metal supplies steel to fabricators, contractors and energy companies across the UAE. Our range covers beams, columns, channels, angles, bars, plates, sheets, coils, hollow sections and pipes in mild steel, along with GI, stainless steel and aluminium products. We also supply heavy-wall pipes and special shapes such as elliptical, oval and hexagonal tubes. Browse by category, product type or grade, add products to your enquiry and our team will come back with a price and delivery timing.",,,,,,,,,"Short SEO paragraph at the bottom, small text | Can be a 'Read more' expander"
+77,,,,,Section Break,,,,,,
+79,Footer,Global footer (same as homepage),,,,,,,,,
+81,REF,https://coremetal.net/shop/ <https://coremetal.net/shop/>,,"<--- Current product listing: 32 products, 'Read more' links only, no way to ask for a quote",,,,,,,

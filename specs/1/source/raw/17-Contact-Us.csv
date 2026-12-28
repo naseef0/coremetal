@@ -1,0 +1,44 @@
+source_row,col_1,col_2,col_3,col_4,col_5,col_6,col_7,col_8,col_9,col_10,col_11
+1,URL,"/contact-us/ [live URL, keep]",,,,,,,,,
+2,Meta Title,"Contact Core Metal | Steel Supplier in Sharjah, UAE",,,,,,,,,51 characters
+3,Meta Description,"Get a quote for structural steel, pipes, plates, GI, stainless steel or aluminium. Call +971 6 5013 111, email Core Metal or send your bill of quantities.",,,,,,,,,154 characters
+4,Schema,"Organization / LocalBusiness schema with ContactPoint (phone, email, hours) + address + Breadcrumb schema",,,,,,,,,
+6,,,,,Website flow,,,,,,
+8,Header,"Global header (same on every page, see Navigation tab)",,,,,,,,,
+10,Breadcrumb,Home  >  Contact Us,,,,,,,,,
+11,H1,Get in Touch,,,,,,,,,"Plain, left-aligned text banner with no image and no buttons. The page gets straight to the contact options below it"
+12,Subtext,Need a price or help finding a size? Send us a message or your bill of quantities and our team will get back to you.,,,,,,,,,
+14,,,,,Section Break,,,,,,
+16,Layout,CONTACT DETAILS (left),,,,ENQUIRY FORM (right),,,,,"2 columns on desktop: quick contact options left, form right | Mobile: details first, then the form"
+17,WhatsApp,"WhatsApp
+[WhatsApp Business number to provide]
+Fastest reply  →  [ Chat on WhatsApp ]",,,,Full Name *,,,,,"Details: every item is clickable (WhatsApp opens chat, phone opens dialler, email opens mail app) | GA4: phone_click, whatsapp_click and email_click | Keep the address the same as the Google Business Profile"
+18,Phone,"Call Us
++971 6 5013 111
+Fax: +971 6 5540 619  [still in use? to confirm]",,,,Company Name *,,,,,
+19,Email,"Email
+mail@coremetal.net",,,,Mobile / WhatsApp *,,,,,
+20,Address,"Our Locations
+Office: Core Metal L.L.C, P.O. Box 95801, Sharjah, UAE  [street address to provide]
+Stockyard: Sharjah  [address to provide]
+Stockyard: Jebel Ali  [address to provide]
+[Get Directions →]  (opens Google Maps)",,,,Email,,,,,"Form: same fields as the Enquiry Cart | 'I need help with' routes the message | Sends to mail@coremetal.net | Spam protection | GA4: quote_form_submit on success | URGENT: the live 'Get Quote Now' form is broken and shows [wpforms id=""167""] as plain text, so the site can't receive quote requests today. Fix it now, before the redesign"
+21,Hours,"Working Hours
+[Days and hours to confirm]
+We reply within [X] working hours on business days.",,,,Emirate *  (dropdown),,,,,
+22,,,,,,I need help with  (dropdown: Product quote / Custom sizes / Export enquiry / Documents / Becoming a supplier / Other),,,,,
+23,,,,,,"Message, plus file upload for a BOQ or drawing",,,,,
+24,,,,,,[ Request a Quote ],,,,,
+25,,,,,,"Thank-you state: 'Thanks, we've got your message. Our team will reply within [X] working hours on business days.' ",,,,,
+27,,,,,Section Break,,,,,,
+29,Map,Google Map embed showing the office and both stockyards (full width),,,,,,,,,Embed the Google Business Profile location so reviews and directions match | Lazy-load the map so it doesn't slow the page
+31,,,,,Section Break,,,,,,
+33,H2,Quick Answers,,,,,,,,View All FAQs → (Link),"3 questions picked from the FAQs page, same wording"
+35,Q,How fast will I get a reply?,,,,,,,+,,
+36,A,Within [X] working hours on business days. Messages sent after hours are answered the next working day. [to confirm],,,,,,,,,
+37,Q,Is there a minimum order?,,,,,,,+,,
+38,A,It depends on the product and size. Tell us what you need and we'll confirm. [MOQ to confirm],,,,,,,,,
+39,Q,Can I visit the stockyard?,,,,,,,+,,
+40,A,"Yes, by appointment. Message us to book a time. [to confirm]",,,,,,,,,
+42,,,,,Section Break,,,,,,
+44,Footer,Global footer (same as homepage),,,,,,,,,

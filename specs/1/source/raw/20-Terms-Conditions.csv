@@ -1,0 +1,75 @@
+source_row,col_1,col_2,col_3,col_4,col_5,col_6,col_7,col_8,col_9,col_10,col_11
+1,PAGE SEO,,,,,,,,,,
+2,URL,"/terms-and-conditions/ [suggested, new page]",,,,,,,,,
+3,Meta Title,Terms & Conditions | Core Metal,,,,,,,,,31 characters
+4,Meta Description,"The terms that apply when you use coremetal.net, send an enquiry, accept a quote or order steel and custom sizes from Core Metal L.L.C.",,,,,,,,,135 characters
+5,Schema,Breadcrumb schema only,,,,,,,,,
+7,,,,,Website flow,,,,,,
+9,Header,"Global header (same on every page, see Navigation tab)",,,,,,,,,
+11,Breadcrumb,Home  >  Terms & Conditions,,,,,,,,,
+12,H1,Terms & Conditions,,,,,,,,,
+13,Updated,Last updated: [date at launch],,,,,,,,,Draft for Core Metal's legal adviser to review before launch
+14,Intro,"These terms explain how you can use coremetal.net and how enquiries, quotes and orders work with Core Metal. By using the website or placing an order, you agree to them. If a signed agreement or account terms are in place with your business, those take priority.",,,,,,,,,
+16,,,,,Section Break,,,,,,
+18,Layout,"CONTENTS (left, sticky)",,TERMS TEXT (right),,,,,,,Same layout as the Privacy Policy | Contents on the left jump to each section and stay in view on desktop | Mobile: contents collapse into a dropdown at the top
+19,,"Contents
+
+1. Who We Are
+2. Using This Website
+3. Products and Information
+4. Enquiries and Quotes
+5. Placing an Order
+6. Custom Sizes and Special Orders
+7. Delivery
+8. Payment
+9. Returns and Replacements
+10. Using Our Products
+11. Intellectual Property
+12. Links to Other Websites
+13. Limitation of Liability
+14. Governing Law
+15. Changes to These Terms
+16. Contact Us",,1. Who We Are,,,,,,,
+20,,,,"This website is run by Core Metal L.L.C, P.O. Box 95801, Sharjah, United Arab Emirates (""Core Metal"", ""we"", ""us""). We import, export and supply steel and aluminium products to businesses.",,,,,,,
+21,,,,2. Using This Website,,,,,,,
+22,,,,"You may use this website to browse our products, build an enquiry list and contact us. Please don't misuse it, for example by trying to break into it, copying large parts of it or sending spam through our forms. We may update, pause or remove parts of the website at any time.",,,,,,,
+23,,,,3. Products and Information,,,,,,,
+24,,,,"We work to keep product details accurate, but photos are for guidance, and sizes and weights are subject to normal mill tolerances. The agreed quote and product documents are the reference if anything differs. Our stock changes over time, so a product shown on the website may not always be available.",,,,,,,
+25,,,,4. Enquiries and Quotes,,,,,,,
+26,,,,"Sending an enquiry, by WhatsApp or email, is a request for a quote. It is not an order and doesn't commit you or us to anything. Our quote will set out prices, quantities and delivery timing. Quotes are valid for the period stated on them. [Quote validity, currency and VAT wording to confirm]",,,,,,,
+27,,,,5. Placing an Order,,,,,,,
+28,,,,"An order is confirmed only when you accept our quote and we confirm it back to you in writing (email, WhatsApp or a signed purchase order). [Minimum order and price-change rules to confirm]",,,,,,,
+29,,,,6. Custom Sizes and Special Orders,,,,,,,
+30,,,,"• You are responsible for the sizes, grades, quantities and drawings you send us.
+• We'll confirm the details in writing. Please check them carefully before you approve.
+• Material that is cut, made or imported specially for you can't be cancelled or returned once work has started. [to confirm]
+",,,,,,,
+31,,,,7. Delivery,,,,,,,
+32,,,,"We deliver in the UAE and to other locations by arrangement. Delivery dates are estimates and may change because of stock, shipping, traffic or other events outside our control. Please check your order when it arrives and tell us about any damaged or missing items within [X] hours of delivery. Please make sure there is safe access and suitable unloading equipment on site. [to confirm]",,,,,,,
+33,,,,8. Payment,,,,,,,
+34,,,,Payment terms are set out in your quote or account agreement. [Accepted payment methods and credit terms to confirm] We may hold or cancel deliveries if payments are overdue.,,,,,,,
+35,,,,9. Returns and Replacements,,,,,,,
+36,,,,"If we deliver the wrong item, or an item is damaged or faulty, tell us within [X] hours with photos and we'll replace it or credit you. Custom sizes and special orders can't be returned unless they are faulty. [Full returns policy to confirm with Core Metal]",,,,,,,
+37,,,,10. Using Our Products,,,,,,,
+38,,,,"You are responsible for making sure the product, size and grade suit your design and intended use, and for following the advice of a qualified engineer. We are not responsible for problems caused by using a product for something it wasn't designed for.",,,,,,,
+39,,,,11. Intellectual Property,,,,,,,
+40,,,,"All content on this website, including text, photos, product data and the Core Metal name and logo, belongs to Core Metal or is used with permission. You may not copy or reuse it for commercial purposes without our written consent.",,,,,,,
+41,,,,12. Links to Other Websites,,,,,,,
+42,,,,"Our website links to other services, such as WhatsApp, Google Maps and our social media pages. We're not responsible for the content or privacy practices of those sites.",,,,,,,
+43,,,,13. Limitation of Liability,,,,,,,
+44,,,,"To the extent the law allows, Core Metal is not liable for indirect or consequential losses, such as lost profit or business interruption. Our total liability for any order is limited to the value of that order. Nothing in these terms limits any rights you have that cannot be excluded under UAE law.",,,,,,,
+45,,,,14. Governing Law,,,,,,,
+46,,,,These terms are governed by the laws of the United Arab Emirates. Any dispute will be handled by the competent UAE courts. [Specific jurisdiction to confirm with the legal adviser],,,,,,,
+47,,,,15. Changes to These Terms,,,,,,,
+48,,,,We may update these terms from time to time. The version on this page applies from the date shown at the top. Orders already confirmed follow the terms in place when they were confirmed.,,,,,,,
+49,,,,16. Contact Us,,,,,,,
+50,,,,"Questions about these terms?
+Email: mail@coremetal.net
+Phone: +971 6 5013 111
+P.O. Box 95801, Sharjah, United Arab Emirates",,,,,,,
+52,,,,,Section Break,,,,,,
+54,Box,"QUESTIONS ABOUT AN ORDER OR THESE TERMS?
+Call +971 6 5013 111 or message us on WhatsApp and our team will help.
+[ Contact Us ]  (links to Contact Us page)",,,,,,,,,
+56,,,,,Section Break,,,,,,
+58,Footer,Global footer (same as homepage),,,,,,,,,

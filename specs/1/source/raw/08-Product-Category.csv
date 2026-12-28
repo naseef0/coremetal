@@ -1,0 +1,50 @@
+source_row,col_1,col_2,col_3,col_4,col_5,col_6,col_7,col_8,col_9,col_10,col_11
+1,PAGE SEO,,,,,,,,,,TEMPLATE: one page per category (6 in total). MS Products shown as the example
+2,URL,"/product-category/ms-products/ [live URL, keep]",,,,,,,,,
+3,Meta Title,Mild Steel Products in the UAE | Core Metal,,,,,,,,,43 characters
+4,Meta Description,"Mild steel beams, columns, channels, angles, plates, coils, hollow sections and pipes in S235, S275, S355 and SS400. Add to your enquiry for a quote.",,,,,,,,,149 characters
+6,,,,,Website flow,,,,,,
+8,Header,"Global header (same on every page, see Navigation tab)",,,,,,,,,
+10,Breadcrumb,Home  >  Products  >  MS Products,,,,,,,,,
+11,H1,Mild Steel (MS) Products,,,,,,16 results,,,"Plain heading with the result count, no banner image and no buttons | Buyer goes straight to the products"
+13,Toolbar,Refine By (Clear all),,,,Sort by: Popular ▾,,Show: 24 ▾,,,"Sort: Popular, Newest, Name A–Z (no price sorts, prices aren't shown) | Show: 24, 48 per page"
+14,IMG,"PRODUCT TYPE
+☐ Beams & Columns (5)
+☐ Channels & Angles (3)
+☐ Bars (2)
+☐ Plates & Sheets (2)
+☐ Coils (1)
+☐ Hollow Sections (1)
+☐ Pipes (2)
+
+GRADE / STANDARD
+☐ S235
+☐ S275
+☐ S355
+☐ SS400
+☐ A36
+☐ API / ASTM
+
+OPTION
+☐ Custom size available",,Product image,,Product image,,Product image,,,"3 filter groups only: Product Type, Grade / Standard, Option | Counts in brackets | Filters change per category (e.g. Stainless Steel: Product Type, Grade, Finish) | Click behaviour: see 'Product Overview Navigation' tab"
+15,Name,,,Universal Beams,,Universal Columns,,H Beam: HEA and HEB,,,
+16,Grade,,,"Grade: S275, S355",,"Grade: S275, S355",,"Grade: S235, S275, S355, SS400",,,
+17,Sizes,,,127 x 76 to 1016 x 305 mm,,152 x 152 to 356 x 406 mm,,HEA 96 x 100 to 990 x 300 mm  |  HEB 100 x 100 to 1000 x 300 mm,,,
+18,Length,,,Length: [to confirm],,Length: [to confirm],,Length: [to confirm],,,
+19,Button,,,Add to Enquiry,,Add to Enquiry,,Add to Enquiry,,,
+21,IMG,,,Product image,,Product image,,Product image,,,"Card: image, name, grade, size range, length, Add to Enquiry | Card click → Product Details page | No prices | Sticky enquiry bar appears after the first add"
+22,Name,,,Hollow Sections,,Mild Steel Plate,,Seamless Pipes,,,
+23,Grade,,,"Grade: S275, S355, SS400",,"Grade: A36, S275, S355, SS400",,Standard: API / ASTM,,,
+24,Sizes,,,25 x 25 to 800 x 600 mm  |  1.50 to 35 mm thick,,4 to 100 mm thick,,"1/2"" to 60""",,,
+25,Length,,,Length: [to confirm],,"1.5 x 6, 2 x 6, 2.5 x 12, 3.05 x 12 [m, to confirm]",,"6 m, 12 m or customised",,,
+26,Button,,,Add to Enquiry,,Add to Enquiry,,Add to Enquiry,,,
+28,Pagination,,,,,Show More,,,,,Loads the next 24 under the current list. Hidden when a category has 24 products or fewer (all categories today)
+30,,,,,Section Break,,,,,,
+32,SEO Text,"H2: Mild Steel Sections, Plates and Pipes
+
+Mild steel is the everyday material for building and fabrication: it's strong, easy to cut and weld, and available in a wide range of shapes. Core Metal supplies universal beams and columns, HEA and HEB sections, I beams, JIS beams, channels, angles, bars, plates, sheets, coils, hollow sections and pipes, in grades including S235, S275, S355, SS400 and A36.
+
+[Second paragraph: what is held in stock and bulk supply across the UAE, to confirm with Core Metal]",,,,,,,,,"Short description below the products, small text | 'Read more' expander | Main keyword in the H2 and first sentence"
+34,,,,,Section Break,,,,,,
+36,Footer,Global footer (same as homepage),,,,,,,,,
+38,REF,https://coremetal.net/product-category/ms-products/ <https://coremetal.net/product-category/ms-products/>,,<--- Current category page: all 16 MS products with sizes and grades,,,,,,,

@@ -1,0 +1,70 @@
+source_row,col_1,col_2,col_3,col_4,col_5,col_6,col_7,col_8,col_9,col_10,col_11
+1,PAGE SEO,,,,,,,,,,
+2,URL,https://coremetal.net/about-us/  (keep live URL),,,,,,,,,
+3,Meta Title,About Core Metal | Structural Steel Stockist in the UAE,,,,,,,,,55 characters
+4,Meta Description,"Core Metal L.L.C imports, exports and stocks structural steel in the UAE. Learn about our story, our stockyards, our values and the industries we supply.",,,,,,,,,153 characters
+5,Primary Keyword,steel stockist in uae [search volume to check],,,,,,,,,"About pages win trust more than traffic, so volumes are low by nature"
+6,Secondary Keywords,steel trading company in sharjah  |  core metal / coremetal (brand),,,,,,,,,
+8,,,,,Website flow,,,,,,
+10,Header,"Global header (same on every page, see Navigation tab)",,,,,,,,,
+12,Breadcrumb,Home  >  About Us,,,,,,,,,
+13,Background,▶  Background image: wide shot of the stockyard or team  |  dark overlay for readability,,,,,,,,,"Shorter than the homepage hero (about half screen height) | No buttons: this page is for reading, not selling | Text fades in once"
+14,Eyebrow,ABOUT CORE METAL,,,,,,,,,
+15,H1,A Steel Stockist Built Around Your Projects,,,,,,,,,H1 deliberately different from the homepage H1 so the two pages don't compete for the same keyword
+16,Subtext,"We import, stock and supply the steel that fabricators, contractors and energy companies in the UAE and GCC build with.",,,,,,,,,
+18,,,,,Section Break,,,,,,
+20,Eyebrow,WHO WE ARE,,,,Image (team or stockyard),,,,,"2-column split: text left, image right"
+21,H2,Steel When Your Project Needs It,,,,,,,,,
+22,Paragraph 1,"Core Metal L.L.C is a structural steel importer, exporter and stockist based in Sharjah. The company started as the mild steel importing and trading arm of Greenland Group and has grown steadily since, with business across the UAE and the wider GCC.",,,,,,,,,
+23,Paragraph 2,We keep a full range of mild steel products in our own stockyards and work with established manufacturers to source what our customers need. That lets us supply large projects in bulk and still look after everyday orders. [Founding year and short origin story to add],,,,,,,,,
+25,Stats,[XX],,100+,,100+,,2,,,"Count-up on scroll | 100+ products and 100+ customers are from the live homepage [to confirm] | Years: the live counter says '1+' and the text says 15 years, so confirm the founding year"
+26,,Years in Business,,Products,,Customers,,Stockyards,,,
+29,,,,,Section Break,,,,,,
+31,H2,Our Journey,,,,,,,,,"Horizontal timeline on desktop, vertical on mobile | Each milestone fades in as the user scrolls"
+32,Subtext,How Core Metal grew from a trading arm into a stockist with its own yards.,,,,,,,,,
+34,Year,[Year],,[Year],,[Year],,2026,,,"[Milestones and years to confirm with Core Metal] | If they can't share milestones, replace this with a short 'Our story' paragraph"
+35,Milestone,Where It Started,,Building Our Stock,,Widening the Range,,A New Website,,,
+36,Description,Core Metal began as the mild steel importing and trading arm of Greenland Group.,,We set up stockyards in Sharjah and Jebel Ali to keep material ready to supply.,,"GI, stainless steel, aluminium, heavy-wall pipes and special shapes joined our mild steel range.",,Customers can now build an enquiry online and send it straight to our sales team.,,,
+39,,,,,Section Break,,,,,,
+41,H2,Mission and Vision,,,,,,,,,Two cards side by side | Simple icon at the top of each
+42,,Exceeding Expectations With Superior Customer Service.,,,,,,,,,Line from the live homepage slider
+43,Icon,Mission icon,,,,Vision icon,,,,,
+44,Title,Our Mission,,,,Our Vision,,,,,"Rewritten from the mission and vision on the current About page, in plainer language"
+45,Text,"To grow through our people, our stock and our service, and to be the first name buyers in the region think of for steel.",,,,"To be recognised as one of the region's leading steel companies, valued by customers and a good place for our people to work.",,,,,
+48,,,,,Section Break,,,,,,
+50,H2,What We Stand For,,,,,,,,,Fade-up on scroll | Based on the Quality Policy on the current About page
+51,Subtext,The values behind every order we supply.,,,,,,,,,
+53,Icon,Icon,,Icon,,Icon,,Icon,,,[Values to confirm with Core Metal]
+54,Title,Right First Time,,Customer First,,Always Improving,,Teamwork,,,
+55,Description,"We aim to get each order right first time, every time.",,"We work to meet our customers' expectations, or go beyond them.",,We keep improving each process in the company.,,"Sales, yard and transport work together to deliver on time.",,,
+58,,,,,Section Break,,,,,,
+60,H2,Inside Core Metal,,,,,,,,,Two large image cards | Image zooms slightly on hover
+61,Subtext,See where we keep our stock and how we look after quality.,,,,,,,,,
+63,IMG,Stockyard image,,,,Quality check / certificates image,,,,,
+64,Title,Our Stockyards,,,,Quality and Certifications,,,,,
+65,Description,Take a look at our yards in Sharjah and Jebel Ali and the material we hold.,,,,Our ISO 9001:2015 certification and the documents we can supply with your order.,,,,,
+66,Button,See Our Stockyards,,,,View Certifications,,,,,Buttons → Stockyards & Supply page | Quality & Certifications page
+69,,,,,Section Break,,,,,,
+71,Eyebrow,OUR GROUP,,,,Group company logos (grid),,,,,"The live site names Greenland Group | Third-party listings also mention a 'Coremetal Group' [correct group name, company list, logos and links to confirm]"
+72,H2,Backed by a Wider Group,,,,,,,,,
+73,Subtext,"Core Metal was started by Greenland Group. [Current group name, companies and wording to confirm]",,,,,,,,,
+75,Logo links,Each group company logo links to that company's own website,,,,,,,,,[Group websites to confirm] | Logos without a website are shown without a link | Links open in a new tab
+77,,,,,Section Break,,,,,,
+79,H2,Meet Our Leadership,,,,,,,,,[Core Metal to confirm if leadership should be shown] | 3 to 5 leaders with names and photos | Hide the section if not supplied
+80,Subtext,The people who lead Core Metal and the teams behind every order.,,,,,,,,,
+82,Photo,Photo,,Photo,,Photo,,Photo,,,"[Names, titles, photos and bios to be provided by Core Metal]"
+83,Name,[Name],,[Name],,[Name],,[Name],,,
+84,Title,[Title],,[Title],,[Title],,[Title],,,
+85,Bio,[Two-line bio],,[Two-line bio],,[Two-line bio],,[Two-line bio],,,
+87,,,,,Section Break,,,,,,
+89,Small heading,Trusted by Fabricators and Contractors Across the UAE,,,,,,,,,
+90,Client Logos,Client Logos (auto-scroll strip),,,,,,,,,Same logo strip as the homepage
+92,,,,,Section Break,,,,,,
+94,H2,Let's Talk Steel,,,,,,,,,Full-width band | Get a Quote → Contact Us quote form | WhatsApp → chat with prefilled message
+95,Subtext,Tell us what your project needs and our team will help you find the right material.,,,,,,,,,
+97,Button,,,Get a Quote,,WhatsApp Us,,,,,
+99,,,,,Section Break,,,,,,
+101,Footer,Global footer (same as homepage),,,,,,,,,
+103,,,,,Clean-up from the current page,,,,,,
+105,REF,https://coremetal.net/about-us/ <https://coremetal.net/about-us/>,,"<--- URGENT: the bottom of this live page contains two spam paragraphs, one in Polish and one promoting an online casino. Do not carry them over. Have the current site checked for a hack.",,,,,,,
+106,,https://coremetal.net/about-us/ <https://coremetal.net/about-us/>,,"<--- Vision, Mission and Quality Policy text reworked in plainer language above",,,,,,,

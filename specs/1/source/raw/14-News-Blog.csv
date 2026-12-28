@@ -1,0 +1,36 @@
+source_row,col_1,col_2,col_3,col_4,col_5,col_6,col_7,col_8,col_9,col_10,col_11,col_12
+1,URL,"/news/ [suggested, new section] | Article URLs: /news/article-name/",,,,,,,,,
+2,Meta Title,Steel News and Guides | Core Metal,,,,,,,,,34 characters
+3,Meta Description,"Company news and practical guides on steel sections, grades, sizes and materials for fabricators and contractors in the UAE, from the Core Metal team.",,,,,,,,,150 characters
+5,,,,,Website flow,,,,,,
+7,Header,"Global header (same on every page, see Navigation tab)",,,,,,,,,
+9,Breadcrumb,Home  >  Resources  >  News & Blog,,,,,,,,,
+10,H1,News and Insights,,,,,,,,,,
+11,Subtext,Company news and practical guides for people who buy and use steel.,,,,,,,,,
+12,Tabs,[ All ]   Company News   |   Projects   |   Steel Guides   |   Market Updates,,,,,,,,,"Plain heading with a small search box on the right, no banner and no buttons | Category tabs filter the list below without reloading | [Categories to confirm]"
+14,,,,,Section Break,,,,,,
+16,Featured,Featured article image,,,,STEEL GUIDES  |  [Date]  |  5 min read,,,,,"One large featured card: image left, text right | Shows the newest or a pinned article | Whole card is clickable | Example article only"
+17,,,,,,"HEA, HEB, UB and UC: Which Steel Beam Do You Need?",,,,,
+18,,,,,,"A plain guide to the most common beam types, how they differ and what to check before you order.",,,,,
+19,,,,,,[Author photo]  Core Metal Team,,,,,
+20,,,,,,Read Article →,,,,,
+22,,,,,Section Break,,,,,,
+24,H2,Latest Articles,,,,,,,,,"3 per row on desktop, 1 on mobile | Card: image, category tag, date and read time, title, 2-line excerpt | Whole card links to the article | Example titles only"
+26,IMG,Article image,,Article image,,Article image,,,,,
+27,Tag,Company News,,Steel Guides,,Steel Guides,,,,,
+28,Date,[Date]  |  3 min read,,[Date]  |  6 min read,,[Date]  |  2 min read,,,,,
+29,Title,Core Metal Launches Its New Website,,"SHS, RHS and CHS: Hollow Sections Explained",,S275 vs S355: How to Choose a Steel Grade,,,,,
+30,Excerpt,Two short lines from the start of the article...,,Two short lines from the start of the article...,,Two short lines from the start of the article...,,,,,
+31,Link,Read More →,,Read More →,,Read More →,,,,,
+33,IMG,Article image,,Article image,,Article image,,,,,
+34,Tag,Steel Guides,,Steel Guides,,Steel Guides,,,,,
+35,Date,[Date]  |  4 min read,,[Date]  |  5 min read,,[Date]  |  4 min read,,,,,
+36,Title,"Seamless, ERW and LSAW Pipes: What's the Difference?",,304 vs 316 Stainless Steel: Which One to Buy,,PFC or UPN? Choosing the Right Channel,,,,,
+37,Excerpt,Two short lines from the start of the article...,,Two short lines from the start of the article...,,Two short lines from the start of the article...,,,,,
+38,Link,Read More →,,Read More →,,Read More →,,,,,
+40,Pagination,,,‹ Prev    1    2    3    Next ›,,,,,,,Numbered pages (not Load More) so Google can reach older articles | 9 articles per page
+42,,,,,Section Break,,,,,,
+44,H2,Follow Core Metal,,,,[Facebook]   [LinkedIn]   [Instagram]   [WhatsApp],,,,,"Slim band: text left, social icons right | Icons open in a new tab | Facebook is live (facebook.com/coremetalllc) [other links to confirm]"
+45,Subtext,"New stock, projects and news from our yards.",,,,,,,,,
+47,,,,,Section Break,,,,,,
+49,Footer,Global footer (same as homepage),,,,,,,,,

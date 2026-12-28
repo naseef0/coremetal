@@ -1,0 +1,38 @@
+source_row,col_1,col_2,col_3,col_4
+1,Product Overview Navigation: how the All Products section works
+2,Element,What the user does,What happens / what shows,Notes
+3,SEARCH,,,
+4,Search bar,Types 3 or more letters,"A dropdown shows up to 6 matching products (image, name, size range) and any matching categories","Matches on product name, size, grade and material"
+5,,Presses Enter or clicks 'See all results',"The listing shows only matching products. The heading changes to: Results for ""GI pipe"". Count updates. Filters still work on top of the search",
+6,,Search finds nothing,"Empty state: ""No products match 'xyz'. Try another word or send us your list."" with Send Your List and WhatsApp buttons",Never a blank page
+7,CATEGORY TILES,,,
+8,Category tile,Clicks a tile,Goes to that Product Category page (its own URL),Not a filter. Category pages are the SEO pages for each category
+9,FILTERS (sidebar),,,
+10,Any checkbox,Ticks a box,"The product list updates straight away (no Apply button on desktop). Count updates, e.g. 'Showing 1–16 of 16'. List scrolls back to the top",
+11,Two boxes in the same group,e.g. ticks S275 and S355,Shows products in either grade (S275 OR S355),Standard 'OR inside a group'
+12,Boxes in different groups,e.g. ticks MS Products and Pipes & Tubes,Shows only products that match both (MS AND pipes),Standard 'AND across groups'
+13,Counts,Looks at the filter list,"Each option shows how many products it has, e.g. 'GI Products (4)'. Options with 0 results are greyed out",Stops buyers hitting empty results
+14,Active filter chips,Has filters on,"Chips show above the grid: 'MS Products ✕   S355 ✕   Clear all'. Clicking ✕ removes one, Clear all removes everything",
+15,Category filter,Ticks a category,Shows that category's products without leaving the page,"Same products as the category page, for buyers who want to mix categories"
+16,Industry filter,Ticks e.g. Oil & Gas,Shows products tagged as commonly used by that industry,Needs each product tagged in the product data
+17,Product type filter,Ticks e.g. Plates & Sheets,"Shows all plates and sheets, in any material",
+18,Grade / standard filter,Ticks e.g. S355,Shows products available in that grade,Grades are already listed on most live product pages
+19,Clear all,Clicks Clear all,Removes every filter and shows the full list again,
+20,Custom size available,Ticks the box,Shows only products Core Metal can supply in a customised size or length,Ten live product pages say 'customized'. They are marked in the 'Product Data' tab
+21,Filter link (URL),Copies the page link,"Filters are saved in the link, e.g. /shop/?type=pipes&grade=s355, so a buyer can share or bookmark the filtered list","SEO: filtered links set to noindex with canonical to /shop/, so Google doesn't index thousands of combinations"
+22,Mobile,Taps 'Filters',A panel slides up with the same groups and an 'Apply (16 results)' button at the bottom,Apply button on mobile only
+23,SORT,,,
+24,Sort dropdown,Picks an option,"Popular (default), Newest, Name A–Z. Changes the order only, filters stay","Popular = most enquired, or set manually by Core Metal"
+25,PRODUCT CARD,,,
+26,Image or name,Clicks it,Opens the Product Details page,
+27,Card details,Looks at the card,"Image, category tag, name, size range, grade","Buyers search by size and grade, so both sit on the card"
+28,Add to Enquiry,Clicks it,"Adds the product and opens a small box to type size, grade and quantity (pieces, metres or tonnes). A small message shows 'Added to your enquiry'. Sticky bar count goes up",Buyer stays on the page
+29,LOAD MORE,,,
+30,Load More Products,Clicks it,The next products load underneath. Filters stay. Count shows 'Showing 1–32 of 32',"If the buyer opens a product and comes back, they return to the same spot"
+31,STICKY ENQUIRY BAR,,,
+32,Sticky bar,Adds the first product,A bar appears at the bottom: 'Your enquiry: 1 item | View Enquiry | Send on WhatsApp',Hidden until something is added
+33,View Enquiry,Clicks it,Opens the Enquiry Cart page to edit quantities and add name and company,
+34,Send on WhatsApp,Clicks it,"Opens WhatsApp with a ready message listing each product, size, grade and quantity",On desktop it opens WhatsApp Web
+35,Saved enquiry,Leaves the site and comes back later,Items are still in the enquiry,"Saved in the browser, no login needed"
+36,DATA NEEDED FROM CORE METAL,,,
+37,Per product,,"Check the size range, thickness and grade for all 32 products (see the 'Product Data' tab), plus one good photo each, weight per metre where it applies, custom size yes/no and industries it suits",Without these tags the filters can't work

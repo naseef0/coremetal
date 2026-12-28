@@ -1,0 +1,71 @@
+source_row,col_1,col_2,col_3,col_4,col_5,col_6,col_7,col_8,col_9,col_10,col_11
+1,URL,"/services/ [suggested, new page]",,,,,,,,,
+2,Meta Title,Steel Supply Services in the UAE | Core Metal,,,,,,,,,45 characters
+3,Meta Description,"Bulk steel supply, custom sizes, import and export, and delivery from our stockyards in Sharjah and Jebel Ali. Send your list or drawing for a quote.",,,,,,,,,149 characters
+5,,,,,Website flow,,,,,,
+7,Header,"Global header (same on every page, see Navigation tab)",,,,,,,,,
+9,Breadcrumb,Home  >  Services,,,,,,,,,
+10,H1,Steel Supply Services,,,,Image: trailer being loaded in the stockyard,,,,,"Short split banner: text left, image right | No buttons | Jump links scroll to each service below and stick to the top while scrolling"
+11,Subtext,"More than a product list. We source, stock, size and deliver steel for projects across the UAE and GCC.",,,,,,,,,
+12,Jump Links,Bulk Supply   |   Custom Sizes   |   Import & Export   |   Delivery,,,,,,,,,
+14,,,,,Section Break,,,,,,
+16,Section,"SERVICE BLOCKS: zig-zag layout, image switches side each time",,,,,,,,,
+18,Eyebrow,01  BULK SUPPLY,,,,Image: bundled beams and sections in the yard,,,,,Image right | Based on the live site's 'bulk quantity' and 'large scale projects' text | [Minimums and scheduled supply to confirm]
+19,H2,Large Orders for Large Projects,,,,,,,,,
+20,Paragraph,"We supply major companies and large projects in bulk, and hold a wide range in our own yards so regular customers can order what they need, when they need it.",,,,,,,,,
+21,List,✓ Wide size range in stock   ✓ Project quantities   ✓ Regular supply for repeat customers,,,,,,,,,
+23,Eyebrow,"Image: elliptical, conical and oval tubes",,,,02  CUSTOM SIZES & SHAPES,,,,,Image left | Several live product pages say 'or customized' | [What is done in-house vs by the mill to confirm]
+24,H2,,,,,Made to Fit Your Drawing,,,,,
+25,Paragraph,,,,,"Several of our sheets, angles, bars and pipes can be supplied in customised sizes or lengths. We also supply conical, half, elliptical, oval, hexagonal and other tube shapes.",,,,,
+26,List,,,,,✓ Customised sizes and lengths   ✓ Special tube shapes   ✓ Heavy-wall pipes,,,,,
+28,Eyebrow,03  IMPORT & EXPORT,,,,Image: steel being loaded at a port,,,,,"Image right | [Partner names, sole agencies and export markets to confirm]"
+29,H2,Sourced and Shipped Worldwide,,,,,,,,,
+30,Paragraph,"We work with established manufacturers to import the steel our customers need, and we export to buyers in the GCC and beyond.",,,,,,,,,
+31,List,✓ Manufacturer partnerships   ✓ Bulk imports   ✓ Export supply,,,,,,,,,
+33,Eyebrow,Image: Core Metal trailer on site,,,,04  DELIVERY,,,,,"[Delivery times, fleet, areas and charges to confirm]"
+34,H2,,,,,From Our Yards to Your Site,,,,,
+35,Paragraph,,,,,Orders are loaded at our stockyards in Sharjah and Jebel Ali and sent to your site or workshop. Delivery time depends on the material and quantity. [Timing to confirm],,,,,
+36,List,,,,,✓ Two stockyards   ✓ Trailers and trucks   ✓ Site or workshop delivery,,,,,
+38,,,,,Section Break,,,,,,
+40,H2,How It Works,,,,,,,,,Numbered steps in a row with a connecting line | Different from the card grids used on other pages
+41,Subtext,From your list to steel on site.,,,,,,,,,
+43,Step,01,,02,,03,,04,,,
+44,Title,Send Your List,,Get a Quote,,Confirm the Order,,We Load and Deliver,,,
+45,Text,"Share your sizes, grades and quantities, or upload your bill of quantities.",,Our team checks stock and sends you a price.,,Approve the quote and we'll reserve and prepare your material. [to confirm],,Your order is loaded and sent to your site.,,,
+48,,,,,Section Break,,,,,,
+50,H2,What We Can Supply to Size,,,,,,,,View All Products → (Link),"Small product tiles, each → its product page | Only products whose live page says 'customized'"
+52,IMG,Product image,,Product image,,Product image,,Product image,,,
+53,Title,Mild Steel Angles,,"Sheets: MS, GI, Stainless, Aluminium",,Mild Steel Round Bar,,Seamless and Welded Pipes,,,
+55,IMG,,,Product image,,Product image,,,,,[Sizing options and minimums to confirm with Core Metal]
+56,Title,,,GI Gratings,,Hot Dipped GI Coils,,,,,
+59,,,,,Section Break,,,,,,
+61,H2,Supply at a Glance,,,,,,,,,Simple fact table so buyers don't have to ask the basics | [All values to confirm]
+63,Table,Minimum order,,[to confirm],,,,,,,
+64,,Pipe lengths,,"6 m, 12 m or customised",,,,,,,
+65,,Lead time,,[X] working days for stock items,,,,,,,
+66,,Documents,,[Mill test certificates to confirm],,,,,,,
+67,,Stockyards,,Sharjah and Jebel Ali,,,,,,,
+69,,,,,Section Break,,,,,,
+71,H2,Projects We've Supplied,,,,,,,,,Photo gallery of real projects (with client permission) | Click opens a larger view | Hide until Core Metal sends photos
+73,IMG,Project photo,,Project photo,,Project photo,,,,,
+76,,,,,Section Break,,,,,,
+78,H2,Supply FAQs,,,,,,,,View All FAQs → (Link),Accordion: first question open 
+80,Q,What's the minimum order?,,,,,,,+,,
+81,A,It depends on the product and size. Tell us what you need and we'll confirm. [to confirm],,,,,,,,,
+82,Q,Can you cut steel to size?,,,,,,,+,,
+83,A,[Cutting service to confirm] Several products can be supplied in customised sizes. Send us your cutting list and we'll tell you what's possible.,,,,,,,,,
+84,Q,How long does delivery take?,,,,,,,+,,
+85,A,Stock items usually leave our yard within [XX] working days. Imported or custom items take longer. [to confirm],,,,,,,,,
+86,Q,Do you supply outside the UAE?,,,,,,,+,,
+87,A,Yes. We supply customers in the GCC and beyond. [Current export markets to confirm],,,,,,,,,
+89,,,,,Section Break,,,,,,
+91,H2,Get a Supply Quote,,,,,,,,,"Form instead of a CTA band, as this is the main action on the page | Required: name, company, mobile, emirate, product | Sends to mail@coremetal.net with the file attached | Thank-you message same as the Enquiry Cart | GA4: quote_form_submit"
+92,Subtext,Tell us what you need and we'll send a price within [X] working hours.,,,,,,,,,
+93,Form,Full Name *,,,,Company Name *,,,,,
+94,,Mobile / WhatsApp * (+971),,,,Emirate * ▾,,,,,
+95,,Service * ▾ (Bulk Supply / Custom Sizes / Import & Export / Delivery),,,,"Products, sizes and quantities *",,,,,
+96,,"↑ Upload your BOQ or drawing (PDF, XLSX, DWG)",,,,Notes,,,,,
+97,Button,Send Request,,,,or chat with us on WhatsApp →,,,,,
+99,,,,,Section Break,,,,,,
+101,Footer,Global footer (same as homepage),,,,,,,,,
+103,REF,https://coremetal.net/ <https://coremetal.net/>,,"<--- Current text on bulk supply, manufacturer partnerships and export regions",,,,,,,
