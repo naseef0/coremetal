@@ -1,7 +1,7 @@
 # Core Metal
 
-> A starting point for a Streak.js website.
+> Structural steel stockist in Sharjah and Jebel Ali. Beams, hollow sections, plates, pipes, GI, stainless steel and aluminium for UAE projects. Get a quote.
 
 ## Pages
 
-- [Starter site](https://coremetal.net/): A starting point for a Streak.js website.
+- [Structural Steel Supplier in the UAE | Core Metal](https://coremetal.net/): Structural steel stockist in Sharjah and Jebel Ali. Beams, hollow sections, plates, pipes, GI, stainless steel and aluminium for UAE projects. Get a quote.
