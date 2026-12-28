@@ -1,3 +1,4 @@
+import { Script, type GDom } from "streak-forge/components";
 import { ArrowLink, WhatsAppLink } from "@/components/Links";
 import SectionProfile from "@/components/SectionProfile";
 import type { LinkItem, Product, WhatsApp } from "@/types";
@@ -40,7 +41,7 @@ const ProductTabs = (props: Props) => {
         </div>
         <p className="mt-3 max-w-2xl text-lead text-steel">{d.text ?? ""}</p>
         {many ? (
-          <div role="tablist" aria-label={d.heading} className="strip mt-6 border-b border-line">
+          <div id="product-tabs" role="tablist" aria-label={d.heading} className="strip mt-6 border-b border-line">
             {tabs.map((t, i) => (
               <button type="button" role="tab" id={`product-tab-${i}`} aria-controls={`product-panel-${i}`} aria-selected={i ? "false" : "true"} tabIndex={i ? -1 : 0} className="-mb-px min-h-12 border-b-4 border-transparent px-4 font-semibold whitespace-nowrap text-steel first:ps-0 aria-selected:border-brand aria-selected:text-graphite">
                 {t.name}
@@ -59,6 +60,32 @@ const ProductTabs = (props: Props) => {
       <div role="status" className="pointer-events-none fixed inset-x-0 bottom-6 z-30 flex justify-center">
         <p id="enquiry-added" hidden className="bg-graphite px-5 py-3 font-semibold text-white shadow-xl">{d.addedMessage ?? ""}</p>
       </div>
+      {many ? (
+        <Script id="product-tabs-script">
+          {(gDom: GDom) => {
+            const tabs = [...(gDom.geById("product-tabs")?.querySelectorAll<HTMLElement>('[role="tab"]') ?? [])];
+            const choose = (chosen: HTMLElement | undefined) => {
+              if (!chosen) return;
+              tabs.forEach((tab) => {
+                const panel = gDom.geById(tab.getAttribute("aria-controls") ?? "");
+                tab.setAttribute("aria-selected", String(tab === chosen));
+                tab.tabIndex = tab === chosen ? 0 : -1;
+                if (panel) panel.hidden = tab !== chosen;
+              });
+              chosen.focus();
+            };
+            tabs.forEach((tab, i) => {
+              tab.addEventListener("click", () => choose(tab));
+              tab.addEventListener("keydown", (event) => {
+                const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: -1 }[event.key];
+                if (next === undefined) return;
+                event.preventDefault();
+                choose(tabs.at(next % tabs.length));
+              });
+            });
+          }}
+        </Script>
+      ) : null}
     </section>
   );
 };

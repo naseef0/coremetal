@@ -1,3 +1,6 @@
+import { Script, type GDom } from "streak-forge/components";
+import { COUNT_UP_MS } from "@/constants";
+
 type Props = { data?: { figures?: { value: string; label: string }[] } };
 
 /** One to four figures. The final values are in the page, so it is complete without the count. */
@@ -14,6 +17,41 @@ const Figures = (props: Props) => {
           </div>
         ))}
       </dl>
+      <Script id="figures-script" options={{ time: COUNT_UP_MS }}>
+        {(gDom: GDom, options: { time: number }) => {
+          const section = gDom.geById("figures");
+          if (!section || !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+          let frame = 0;
+          const count = () => {
+            const figures = [...section.querySelectorAll<HTMLElement>("[data-figure]")].flatMap((element) => {
+              const final = element.textContent ?? "", number = /\d[\d,]*(?:\.\d+)?/.exec(final)?.[0];
+              if (!number) return [];
+              // The width of the final value, so nothing beside it moves
+              element.style.minWidth = `${element.offsetWidth}px`;
+              const digits = number.split(".")[1]?.length ?? 0;
+              const format = new Intl.NumberFormat("en-US", { useGrouping: number.includes(","), minimumFractionDigits: digits, maximumFractionDigits: digits });
+              return [{ element, final, number, value: Number(number.replace(/,/g, "")), format }];
+            });
+            const start = performance.now();
+            const step = (now: number) => {
+              const part = Math.min(1, Math.max(0, (now - start) / options.time)), eased = 1 - (1 - part) ** 3;
+              figures.forEach((f) => (f.element.textContent = part < 1 ? f.final.replace(f.number, f.format.format(f.value * eased)) : f.final));
+              if (part < 1) frame = requestAnimationFrame(step);
+            };
+            step(start);
+          };
+          const watcher = new IntersectionObserver((entries) => {
+            if (!entries.some((entry) => entry.isIntersecting)) return;
+            watcher.disconnect();
+            count();
+          }, { threshold: 0.4 });
+          watcher.observe(section);
+          gDom.addEventListener("sf:pageunload", () => {
+            watcher.disconnect();
+            cancelAnimationFrame(frame);
+          }, { once: true });
+        }}
+      </Script>
     </section>
   );
 };

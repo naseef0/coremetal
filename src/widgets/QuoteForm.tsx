@@ -1,11 +1,15 @@
 import Icon from "@/components/Icon";
-import { WhatsAppLink } from "@/components/Links";
+import FormScript, { FormTrap } from "@/components/FormScript";
+import { linkTo, WhatsAppLink } from "@/components/Links";
+import { UPLOAD } from "@/constants";
 import type { LinkItem, WhatsApp } from "@/types";
 
 type Labels = { name: string; company: string; phone: string; emirate: string; products: string; quantity: string; file: string };
 type Props = {
   data?: {
-    heading?: string; text?: string; callText?: string; phone?: LinkItem; whatsapp?: WhatsApp; whatsappLabel?: string;
+    heading?: string; text?: string; callText?: string; phone?: LinkItem; whatsapp?: WhatsApp;
+    /** The address that receives the form. Without it, sending shows the failure message. */
+    action?: string;
     labels?: Partial<Labels>; emirates?: string[]; button?: string;
     messages?: { thanks?: string; required?: string; file?: string; failed?: string };
   };
@@ -37,12 +41,13 @@ const QuoteForm = (props: Props) => {
           <p className="mt-5 max-w-md text-lead">{d?.text ?? ""}</p>
           <p className="mt-3 text-lead">
             {d?.callText ?? ""}{" "}
-            {d?.phone ? <a href={d.phone.href} className="font-bold whitespace-nowrap tabular-nums underline decoration-2 underline-offset-4 hover:no-underline">{d.phone.label}</a> : null}
+            {d?.phone ? <a {...linkTo(d.phone)} className="font-bold whitespace-nowrap tabular-nums underline decoration-2 underline-offset-4 hover:no-underline">{d.phone.label}</a> : null}
           </p>
-          <WhatsAppLink whatsapp={d?.whatsapp} label={d?.whatsappLabel} className="btn btn-quiet mt-6" />
+          <WhatsAppLink whatsapp={d?.whatsapp} label={d?.whatsapp?.buttonLabel} className="btn btn-quiet mt-6" />
         </div>
         <div className="bg-white p-5 md:p-8 lg:col-span-7">
-          <form id="quote-form" method="post" noValidate className="relative grid gap-x-5 gap-y-5 sm:grid-cols-2">
+          <form id="quote-form" method="post" encType="multipart/form-data" action={d?.action || undefined} noValidate className="relative grid gap-x-5 gap-y-5 sm:grid-cols-2">
+            <FormTrap form="quote" />
             <Field id="quote-name" label={l.name} error={m.required}>{text("quote-name", "name", { autocomplete: "name", ...required("quote-name") })}</Field>
             <Field id="quote-company" label={l.company} error={m.required}>{text("quote-company", "company", { autocomplete: "organization", ...required("quote-company") })}</Field>
             <Field id="quote-phone" label={l.phone} error={m.required}>{text("quote-phone", "phone", { type: "tel", autocomplete: "tel", ...required("quote-phone") })}</Field>
@@ -57,7 +62,7 @@ const QuoteForm = (props: Props) => {
             </Field>
             <Field id="quote-quantity" label={l.quantity}>{text("quote-quantity", "quantity", { autocomplete: "off" })}</Field>
             <Field id="quote-file" label={l.file} error={m.file}>
-              <input id="quote-file" name="file" type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" aria-describedby="quote-file-error" className="field" />
+              <input id="quote-file" name="file" type="file" accept={UPLOAD.extensions.join()} aria-describedby="quote-file-error" className="field" />
             </Field>
             <div className="sm:col-span-2">
               <button id="quote-send" type="submit" className="btn btn-main w-full sm:w-auto sm:px-10">{d?.button ?? ""}</button>
@@ -65,6 +70,7 @@ const QuoteForm = (props: Props) => {
               <p id="quote-thanks" role="status" hidden className="mt-4 flex gap-3 border-s-4 border-brand bg-mist px-4 py-3 font-semibold"><Icon name="tick" className="mt-0.5 size-5 text-brand" />{m.thanks ?? ""}</p>
             </div>
           </form>
+          <FormScript form="quote" />
         </div>
       </div>
     </section>

@@ -1,8 +1,9 @@
+import { linkTo } from "@/components/Links";
 import type { LinkItem } from "@/types";
 
 type Props = {
   data?: {
-    name?: string; tagline?: string; address?: string; phone?: LinkItem; email?: LinkItem;
+    name?: string; tagline?: string; address?: string; phone?: LinkItem; email?: LinkItem; social?: LinkItem[];
     columns?: { heading: string; links: LinkItem[] }[]; copyright?: string; legal?: LinkItem[]; cookieSettings?: string;
   };
 };
@@ -19,15 +20,16 @@ const SiteFooter = (props: Props) => {
             <p className="max-w-xs text-sub font-semibold text-balance">{d?.tagline ?? ""}</p>
             <address className="mt-5 flex flex-col items-start text-[0.9375rem] text-white/80 not-italic">
               <span className="py-1">{d?.address ?? ""}</span>
-              {d?.phone ? <a href={d.phone.href} className={`${LINK} tabular-nums`}>{d.phone.label}</a> : null}
-              {d?.email ? <a href={d.email.href} className={LINK}>{d.email.label}</a> : null}
+              {d?.phone ? <a {...linkTo(d.phone)} className={`${LINK} tabular-nums`}>{d.phone.label}</a> : null}
+              {d?.email ? <a {...linkTo(d.email)} className={LINK}>{d.email.label}</a> : null}
             </address>
+            {d?.social?.length ? <ul className="mt-3 flex flex-wrap gap-x-5 text-[0.9375rem] text-white/80">{d.social.map((l) => <li><a {...linkTo(l)} className={LINK}>{l.label}</a></li>)}</ul> : null}
           </div>
           <nav aria-label="Footer menu" className="grid grid-cols-2 gap-x-6 gap-y-9 md:grid-cols-4 lg:col-span-8">
             {(d?.columns ?? []).map((c) => (
               <div>
                 <p className="font-bold">{c.heading}</p>
-                <ul className="mt-2 text-[0.9375rem] text-white/80">{c.links.map((l) => <li><a href={l.href} className={LINK}>{l.label}</a></li>)}</ul>
+                <ul className="mt-2 text-[0.9375rem] text-white/80">{c.links.map((l) => <li><a {...linkTo(l)} className={LINK}>{l.label}</a></li>)}</ul>
               </div>
             ))}
           </nav>

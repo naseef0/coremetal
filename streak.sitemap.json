@@ -28,7 +28,9 @@
         { "id": "TextBlock", "type": "TextBlock" },
         { "id": "SiteFooter", "type": "SiteFooter" },
         { "id": "WhatsAppFloat", "type": "WhatsAppFloat" },
-        { "id": "CookieChoice", "type": "CookieChoice" }
+        { "id": "CookieChoice", "type": "CookieChoice" },
+        { "id": "PageLinks", "type": "PageLinks" },
+        { "id": "Tracking", "type": "Tracking" }
       ]
     }
   }

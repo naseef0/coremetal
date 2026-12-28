@@ -30,7 +30,7 @@ export const page = defineType({
       title: "Sections",
       type: "array",
       group: "content",
-      description: "Shown on the page in this order. Drag to change it.",
+      description: "Change the content of each section here. Which sections a page has, and their order, is set by a developer: if one is removed or added, the site is not updated. Of the texts with a picture, the first is about custom sizes and the second about the stockyards.",
       of: blocks.map((block) => defineArrayMember({ type: block.name })),
       options: { insertMenu: { views: [{ name: "list" }] } },
     }),

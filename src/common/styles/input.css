@@ -109,6 +109,10 @@
   .header-row { height: 4rem; transition: height 0.15s; }
   @media (width >= 70rem) { .header-row { height: 5rem; } }
   [data-scrolled] .header-row { height: 3.5rem; }
+  /* What the row loses, the space below it gets, so the page does not move. */
+  #site-header { transition: margin-bottom 0.15s; }
+  #site-header[data-scrolled] { margin-bottom: 0.5rem; }
+  @media (width >= 70rem) { #site-header[data-scrolled] { margin-bottom: 1.5rem; } }
 
   /* Phone menu: a native popover, so it opens, closes and answers Escape without a script. */
   .phone-menu {

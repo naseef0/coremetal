@@ -20,6 +20,7 @@
     "@tailwindcss/cli": "4.3.5",
     "@types/bun": "1.5.0",
     "concurrently": "10.1.0",
+    "groq-js": "2.0.4",
     "lighthouse": "12.8.2",
     "tailwindcss": "4.3.5",
     "typescript": "7.1.2"

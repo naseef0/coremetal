@@ -29,6 +29,8 @@ const MainLayout = () => (
       <WidgetPlaceholder id="SiteFooter" type="SiteFooter" />
       <WidgetPlaceholder id="WhatsAppFloat" type="WhatsAppFloat" />
       <WidgetPlaceholder id="CookieChoice" type="CookieChoice" />
+      <WidgetPlaceholder id="PageLinks" type="PageLinks" />
+      <WidgetPlaceholder id="Tracking" type="Tracking" />
     </body>
   </html>
 );

@@ -11,6 +11,8 @@ type Props = {
     buttons?: LinkItem[]; whatsapp?: WhatsApp; whatsappLabel?: string; picture?: Picture;
     /** map: supply map instead of a picture. shapes: tags as drawings. areas: tags such as "Sharjah: 10,000+ sq ft" as bars to scale. */
     look?: "map" | "shapes" | "areas";
+    /** Name of the section in analytics */
+    placement?: string;
   };
 };
 
@@ -73,7 +75,7 @@ const TextWithPicture = (props: Props) => {
 
   if (look === "map") {
     return (
-      <section className="overflow-hidden bg-mist py-12 md:py-20">
+      <section data-placement={d?.placement} className="overflow-hidden bg-mist py-12 md:py-20">
         <div className="wrap grid items-center gap-x-12 gap-y-10 lg:grid-cols-12">
           <div className="lg:col-span-5">{text}</div>
           <SupplyMap className="h-auto w-full lg:col-span-7 lg:w-[116%] lg:max-w-none" />
@@ -83,14 +85,14 @@ const TextWithPicture = (props: Props) => {
   }
   if (look === "areas") {
     return (
-      <section className="bg-mist lg:grid lg:grid-cols-[1.15fr_1fr]">
+      <section data-placement={d?.placement} className="bg-mist lg:grid lg:grid-cols-[1.15fr_1fr]">
         {picture("aspect-[4/3] size-full max-h-[28rem] lg:aspect-auto lg:max-h-none lg:min-h-[36rem]")}
         <div className="px-5 py-12 md:px-10 lg:max-w-[44rem] lg:self-center lg:ps-14 xl:px-16">{text}</div>
       </section>
     );
   }
   return (
-    <section className="py-12 md:py-20">
+    <section data-placement={d?.placement} className="py-12 md:py-20">
       <div className="wrap grid items-center gap-x-16 gap-y-8 lg:grid-cols-12">
         <div className="lg:col-span-6">{text}</div>
         {picture("aspect-[4/3] w-full lg:col-span-6")}
