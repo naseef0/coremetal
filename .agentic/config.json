@@ -3,20 +3,45 @@
   "profile": "streakjs",
   "appDir": ".",
   "automation": "manual",
-"ledgerRepo": "naseef0/agentic-ledger",
-  "streakForge": { "version": "4.1.20-beta.0" },
-"site": { "name": "Core Metal", "url": "https://coremetal.net" },
-"seo": { "files": "static", "hiddenPages": ["/enquiry-cart/", "/404/", "/500/"] },
-  "languages": ["en"],
+  "ledgerRepo": "naseef0/agentic-ledger",
+  "streakForge": {
+    "version": "4.1.20-beta.0"
+  },
+  "site": {
+    "name": "Core Metal",
+    "url": "https://coremetal.net"
+  },
+  "seo": {
+    "files": "static",
+    "hiddenPages": [
+      "/enquiry-cart/",
+      "/404/",
+      "/500/"
+    ]
+  },
+  "languages": [
+    "en"
+  ],
   "contentSource": "sanity",
   "studioDir": "studio",
-  "sanityTest": { "projectId": "", "dataset": "test" },
+  "sanityTest": {
+    "projectId": "",
+    "dataset": "test"
+  },
   "shopLevel": "catalogue",
   "approvers": {
-    "productOwner": ["naseef0"],
-    "designLead": ["naseef0"],
-    "techLead": ["naseef0"],
-    "releaseOwner": ["naseef0"]
+    "productOwner": [
+      "naseef0"
+    ],
+    "designLead": [
+      "naseef0"
+    ],
+    "techLead": [
+      "naseef0"
+    ],
+    "releaseOwner": [
+      "naseef0"
+    ]
   },
   "models": {
     "site-planner": "sonnet",
@@ -29,16 +54,37 @@
     "qa": "opus",
     "release": "sonnet"
   },
-  "modelsAfterFailure": { "ui-developer": "opus", "js-developer": "opus", "seo": "opus" },
-  "lessons": { "casesForProposal": 2, "ticketsToCompare": 5 },
+  "modelsAfterFailure": {
+    "ui-developer": "opus",
+    "js-developer": "opus",
+    "seo": "opus"
+  },
+  "lessons": {
+    "casesForProposal": 2,
+    "ticketsToCompare": 5
+  },
   "network": {
     "ui-developer": [
-      { "host": "fonts.googleapis.com", "why": "Finding a font. The public list of Google Fonts" },
-      { "host": "fonts.gstatic.com", "why": "Downloading that font into public/fonts" }
+      {
+        "host": "fonts.googleapis.com",
+        "why": "Finding a font. The public list of Google Fonts"
+      },
+      {
+        "host": "fonts.gstatic.com",
+        "why": "Downloading that font into public/fonts"
+      }
     ],
-    "js-developer": [{ "host": "registry.npmjs.org", "why": "Adding a package. The public list of JavaScript packages" }]
+    "js-developer": [
+      {
+        "host": "registry.npmjs.org",
+        "why": "Adding a package. The public list of JavaScript packages"
+      }
+    ]
   },
-  "publicSettings": ["SANITY_PROJECT_ID", "SANITY_DATASET"],
+  "publicSettings": [
+    "SANITY_PROJECT_ID",
+    "SANITY_DATASET"
+  ],
   "budget": {
     "ledgerRepo": "",
     "monthlyUsd": 100,
@@ -51,17 +97,40 @@
   "technicalPlan": {
     "pages": 6,
     "criteria": 20,
-    "types": ["new site", "conversion"],
-    "shopLevels": ["full"],
-    "riskWords": ["payment", "checkout", "login", "password", "personal data", "file upload", "migration"]
+    "types": [
+      "new site",
+      "conversion"
+    ],
+    "shopLevels": [
+      "full"
+    ],
+    "riskWords": [
+      "payment",
+      "checkout",
+      "login",
+      "password",
+      "personal data",
+      "file upload",
+      "migration"
+    ]
   },
-  "fastLane": { "enabled": true, "confirmedBy": "techLead", "types": ["change request"], "pages": 2, "criteria": 6 },
+  "fastLane": {
+    "enabled": true,
+    "confirmedBy": "techLead",
+    "types": [
+      "change request"
+    ],
+    "pages": 2,
+    "criteria": 6
+  },
   "limits": {
     "fixRounds": 3,
     "sameFaultRounds": 2,
     "timeoutMinutes": 40,
     "maxBudgetUsd": 10,
-    "stageBudgetUsd": { "release": 1 },
+    "stageBudgetUsd": {
+      "release": 1
+    },
     "maxTurns": {
       "site-planner": 80,
       "business-analyst": 60,
@@ -74,5 +143,12 @@
       "release": 8
     }
   },
-  "quality": { "pages": "spec", "maxPages": 200, "lighthouse": { "min": 95, "maxPages": 5 } }
+  "quality": {
+    "pages": "spec",
+    "maxPages": 200,
+    "lighthouse": {
+      "min": 95,
+      "maxPages": 5
+    }
+  }
 }
