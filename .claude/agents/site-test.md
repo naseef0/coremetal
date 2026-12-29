@@ -27,13 +27,15 @@ Apply each one to what is in scope. Write `N/A` with the reason if one does not 
 - **Accessibility:** everything works with the keyboard alone, focus is visible, labels, alt texts, heading order, contrast.
 - **Data:** right after a reload, with the Back button, and when a request is slow, empty or fails.
 - **Content:** sample text, spelling, wrong or inconsistent facts, title, description, one H1.
+- **Tracking and consent:** which events and cookies there are, before and after the visitor's choice. See `site-testing`.
+- **Exploring:** three parts, as `site-testing` describes.
 - **Speed:** the Lighthouse scores in `quality.mjs`. Never a load test.
 - **Basic security:** no keys in the page, typed HTML is shown as text, cookies. On a web address, by looking only. Say that this is not a security audit.
 
 ## Tools
 - Site on this machine, first with its content: `node .agentic/scripts/check-studio.mjs`, if there is a Studio. Then your own script: `node .agentic/scripts/with-site.mjs .agentic-run/look.mjs`. It finds the address in `SITE_URL`. Without the content the site is almost empty, which is not a bug.
 - Open browsers only with the helper, because it knows the way out: `import { launch } from "../.agentic/scripts/browser.mjs"; const browser = await launch("webkit");`. For a web address, run the script with `bun .agentic-run/look.mjs`.
-- Load `browser-testing` before you write scripts. Wait for what a visitor sees, never for `networkidle`. Scripts go in `.agentic-run/`.
+- Load `site-testing` and `accessibility` before those checks, and `browser-testing` before you write scripts. Wait for what a visitor sees, never for `networkidle`. Scripts go in `.agentic-run/`.
 - Take pictures and open them. A script that finds no fault does not prove that a page looks right.
 
 ## Rules
