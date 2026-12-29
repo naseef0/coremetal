@@ -67,7 +67,8 @@ if (mac) env.PATH = `${path.join(ROOT, ".agentic/mac")}:${env.PATH}`;
 const allowed = process.env.GITHUB_ACTIONS || process.env.AGENTIC_MAX_USD ? Number(process.env.AGENTIC_MAX_USD) : runLimit(config, stage);
 if (process.env.GITHUB_ACTIONS && (process.env.GATE_ATTEMPT || "1") !== (process.env.GITHUB_RUN_ATTEMPT || "1")) throw new Error("This job was run again without a new budget check. Use Run workflow instead");
 if (!(allowed > 0)) throw new Error("AGENTIC_MAX_USD is missing, so the budget was not checked");
-const model = modelFor(config, stage, Number(process.env.ROUND || 1), file("fix-list.md"));
+// The gate decides it for a builder, from the ticket. Otherwise the settings do.
+const model = (/^[\w.-]+$/.test(process.env.AGENT_MODEL ?? "") && process.env.AGENT_MODEL) || modelFor(config, stage, Number(process.env.ROUND || 1), file("fix-list.md"));
 const args = ["-p", prompt, "--append-system-prompt", DATA_RULE, "--agent", stage, "--permission-mode", "dontAsk", "--setting-sources", "project", ...(mac ? [] : ["--settings", JSON.stringify(sandboxSettings({ stage, config, home: os.homedir() }))]), "--strict-mcp-config", "--no-session-persistence",
   "--max-turns", String(config.limits.maxTurns[stage]), "--max-budget-usd", String(Math.min(allowed, runLimit(config, stage))),
   "--output-format", "stream-json", "--verbose", ...(model ? ["--model", model] : []), "--json-schema", JSON.stringify(schema),

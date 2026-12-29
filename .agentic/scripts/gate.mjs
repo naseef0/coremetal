@@ -2,7 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { RUN_DIR, STAGES, api, apiAll, approvedPlan, approvedSpec, canWrite, comment, dispatch, editedSince, pendingStages, gateProblems, git, isApprover, linkedTickets, startsOnLabel, labelledBy, onDefaultBranch, output, productPaths, pullRequest, qualityPassed, readConfig, reviewApproved, reviewProblems, reviewedVersion, runLimit, specFingerprint, ticketId, GATES, PLAN_LABEL, STOP_LABEL, gh } from "./lib.mjs";
-import { approvalBlockers, loopOf, loopState, planReasons, planVersion, routeOf } from "./loop.mjs";
+import { approvalBlockers, builderModel, builtBefore, loopOf, modelChoice, loopState, planReasons, planVersion, routeOf } from "./loop.mjs";
 import { RESUME_HELP, log, reserve, runId, settle, ticketKey, withLedger } from "./ledger.mjs";
 
 const stage = process.env.STAGE, id = ticketId(process.env.ISSUE), config = readConfig();
@@ -100,6 +100,13 @@ for (const l of [STAGES[stage].start, ...STAGES[stage].needs].filter(Boolean)) {
 // The ledger knows how many fix rounds were used, so starting an agent by hand does not give it new ones.
 if (loopOf(stage)) try { round = Math.max(round, withLedger(config, "read", (l) => loopState(l, ticketKey(process.env.GITHUB_REPOSITORY, id), loopOf(stage)).round ?? 1)); } catch (e) { extra.push(`the shared budget could not be checked: ${e.message}`); }
 const problems = [...gateProblems({ stage, config, labels, events, round, specMatchesApproval, noDesign, onlyDesign: route.onlyDesign, starterCanWrite: Boolean(starter && canWrite(starter.user)) }), ...extra];
+// The choice counts as it was when the work was started. A later edit could come from anybody who may edit the ticket.
+let model = "", modelNote = "";
+if (["ui-developer", "js-developer"].includes(stage) && !problems.length) {
+  const by = labelledBy("agent-ready", labels, events), wish = modelChoice(issue.body), again = builtBefore(stage, comments), late = wish !== "Automatic" && (!by || editedSince(id, by.at));
+  model = builderModel(stage, late ? "Automatic" : wish, route, again);
+  if (!again && (stage === "ui-developer" || noDesign)) modelNote = late ? `**The AI model "${wish}" was not used,** because the ticket was edited after \`agent-ready\` was added. The automatic choice counts.` : wish === "Lower cost" && !route.short ? "**The AI model \"Lower cost\" was not used,** because this ticket is not on the short route. The usual models work on it." : "";
+}
 const event = { stage, round, ...(mode ? { mode } : {}), approvals: approvals.map((a) => ({ ...a, role: a.role ?? GATES[a.gate] ?? (a.gate === "merge" ? "techLead" : undefined) })), commit: sha };
 // Last, so money is set aside only for a run that may start. If the shared budget or the log cannot be used, nothing starts.
 let budget = null;
@@ -118,9 +125,10 @@ if (problems.length) {
   output({ proceed: false, ...common });
   process.exitCode = 1;
 } else {
+  if (modelNote) comment(id, modelNote);
   // Said once, where the two routes part.
   if (stage === "ui-developer" && round === 1 && refused.length) comment(id, `**The fast lane was not used**, so this ticket takes the normal route:\n\n${refused.map((p) => `- ${p}`).join("\n")}`);
   fs.mkdirSync(RUN_DIR, { recursive: true });
   fs.writeFileSync(path.join(RUN_DIR, "gate.json"), JSON.stringify({ stage, id, sha, previous }));
-  output({ proceed: true, round, mode, sha, previous, max_usd: budget.cap, limited_by: budget.limitedBy, attempt: process.env.GITHUB_RUN_ATTEMPT || 1, ...common });
+  output({ proceed: true, round, mode, model, sha, previous, max_usd: budget.cap, limited_by: budget.limitedBy, attempt: process.env.GITHUB_RUN_ATTEMPT || 1, ...common });
 }

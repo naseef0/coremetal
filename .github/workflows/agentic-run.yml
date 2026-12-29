@@ -33,6 +33,7 @@ jobs:
       proceed: ${{ steps.gate.outputs.proceed }}
       round: ${{ steps.gate.outputs.round }}
       mode: ${{ steps.gate.outputs.mode }}
+      model: ${{ steps.gate.outputs.model }}
       sha: ${{ steps.gate.outputs.sha }}
       app_dir: ${{ steps.gate.outputs.app_dir }}
       timeout: ${{ steps.gate.outputs.timeout }}
@@ -89,7 +90,7 @@ jobs:
       - id: start
         run: echo "started=true" >> "$GITHUB_OUTPUT"
       - name: Run
-        env: { ANTHROPIC_API_KEY: "${{ secrets.ANTHROPIC_API_KEY }}", ROUND: "${{ needs.gate.outputs.round }}", MODE: "${{ needs.gate.outputs.mode }}", AGENTIC_MAX_USD: "${{ needs.gate.outputs.max_usd }}", GATE_ATTEMPT: "${{ needs.gate.outputs.attempt }}" }
+        env: { ANTHROPIC_API_KEY: "${{ secrets.ANTHROPIC_API_KEY }}", ROUND: "${{ needs.gate.outputs.round }}", MODE: "${{ needs.gate.outputs.mode }}", AGENT_MODEL: "${{ needs.gate.outputs.model }}", AGENTIC_MAX_USD: "${{ needs.gate.outputs.max_usd }}", GATE_ATTEMPT: "${{ needs.gate.outputs.attempt }}" }
         run: node .agentic/scripts/run-agent.mjs
       - name: Collect changes
         run: node .agentic/scripts/collect.mjs

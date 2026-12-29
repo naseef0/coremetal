@@ -18,6 +18,13 @@ body:
     id: shop
     attributes: { label: Shop, options: [No products, Product catalogue without cart, Full shop, Not decided] }
     validations: { required: true }
+  - type: dropdown
+    id: model
+    attributes:
+      label: AI model
+      description: "For the agent that builds. Automatic: Sonnet for small tickets that change only the look. Best quality: always Opus. Lower cost: Sonnet for every small ticket. Work that is sent back goes to Opus."
+      options: [Automatic, Best quality, Lower cost]
+      default: 0
   - type: textarea
     id: notes
     attributes: { label: Anything else, description: "Do not paste passwords or keys." }

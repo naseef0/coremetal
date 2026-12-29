@@ -86,6 +86,23 @@ export function routeOf(ref, id, config, { labels, events, comments }) {
   if (refused.length) return { ...full, refused };
   return { noDesign: !lookOnly(spec), onlyDesign: lookOnly(spec), short: true, seo: wantsSeo(spec), fast: { gate: FAST_LABEL, by: by.user, at: by.at, role }, refused };
 }
+/** What the person chose under "AI model" in the ticket form. Two answers, or anything else, count as no choice. */
+export function modelChoice(body) {
+  const found = [...String(body ?? "").replace(/\r/g, "").matchAll(/^### AI model[ \t]*\n+([^\n]*)/gm)].map((m) => m[1].trim());
+  return found.length === 1 && ["Best quality", "Lower cost"].includes(found[0]) ? found[0] : "Automatic";
+}
+/** The builder finished once already on these requirements, so its work came back. */
+export function builtBefore(stage, comments) {
+  const own = comments.filter((c) => c.user?.login === "github-actions[bot]").map((c) => c.body.match(/^\*\*([\w &]+): (done|passed|failed|blocked|error)\*\*$/m)).filter(Boolean);
+  return own.slice(own.findLastIndex((m) => m[1] === STAGES["business-analyst"].title) + 1).some((m) => m[1] === STAGES[stage].title && m[2] !== "error");
+}
+/** The model for the agent that builds. Empty: the one in the settings. Sonnet is only for small tickets, and only for the first try. */
+export function builderModel(stage, choice, { short, onlyDesign }, again) {
+  if (!["ui-developer", "js-developer"].includes(stage)) return "";
+  if (choice === "Best quality") return "opus";
+  if (!short || (choice === "Automatic" && !onlyDesign)) return "";
+  return again ? "opus" : "sonnet";
+}
 export const planVersion = (plan) => createHash("sha256").update(plan).digest("hex");
 export function planProblems(plan) {
   if (!plan?.trim()) return ["the technical plan is missing"];
