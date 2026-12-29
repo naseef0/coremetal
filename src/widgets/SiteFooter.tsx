@@ -1,15 +1,22 @@
 import { linkTo } from "@/components/Links";
 import SteelSections from "@/components/SteelSections";
-import type { LinkItem } from "@/types";
+import type { LinkItem, Picture } from "@/types";
 
 type Props = {
   data?: {
-    tagline?: string; address?: string; phone?: LinkItem; email?: LinkItem; social?: LinkItem[];
+    logo?: Picture; tagline?: string; address?: string; phone?: LinkItem; email?: LinkItem; social?: LinkItem[];
     columns?: { heading: string; links: LinkItem[] }[]; copyright?: string; legal?: LinkItem[]; cookieSettings?: string;
   };
 };
 
 const LINK = "inline-flex min-h-8 items-center underline-offset-4 hover:underline";
+
+/**
+ * The client's logo is blue on white. The filter makes it white on black, and the blend drops the black.
+ * Its description stays empty: the header names the same logo, and the copyright line names the company.
+ */
+const WhiteLogo = ({ logo, className }: { logo?: Picture; className: string }) =>
+  logo ? <img src={logo.src} width={logo.width} height={logo.height} alt="" loading="lazy" className={`h-auto shrink-0 mix-blend-screen [filter:grayscale(1)_invert(1)_brightness(1.6)] ${className}`} /> : null;
 
 const SiteFooter = (props: Props) => {
   const d = props?.data;
@@ -18,7 +25,10 @@ const SiteFooter = (props: Props) => {
       <div className="wrap pt-12 pb-6 md:pt-16">
         <div className="grid gap-x-12 gap-y-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <p className="max-w-xs text-sub font-semibold text-balance">{d?.tagline ?? ""}</p>
+            <div className="sm:flex sm:flex-row-reverse sm:items-start sm:justify-between sm:gap-8 lg:block">
+              <WhiteLogo logo={d?.logo} className="hidden w-44 sm:block lg:-ms-0.75 lg:mb-5" />
+              <p className="max-w-xs text-sub font-semibold text-balance">{d?.tagline ?? ""}</p>
+            </div>
             <address className="mt-5 flex flex-col items-start text-[0.9375rem] text-white/80 not-italic">
               <span className="py-1">{d?.address ?? ""}</span>
               {d?.phone ? <a {...linkTo(d.phone)} className={`${LINK} tabular-nums`}>{d.phone.label}</a> : null}
@@ -38,9 +48,12 @@ const SiteFooter = (props: Props) => {
         <SteelSections className="mt-12 h-[clamp(2.55rem,12.75vw,13.6rem)]" />
         <div className="mt-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t border-white/25 pt-4 text-small text-white/80">
           <p>{d?.copyright ?? ""}</p>
-          <ul className="flex flex-wrap gap-x-6">
+          <ul className="flex grow flex-wrap gap-x-6 sm:grow-0">
             {(d?.legal ?? []).map((l) => <li><a {...linkTo(l)} className={LINK}>{l.label}</a></li>)}
-            <li><button id="cookie-settings" type="button" className={LINK}>{d?.cookieSettings ?? ""}</button></li>
+            <li className="flex basis-full items-center justify-between gap-x-6 sm:basis-auto">
+              <button id="cookie-settings" type="button" className={LINK}>{d?.cookieSettings ?? ""}</button>
+              <WhiteLogo logo={d?.logo} className="w-36 sm:hidden" />
+            </li>
           </ul>
         </div>
       </div>
