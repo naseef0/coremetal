@@ -128,7 +128,7 @@ export function clearLoops(l, key, names) { const t = l.tickets?.[key]; for (con
 export function stagesAhead(gate, { noDesign, onlyDesign, short, seo, planOpen }) {
   const code = [...(onlyDesign ? [] : ["js-developer"]), ...((noDesign || onlyDesign) && !seo ? [] : ["seo"]), ...(short ? [] : ["code-reviewer"]), "qa"];
   if (gate === "requirements-approved" && !noDesign) return ["ui-developer", ...(onlyDesign ? [] : ["design-reviewer"])];
-  if (gate === "merge") return ["release"];
+  if (gate === "merge") return short ? [] : ["release"];
   if (gate === PLAN_LABEL) return code;
   return planOpen ? ["js-developer plan"] : code;
 }

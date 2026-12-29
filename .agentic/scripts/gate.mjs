@@ -87,6 +87,13 @@ if (stage === "release") {
     approvals.push({ gate: "merge", by: pr.mergedBy?.login, at: pr.mergedAt });
     const approved = isApprover(config, "techLead", pr.mergedBy?.login) || reviewApproved(config, reviews, pr.headRefOid);
     if (!approved) extra.push(`pull request ${pr.number} was merged without the tech lead's approval`);
+    // A small ticket ends here. Release checks the whole site for launch, so a person starts it when that is wanted.
+    else if (process.env.EVENT_NAME === "pull_request" && routeOf(sha, id, config, { labels, events: () => events, comments: () => comments }).short) {
+      try { log(config, id, { event: "approved", gate: "merge", role: "techLead", by: pr.mergedBy?.login, at: pr.mergedAt, commit: sha }); } catch { console.error("The merge could not be logged"); }
+      comment(id, `**Done, merged.** This small ticket ends here, and you can close it. Nothing was deployed.\n\nThe launch check of the whole site did not run. Before launch, run "${STAGES.release.title}" from the Actions tab with the number of the ticket that was merged last.`);
+      output({ proceed: false, ...common });
+      process.exit(0);
+    }
   }
 }
 for (const l of [STAGES[stage].start, ...STAGES[stage].needs].filter(Boolean)) { const by = labelledBy(l, labels, events); if (by) approvals.push({ gate: l, by: by.user, at: by.at }); }

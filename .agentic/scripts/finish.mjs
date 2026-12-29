@@ -131,7 +131,10 @@ if (faults.length && result.status !== "error" && next.action !== "merge" && !ne
   const part = (s) => { const must = all.filter((f) => own(f) === s), extra = small.filter((f) => own(f) === s); return must.length ? `${STAGES[s].title}:\n\n${fence([...must.map((f) => `MUST FIX: ${f.text}`), ...extra.map((f) => `If quick and safe: ${f.text}`)].join("\n\n"))}` : ""; };
   lines.push(`**Fix list, round ${round}**\n\n${Object.keys(STAGES).map(part).filter(Boolean).join("\n\n")}`);
 }
-if (money && ["approve", "merge"].includes(next.action)) money.lines.push(forecast(money.book, stagesAhead(next.gate ?? "merge", { ...route, planOpen: Boolean(spec) && planReasons(spec, config).length > 0 && !(api(`issues/${id}`).labels ?? []).some((l) => l.name === PLAN_LABEL) }), (s) => runLimit(config, s)));
+if (money && ["approve", "merge"].includes(next.action)) {
+  const ahead = stagesAhead(next.gate ?? "merge", { ...route, planOpen: Boolean(spec) && planReasons(spec, config).length > 0 && !(api(`issues/${id}`).labels ?? []).some((l) => l.name === PLAN_LABEL) });
+  money.lines.push(ahead.length ? forecast(money.book, ahead, (s) => runLimit(config, s)) : "**Expected next cost:** none. This small ticket ends at the merge.");
+}
 lines.push(...(money?.lines ?? ["The cost of this run could not be saved in the shared budget. The amount set aside for it stays counted."]));
 const cost = !Number.isFinite(result.costUsd) ? "" : `\n\nTime: ${Number.isFinite(result.minutes) ? result.minutes : "?"} minutes. Cost: $${result.costUsd.toFixed(2)}, ${Number.isInteger(result.turns) ? result.turns : "?"} turns${result.tokens ? `, ${["new", "cached", "written"].map((k) => `${Number(result.tokens[k]) || 0} ${k}`).join(", ")} tokens` : ""}.${Number(result.tokens?.cached) + Number(result.tokens?.new) > 0 ? ` Read from the cache: ${Math.round((100 * Number(result.tokens.cached)) / (Number(result.tokens.cached) + Number(result.tokens.new)))}%.` : ""}${/^claude-[a-z\d-]{1,40}$/.test(result.model ?? "") ? ` Model: ${result.model}.` : ""}`;
 const slow = Array.isArray(result.slow) && result.slow.length ? `\n\n**Slow steps:**\n\n${fence(result.slow.slice(0, 10).map((s) => String(s).slice(0, 120)).join("\n"))}` : "";
