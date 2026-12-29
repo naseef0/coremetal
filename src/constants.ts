@@ -29,4 +29,4 @@ export const ADDED_MESSAGE_MS = 4_000;
 export const COUNT_UP_MS = 1_400;
 
 /** Pixels scrolled before the header gets lower, and before it is high again. The space between them prevents flicker. */
-export const HEADER_SCROLL = { low: 120, high: 40 };
+export const HEADER_SCROLL = { low: 120, high: 60 };

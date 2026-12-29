@@ -11,6 +11,12 @@ type Props = {
 
 const LINK = "block py-1.5 underline-offset-4 hover:text-brand hover:underline";
 
+const Logo = ({ d, className }: { d: Props["data"]; className: string }) => {
+  const logo = d?.logo;
+  if (!logo) return <span className="text-[1.375rem] font-extrabold tracking-[-0.03em] md:text-2xl">{d?.name ?? ""}</span>;
+  return <img src={logo.src} width={logo.width} height={logo.height} alt={logo.alt || d?.name} className={`h-auto max-h-12 object-contain object-left ${className}`} />;
+};
+
 const MegaMenu = ({ item }: { item: MenuItem }) => (
   <div className="menu-panel absolute inset-x-0 top-full border-t border-line bg-white shadow-xl">
     <div className="wrap max-h-[calc(100dvh-5rem)] overflow-y-auto py-8">
@@ -54,7 +60,7 @@ const phoneLinks = (item: MenuItem): LinkItem[] => [
 const PhoneMenu = ({ d }: { d: Props["data"] }) => (
   <div id="phone-menu" popover="auto" className="phone-menu" role="dialog" aria-label="Menu" data-placement="phone-menu">
     <div className="flex h-16 shrink-0 items-center justify-between border-b border-line ps-5 pe-2">
-      <p className="text-xl font-extrabold tracking-tight">{d?.name ?? ""}</p>
+      <Logo d={d} className="w-40" />
       <button type="button" popovertarget="phone-menu" popovertargetaction="hide" aria-label="Close" className="grid size-12 place-items-center">
         <Icon name="close" />
       </button>
@@ -191,7 +197,7 @@ const SiteHeader = (props: Props) => {
   return (
     <header id="site-header" className="sticky top-0 z-40 border-b border-line bg-white" data-placement="header">
       <div className="wrap header-row flex items-center gap-2">
-        <a href="/" className="me-auto text-[1.375rem] font-extrabold tracking-[-0.03em] md:text-2xl">{d?.logo ? <img src={d.logo.src} width={d.logo.width} height={d.logo.height} alt={d.logo.alt || d.name} className="h-9 w-auto max-w-44 object-contain object-left" /> : (d?.name ?? "")}</a>
+        <a href="/" className="me-auto flex min-h-11 shrink-0 items-center"><Logo d={d} className="w-36 min-[22rem]:w-40 md:w-48" /></a>
         <nav aria-label="Main menu" className="hidden self-stretch nav:block">
           <ul className="flex h-full">
             {(d?.menu ?? []).map((item) => (

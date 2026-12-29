@@ -89,7 +89,7 @@ export const settingsData = (raw: RawSettings | null, year = new Date().getFullY
     TopBar: { certificate: optionalText(raw.certificateLine), hours: optionalText(raw.hours), productList, phone, whatsapp },
     SiteHeader: {
       name,
-      logo: optionalPicture(raw.logo, { width: 352, height: 72, whole: true }, `${at}: the logo`),
+      logo: optionalPicture(raw.logo, { width: 384, height: 68, whole: true }, `${at}: the logo`),
       menu: filled(raw.mainMenu, `${at}: the main menu`).map((item, i) => menuItem(item, `${at}: menu item ${i + 1}`, productList)),
       search: link(raw.search, `${at}: the search icon`),
       cart: link(raw.cart, `${at}: the enquiry cart`),
