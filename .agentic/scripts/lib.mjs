@@ -404,7 +404,7 @@ export function gateProblems({ stage, config, labels, events, starterCanWrite, r
   }
   if (noDesign && ["ui-developer", "design-reviewer"].includes(stage)) problems.push("this ticket changes nothing in the design, so the JS Developer is next");
   if (onlyDesign && stage === "js-developer") problems.push("this ticket changes only how something looks, so the UI Developer is next");
-  for (const label of STAGES[stage].needs.filter((l) => !((noDesign || onlyDesign) && l === "design-approved"))) {
+  for (const label of STAGES[stage].needs.filter((l) => !(noDesign && l === "design-approved"))) {
     const by = labelledBy(label, labels, events);
     const role = GATES[label];
     if (!by) problems.push(`"${label}" is missing`);
@@ -458,7 +458,7 @@ export function parseRejection(text) {
 }
 /** Who may send work back now, and to which agents. Before the merge, the product owner can always reopen the requirements. */
 export function rejectionRights({ config, user, labels, merged, noDesign = false, onlyDesign = false }) {
-  // A small design fix has no design approval, so the tech lead or the design lead sends it back.
+  // A small design fix goes back to its only builder, before and after the design approval.
   if (onlyDesign && !merged && labels.includes("requirements-approved")) {
     const agents = ["business-analyst", "ui-developer"], lead = ["techLead", "designLead"].some((r) => isApprover(config, r, user));
     return { role: "techLead", agents: lead ? agents : isApprover(config, "productOwner", user) ? ["business-analyst"] : [], open: agents };
@@ -777,7 +777,8 @@ export function nextStep({ stage, status, quality, qa = [], review = [], faults 
   if (stage === "site-planner") return { action: "review" };
   if (stage === "business-analyst") return blockers.length ? { action: "answer", reason: "the requirements cannot be approved yet" } : { action: "approve", gate: "requirements-approved" };
   // No paid review of work that fails the free checks.
-  if (stage === "ui-developer" && onlyDesign) return ok ? { action: "run", stage: pending[0] ?? "qa", waiting: [], round } : retry([stage], checks);
+  // Without a Design Reviewer, the design lead approves the screenshots before QA is paid for.
+  if (stage === "ui-developer" && onlyDesign) return ok ? { action: "approve", gate: "design-approved" } : retry([stage], checks);
   if (stage === "ui-developer") return ok ? { action: "run", stage: "design-reviewer", round } : retry([stage], checks);
   if (stage === "design-reviewer") {
     const mine = faults.filter((f) => f.by !== "business-analyst"), left = mine.length ? `${mine.length} fault(s) that must be fixed remain after ${round - 1} fix rounds` : "";

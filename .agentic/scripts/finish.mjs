@@ -80,7 +80,7 @@ if (next.action === "approve") {
   lines.push(`${people(GATES[next.gate])} please review${pr ? ` ${pr.url}` : ""}. To approve, add the \`${next.gate}\` label. To send it back, comment \`/reject ${{ "business-analyst": stage, "js-developer": stage }[stage] ?? "ui-developer"}: what is wrong\`.`);
   if (next.gate === PLAN_LABEL) lines.push(`The technical plan is \`specs/${id}/technical-plan.md\`. It needs approval because of: ${reasons.join(", ")}.\n\n${fence(plan.slice(0, 6000))}${plan.length > 6000 ? "\n\nThis is only the first part. Read the whole file before you approve: the approval covers all of it." : ""}`);
   if (next.gate === "requirements-approved") {
-    const small = !shortProblems(spec, config).length, chain = [lookOnly(spec) ? "UI Developer" : "JS Developer", ...(wantsSeo(spec) ? ["SEO and GEO"] : []), "QA"].join(" → "), what = `${lookOnly(spec) ? "Only the look changes" : "Nothing changes in the design"}, so these agents are enough: **${chain}**. The Design Reviewer, design approval and the Code Reviewer are skipped, and the merge approval stays`;
+    const small = !shortProblems(spec, config).length, chain = [lookOnly(spec) ? "UI Developer" : "JS Developer", ...(lookOnly(spec) ? ["design approval"] : []), ...(wantsSeo(spec) ? ["SEO and GEO"] : []), "QA"].join(" → "), what = `${lookOnly(spec) ? "Only the look changes" : "Nothing changes in the design"}, so this is enough: **${chain}**. The Design Reviewer${lookOnly(spec) ? "" : ", design approval"} and the Code Reviewer are skipped, and the merge approval stays`;
     if (short) lines.push(`**This is a small bug, so it takes the short route.** ${what}. If that is wrong, send it back.`);
     else if (skipsDesign(spec)) lines.push("This is a bug with no design change. If you approve it, the UI Developer and design approval are skipped, and the JS Developer is next. It is large or risky, so the Code Reviewer stays. If the look should change, send it back.");
     else if (small) lines.push(`**This ticket is small enough for the fast lane.** ${what}. To confirm the size, ${people(config.fastLane.confirmedBy)} adds the \`${FAST_LABEL}\` label first, and then \`requirements-approved\` is added. Without it, the ticket takes the normal route.`);
@@ -110,12 +110,13 @@ if (next.action === "escalate") { gh("issue", "edit", id, "--add-label", STOP_LA
 const filled = { filled: `The Sanity test dataset is filled: ${Number(process.env.FILLED_DOCUMENTS) || 0} documents. Any that already existed were left as they are.`, "no-token": "The Sanity test dataset was not filled, because the secret `SANITY_TEST_TOKEN` is not set.", failed: "The Sanity test dataset could not be filled. The reason is in the log of the step \"Fill the Sanity test dataset\"." }[process.env.FILLED];
 if (stage === "js-developer" && filled) lines.push(filled);
 // The design lead sees the design before the paid review. A first design waits for them; a repaired one is shown and goes on.
-const shown = next.action === "run" && (next.stage === "design-reviewer" || (stage === "ui-developer" && onlyDesign && next.stage !== stage)), hold = shown && !onlyDesign && first.round === 1;
+const fixed = stage === "ui-developer" && next.gate === "design-approved", after = STAGES[pending[0] ?? "qa"].title;
+const shown = fixed || (next.action === "run" && next.stage === "design-reviewer"), hold = shown && !fixed && first.round === 1;
 if (shown) {
   let files = []; try { files = git("ls-tree", "--name-only", sha, `specs/${id}/screenshots/`).split("\n").filter((f) => /^specs\/\d+\/screenshots\/[\w-]+\.png$/.test(f)); } catch { /* said below */ }
   const url = (f) => `${process.env.GITHUB_SERVER_URL ?? "https://github.com"}/${process.env.GITHUB_REPOSITORY}/blob/${sha}/${f}`, name = (f) => path.basename(f, ".png");
   lines.push(files.length ? `**The design${files.length > 8 ? `, the first 8 of ${files.length} pictures` : ""}:**\n\n${files.slice(0, 8).map((f) => `<details><summary>${name(f)}</summary>\n\n[![${name(f)}](${url(f)}?raw=true)](${url(f)})\n</details>`).join("\n")}` : "**The design has no screenshots.** Look at the site itself before you go on.");
-  if (onlyDesign) lines.push(`This is a small design fix, so the next agent starts without a design approval. If it looks wrong, comment \`/reject ui-developer: what is wrong\`.`);
+  if (fixed) lines.push(`Look at the screenshots before you add the label. ${config.automation === "connected" ? `Then ${after} starts by itself` : `Then start ${after} from the Actions tab`}. No Design Reviewer looked at this small design fix.`);
   if (hold) lines.push(`${people("designLead")} look at the design before the review is paid for. If the direction is right, start ${STAGES[first.stage].title} from the Actions tab with ticket ${id}. If not, comment \`/reject ui-developer: what is wrong\`. This is not the approval yet: that comes after the review.`);
 }
 if (next.action === "run") {

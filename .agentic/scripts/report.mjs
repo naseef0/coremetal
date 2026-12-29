@@ -12,14 +12,14 @@ import { loopOf } from "./loop.mjs";
 const usd = (n) => `$${n.toFixed(2)}`, sum = (a) => a.reduce((x, y) => x + y, 0), title = (s) => STAGES[s]?.title ?? s;
 const time = (m) => m < 90 ? `${Math.round(m)} min` : m < 2880 ? `${(m / 60).toFixed(1)} hours` : `${(m / 1440).toFixed(1)} days`;
 /** Which agent's result a person was asked to approve. */
-const ASKED_BY = { "requirements-approved": "business-analyst", "technical-plan-approved": "js-developer", "design-approved": "design-reviewer", merge: "qa", "production-ready": "release" };
+const ASKED_BY = { "requirements-approved": "business-analyst", "technical-plan-approved": "js-developer", "design-approved": ["design-reviewer", "ui-developer"], merge: "qa", "production-ready": "release" };
 
 /** From asking until the approval. That is waiting time: nobody can see how long a person really looked. */
 export function waits(events) {
   const ended = events.filter((e) => e.event === "run ended" && e.status !== "error"), found = new Map();
   const given = events.flatMap((e) => [...(e.approvals ?? []), ...(e.event === "approved" ? [e] : [])]).filter((a) => ASKED_BY[a.gate] && Date.parse(a.at));
   for (const a of given) {
-    const asked = ended.filter((e) => e.stage === ASKED_BY[a.gate] && Date.parse(e.at) <= Date.parse(a.at)).at(-1); if (!asked) continue;
+    const asked = ended.filter((e) => [ASKED_BY[a.gate]].flat().includes(e.stage) && Date.parse(e.at) <= Date.parse(a.at)).at(-1); if (!asked) continue;
     const key = `${a.gate} ${asked.at}`, minutes = (Date.parse(a.at) - Date.parse(asked.at)) / 60_000;
     // An approval and the merge that follows are one decision, which ends with the later one.
     if (!(found.get(key)?.minutes >= minutes)) found.set(key, { gate: a.gate, minutes });

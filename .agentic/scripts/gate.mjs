@@ -1,7 +1,7 @@
 // Decides whether a stage may start. Env: STAGE, ISSUE, ROUND, EVENT_NAME, GITHUB_REPOSITORY, DEFAULT_BRANCH
 import fs from "node:fs";
 import path from "node:path";
-import { RUN_DIR, STAGES, api, apiAll, approvedPlan, approvedSpec, canWrite, comment, editedSince, gateProblems, git, isApprover, linkedTickets, startsOnLabel, labelledBy, onDefaultBranch, output, productPaths, pullRequest, qualityPassed, readConfig, reviewApproved, reviewProblems, reviewedVersion, runLimit, specFingerprint, ticketId, GATES, PLAN_LABEL, STOP_LABEL, gh } from "./lib.mjs";
+import { RUN_DIR, STAGES, api, apiAll, approvedPlan, approvedSpec, canWrite, comment, dispatch, editedSince, pendingStages, gateProblems, git, isApprover, linkedTickets, startsOnLabel, labelledBy, onDefaultBranch, output, productPaths, pullRequest, qualityPassed, readConfig, reviewApproved, reviewProblems, reviewedVersion, runLimit, specFingerprint, ticketId, GATES, PLAN_LABEL, STOP_LABEL, gh } from "./lib.mjs";
 import { approvalBlockers, loopOf, loopState, planReasons, planVersion, routeOf } from "./loop.mjs";
 import { RESUME_HELP, log, reserve, runId, settle, ticketKey, withLedger } from "./ledger.mjs";
 
@@ -43,6 +43,9 @@ if (config.automation === "manual" && process.env.EVENT_NAME === "issues") {
 
 if (process.env.EVENT_NAME === "issues" && !startsOnLabel(stage, process.env.LABEL, noDesign, route.onlyDesign)) {
   output({ proceed: false, ...common });
+  // The label of a small design fix also wakes the JS Developer's workflow. It passes the ticket on. The next agent's own gate checks who added the label.
+  const next = stage === "js-developer" && route.onlyDesign && process.env.LABEL === "design-approved" ? pendingStages(spec, id, (file) => Number(git("log", "-1", "--format=%ct", `origin/${branch}`, "--", file).trim() || 0), !route.seo)[0] ?? "qa" : null;
+  if (next) { dispatch(next, id); console.log(`The design is approved, so ${STAGES[next].title} starts.`); process.exit(0); }
   console.log("Another agent is next for this ticket.");
   process.exit(0);
 }

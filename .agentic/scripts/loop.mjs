@@ -126,8 +126,8 @@ export function clearLoops(l, key, names) { const t = l.tickets?.[key]; for (con
 
 /** The agents that work until a person is asked again. */
 export function stagesAhead(gate, { noDesign, onlyDesign, short, seo, planOpen }) {
-  const code = [onlyDesign ? "ui-developer" : "js-developer", ...((noDesign || onlyDesign) && !seo ? [] : ["seo"]), ...(short ? [] : ["code-reviewer"]), "qa"];
-  if (gate === "requirements-approved" && !noDesign && !onlyDesign) return ["ui-developer", "design-reviewer"];
+  const code = [...(onlyDesign ? [] : ["js-developer"]), ...((noDesign || onlyDesign) && !seo ? [] : ["seo"]), ...(short ? [] : ["code-reviewer"]), "qa"];
+  if (gate === "requirements-approved" && !noDesign) return ["ui-developer", ...(onlyDesign ? [] : ["design-reviewer"])];
   if (gate === "merge") return ["release"];
   if (gate === PLAN_LABEL) return code;
   return planOpen ? ["js-developer plan"] : code;
