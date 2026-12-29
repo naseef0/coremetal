@@ -1,9 +1,10 @@
 import { linkTo } from "@/components/Links";
+import SteelSections from "@/components/SteelSections";
 import type { LinkItem } from "@/types";
 
 type Props = {
   data?: {
-    name?: string; tagline?: string; address?: string; phone?: LinkItem; email?: LinkItem; social?: LinkItem[];
+    tagline?: string; address?: string; phone?: LinkItem; email?: LinkItem; social?: LinkItem[];
     columns?: { heading: string; links: LinkItem[] }[]; copyright?: string; legal?: LinkItem[]; cookieSettings?: string;
   };
 };
@@ -34,7 +35,7 @@ const SiteFooter = (props: Props) => {
             ))}
           </nav>
         </div>
-        <p aria-hidden="true" className="mt-12 -ms-[0.04em] text-[clamp(3rem,15vw,16rem)] leading-[0.85] font-extrabold tracking-[-0.04em] whitespace-nowrap">{d?.name ?? ""}</p>
+        <SteelSections className="mt-12 h-[clamp(2.55rem,12.75vw,13.6rem)]" />
         <div className="mt-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t border-white/25 pt-4 text-small text-white/80">
           <p>{d?.copyright ?? ""}</p>
           <ul className="flex flex-wrap gap-x-6">
