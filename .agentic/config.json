@@ -51,7 +51,8 @@
     "seo": "sonnet",
     "code-reviewer": "opus",
     "qa": "opus",
-    "release": "sonnet"
+    "release": "sonnet",
+    "site-test": "opus"
   },
   "modelsAfterFailure": {
     "ui-developer": "opus",
@@ -139,7 +140,8 @@
       "seo": 100,
       "code-reviewer": 50,
       "qa": 100,
-      "release": 8
+      "release": 8,
+      "site-test": 150
     }
   },
   "quality": {

@@ -1,0 +1,112 @@
+# Started by a person. Tests a ticket, the whole site or a website on the list, and changes no code.
+# The agent job can only read the repository. The last job posts what the person ticked, and nothing else.
+name: "Site test"
+on:
+  workflow_dispatch:
+    inputs:
+      what: { description: "A ticket number, or: full, or: an https address on the list in the settings", required: true, type: string }
+      issues: { description: "Create an issue for each new bug and question", required: false, default: false, type: boolean }
+      comment: { description: "Comment the result on the ticket", required: false, default: false, type: boolean }
+      label: { description: "Add this label to the ticket after the test. Not one that starts agents or approves", required: false, type: string }
+      forms: { description: "Only for a web address: this is a test site, and its forms may be sent", required: false, default: false, type: boolean }
+
+permissions: {}
+
+concurrency: { group: "agentic-site-test", cancel-in-progress: false }
+
+env:
+  STAGE: site-test
+  WHAT: ${{ inputs.what }}
+  FORMS: ${{ inputs.forms }}
+  DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+
+jobs:
+  gate:
+    name: Check the request and the budget
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { contents: read, issues: read }
+    outputs:
+      proceed: ${{ steps.gate.outputs.proceed }}
+      sha: ${{ steps.gate.outputs.sha }}
+      app_dir: ${{ steps.gate.outputs.app_dir }}
+      timeout: ${{ steps.gate.outputs.timeout }}
+      max_usd: ${{ steps.gate.outputs.max_usd }}
+      limited_by: ${{ steps.gate.outputs.limited_by }}
+      attempt: ${{ steps.gate.outputs.attempt }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ github.event.repository.default_branch }}", fetch-depth: 0 }
+      - id: gate
+        env: { GH_TOKEN: "${{ github.token }}", ACTOR: "${{ github.triggering_actor }}", LABEL: "${{ inputs.label }}", COMMENT: "${{ inputs.comment }}", AGENTIC_LEDGER_TOKEN: "${{ secrets.AGENTIC_LEDGER_TOKEN }}" }
+        run: node .agentic/scripts/site-test.mjs gate
+
+  agent:
+    name: Test the site (read-only)
+    needs: gate
+    if: needs.gate.outputs.proceed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ fromJSON(needs.gate.outputs.timeout) }}
+    permissions: { contents: read }
+    outputs:
+      started: ${{ steps.start.outputs.started || 'no' }}
+    steps:
+      - run: echo "AGENTIC_JOB_START=$(date +%s)" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v4
+        with: { ref: "${{ needs.gate.outputs.sha }}", fetch-depth: 0, persist-credentials: false }
+      - name: Use the approved agent rules from the default branch
+        run: |
+          rm -rf .agentic .claude .github
+          git checkout --quiet "origin/$DEFAULT_BRANCH" -- .agentic .claude .github
+          git reset --quiet
+      - uses: ./.github/actions/agentic-setup
+        with:
+          app_dir: ${{ needs.gate.outputs.app_dir }}
+          public_env: ${{ vars.AGENTIC_PUBLIC_ENV }}
+      # Without them the test still runs, and reports these browsers as not tested.
+      - name: Install the engines of Firefox and Safari
+        continue-on-error: true
+        run: '"$RUNNER_TEMP/playwright/node_modules/.bin/playwright" install --with-deps firefox webkit'
+      - run: npm install --global --silent @anthropic-ai/claude-code@2.1.357
+      - id: start
+        run: echo "started=true" >> "$GITHUB_OUTPUT"
+      - name: Run
+        env: { ANTHROPIC_API_KEY: "${{ secrets.ANTHROPIC_API_KEY }}", SITE_TEST_PASSWORD: "${{ secrets.SITE_TEST_PASSWORD }}", AGENTIC_MAX_USD: "${{ needs.gate.outputs.max_usd }}", GATE_ATTEMPT: "${{ needs.gate.outputs.attempt }}" }
+        run: node .agentic/scripts/run-agent.mjs
+      - name: Keep the report, without keys
+        if: always() && steps.start.outputs.started == 'true'
+        env: { SITE_TEST_PASSWORD: "${{ secrets.SITE_TEST_PASSWORD }}" }
+        run: node .agentic/scripts/site-test.mjs collect
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.start.outputs.started == 'true'
+        with:
+          name: site-test
+          include-hidden-files: true
+          path: .agentic-run/site-test-out
+
+  finish:
+    name: Report, and post what was ticked
+    needs: [gate, agent]
+    if: always() && needs.gate.outputs.proceed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { contents: read, issues: write }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ github.event.repository.default_branch }}" }
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: { name: site-test, path: .agentic-run/site-test-out }
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          AGENTIC_LEDGER_TOKEN: ${{ secrets.AGENTIC_LEDGER_TOKEN }}
+          AGENTIC_TEST_ENV: ${{ secrets.AGENTIC_TEST_ENV }}
+          SITE_TEST_PASSWORD: ${{ secrets.SITE_TEST_PASSWORD }}
+          ISSUES: ${{ inputs.issues }}
+          COMMENT: ${{ inputs.comment }}
+          LABEL: ${{ inputs.label }}
+          AGENT: ${{ needs.agent.result }}
+          STARTED: ${{ needs.agent.outputs.started }}
+          LIMITED_BY: ${{ needs.gate.outputs.limited_by }}
+          GATE_ATTEMPT: ${{ needs.gate.outputs.attempt }}
+        run: node .agentic/scripts/site-test.mjs finish

@@ -11,6 +11,13 @@ Result is PASS, FAIL or BLOCKED. One row per criterion.
 | --- | --- | --- | --- |
 | AC-1 | PASS | tests/e2e/12-home.e2e.ts | |
 
+## Functions tested
+Scope: whole website | part of the site: <pages, sections or function>. One row for each function in scope, also those without a criterion. Result is PASS, FAIL or BLOCKED.
+
+| Page and part | Function | Result | Test or evidence |
+| --- | --- | --- | --- |
+| / Header | The menu opens, closes and leads to each page | PASS | tests/e2e/12-home.e2e.ts |
+
 ## Same cause, other data
 Only for a bug. Remove this section otherwise. Result is PASS, FAIL or N/A with the reason. N/A is only for a page that saves nothing in the browser or a cache.
 

@@ -7,7 +7,13 @@ import { spawn, spawnSync } from "node:child_process";
 import { agentMinutes, modelFor, BANNED_TOOLS, DATA_RULE, ROOT, RUN_DIR, STAGES, appPath, envValues, git, hostsFor, loginRules, publicSettings, readConfig, readRun, redact, runLimit, safeFile, sandboxSettings, saveRun, stepsIn, commandsRunning, stopCause, stopText, ticketHosts, ticketId, withoutKeys, withoutLogins } from "./lib.mjs";
 import { startProxy } from "./public-proxy.mjs";
 import { notesInput } from "./release-doc.mjs";
-const stage = process.env.STAGE, id = ticketId(process.env.ISSUE), config = readConfig();
+import { orders, target } from "./site-test.mjs";
+const stage = process.env.STAGE, config = readConfig();
+// The site test can also be for the whole site or a web address. Only that last one may open the websites on its list.
+const site = stage === "site-test" ? target(process.env.WHAT || process.env.ISSUE) : null, id = site ? site.id ?? "0" : ticketId(process.env.ISSUE);
+if (site && site.kind !== "address") delete config.network?.[stage];
+if (site?.kind === "address" && !hostsFor(stage, config).includes(site.host)) throw new Error(`${site.host} is not on the list under network, "${stage}" in .agentic/config.json`);
+const sitePassword = site?.kind === "address" ? process.env.SITE_TEST_PASSWORD ?? "" : "";
 const schema = {
   type: "object", additionalProperties: false, required: ["status", "summary"],
   properties: { status: { enum: ["done", "passed", "failed", "blocked"] }, summary: { type: "string", description: "What you did and what the reviewer should look at. Under 200 words." } },
@@ -35,9 +41,9 @@ const PLAN = { plan: "\nThis run is only for the technical plan. Write it and ch
 PLAN.short = `\nThis is a small ticket on the short route. Follow "Short route" in your agent file. Change only what the criteria name. No other agent reviews the design or the code, so read your own change once before you finish.`;
 // The release notes need no skill and no project knowledge.
 const prompt = stage === "release" ? `Read .agentic-run/release-input.md, then answer. Do your job for ticket ${id}. Round 1.` : `${FIXED}
-Load the "${config.profile}" skill first. The website is in the folder "${config.appDir}". Content source: ${config.contentSource}. Shop level: ${config.shopLevel}. Languages: ${(config.languages ?? ["en"]).join(", ")}.${config.studioDir ? (["js-developer", "code-reviewer", "qa"].includes(stage) ? ` Sanity Studio: "${config.studioDir}".` : ` The JS Developer builds the Sanity Studio in "${config.studioDir}" later. You cannot change it.`) : ""}
+Load the "${config.profile}" skill first. The website is in the folder "${config.appDir}". Content source: ${config.contentSource}. Shop level: ${config.shopLevel}. Languages: ${(config.languages ?? ["en"]).join(", ")}.${config.studioDir ? (["js-developer", "code-reviewer", "qa", "site-test"].includes(stage) ? ` Sanity Studio: "${config.studioDir}".` : ` The JS Developer builds the Sanity Studio in "${config.studioDir}" later. You cannot change it.`) : ""}
 ${PLAN[mode] ?? ""}
-Do your job for ticket ${id}. Round ${process.env.ROUND || 1}.`;
+${site ? orders(site, { forms: process.env.FORMS === "true", password: Boolean(sitePassword) }) : `Do your job for ticket ${id}. Round ${process.env.ROUND || 1}.`}`;
 const env = { ...withoutKeys(process.env), CLAUDE_CODE_SUBPROCESS_ENV_SCRUB: "1", BASH_MAX_OUTPUT_LENGTH: "12000", BASH_DEFAULT_TIMEOUT_MS: String(COMMAND_MINUTES * 60_000), BASH_MAX_TIMEOUT_MS: String(COMMAND_MINUTES * 60_000),
   // How long Claude keeps text ready to read again. On a Claude plan the usual time is an hour, which costs 2 times the normal price to save instead of 1.25.
   // An agent rarely pauses for 5 minutes, and each reading starts the time again. A longer pause means that the text is saved once more.
@@ -46,7 +52,9 @@ const env = { ...withoutKeys(process.env), CLAUDE_CODE_SUBPROCESS_ENV_SCRUB: "1"
 const file = (f) => readRun(f);
 // Test settings must not reach the ticket.
 let hidden = [];
+if (sitePassword) env.SITE_PASSWORD = sitePassword;
 try { hidden = [".env", ".env.local"].map((f) => appPath(config, f)).filter((f) => fs.existsSync(f)).flatMap((f) => envValues(fs.readFileSync(f, "utf8"))); } catch { hidden = null; }
+if (hidden && sitePassword) hidden.push(sitePassword);
 // On your own computer you write ticket.md yourself, so its addresses count.
 env.AGENTIC_CRAWL_HOSTS = (process.env.GITHUB_ACTIONS ? JSON.parse(file("crawl-hosts.json") || "[]") : ticketHosts(file("ticket.md"))).join(",");
 // Sanity's tools ask for no login with this. withoutLogins is what really keeps yours out of reach.
@@ -132,7 +140,7 @@ const add = (out, { num_turns = 0, usage = {} }) => { out.turns = (out.turns ?? 
 // On a Mac, Claude and its commands share one way out, so Claude's own address is on the list there too.
 const proxy = mac ? await startProxy({ only: ["api.anthropic.com", ...hostsFor(stage, config)] }) : null;
 if (proxy) Object.assign(env, { HTTPS_PROXY: proxy.url, https_proxy: proxy.url, HTTP_PROXY: proxy.url, http_proxy: proxy.url, NO_PROXY: "localhost,127.0.0.1", no_proxy: "localhost,127.0.0.1" });
-const started = Date.now(), minutes = agentMinutes(config.limits.timeoutMinutes, Number(process.env.AGENTIC_JOB_START)), clock = () => new Date(Date.now() - started).toISOString().slice(14, 19);
+const started = Date.now(), minutes = agentMinutes(STAGES[stage].minutes ?? config.limits.timeoutMinutes, Number(process.env.AGENTIC_JOB_START)), clock = () => new Date(Date.now() - started).toISOString().slice(14, 19);
 const r = await new Promise((resolve) => {
   const [command, list] = withoutLogins("claude", args, { config, home: os.homedir(), gitDirs: [path.join(ROOT, ".git"), ...["--git-dir", "--git-common-dir"].map((o) => path.resolve(ROOT, git("rev-parse", o).trim()))] });
   const child = spawn(command, list, { cwd: ROOT, env, stdio: ["ignore", "pipe", "pipe"], detached: true }), out = { final: null, stderr: "", late: false, silent: false, calls: new Set(), steps: [] };

@@ -148,6 +148,11 @@ export const STAGES = {
     // It reads one file that run-agent.mjs saves, and its answer is the release notes. release-doc.mjs does the rest.
     tools: ["Read(./.agentic-run/**)"],
   },
+  // Beside the ticket route: agentic-site-test.yml starts it, and nothing waits for it. A whole site takes longer than a ticket.
+  "site-test": {
+    title: "Site test", workflow: "agentic-site-test.yml", needs: [], clears: [], minutes: 90,
+    tools: ["Edit(./.agentic-run/**)", "Skill", ...BUN],
+  },
 };
 // Edit rules cover every built-in tool that writes files.
 export const BANNED_TOOLS = ["Read(**/.env)", "Read(**/.env.local)", "Read(**/.dev.vars)", "Read(//proc/**)", "Edit(.agentic/**)", "Edit(.claude/**)", "Edit(**/.claude/**)", "Edit(.github/**)", "Edit(.git/**)", "Edit(intake/**)", "Bash(git push *)", "Bash(gh *)", "Bash(*dev-build*)", "Bash(*fill-sanity*)", "Bash(sleep *)", "Bash(*--output=*)", ...["deploy", "dataset", "documents", "exec", "cors", "hook", "login", "schemas", "migration", "tokens"].map((c) => `Bash(*sanity* ${c}*)`), "WebFetch", "WebSearch"];
@@ -510,6 +515,7 @@ export function forbiddenPaths(stage, id, files, appDir = ".", studioDir = "", m
     "code-reviewer": (f) => f === `${spec}/code-review.md`,
     qa: (f) => f.startsWith(e2e) || f === `${spec}/qa-report.md` || f.startsWith(`${spec}/evidence/`),
     release: () => false,
+    "site-test": () => false,
   }[stage];
   return files.filter((file) => {
     const f = file.toLowerCase();
