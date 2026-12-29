@@ -83,13 +83,14 @@ export const settingsData = (raw: RawSettings | null, year = new Date().getFullY
     return file ? { label: text(label, `${at}: the text of the product list`), href: address(file, `${at}: the product list`), newTab: true } : undefined;
   };
   const productList = pdf(raw.productList?.label), footerList = pdf(raw.productList?.footerLabel);
+  const logo = optionalPicture(raw.logo, { width: 384, height: 68, whole: true }, `${at}: the logo`);
   const site: Site = { name, phone: number, whatsapp, shareImage: optionalPicture(raw.shareImage, SHARE_IMAGE, `${at}: the share image`) };
   return {
     site,
     TopBar: { certificate: optionalText(raw.certificateLine), hours: optionalText(raw.hours), productList, phone, whatsapp },
     SiteHeader: {
       name,
-      logo: optionalPicture(raw.logo, { width: 384, height: 68, whole: true }, `${at}: the logo`),
+      logo,
       menu: filled(raw.mainMenu, `${at}: the main menu`).map((item, i) => menuItem(item, `${at}: menu item ${i + 1}`, productList)),
       search: link(raw.search, `${at}: the search icon`),
       cart: link(raw.cart, `${at}: the enquiry cart`),
@@ -99,6 +100,7 @@ export const settingsData = (raw: RawSettings | null, year = new Date().getFullY
     },
     SiteFooter: {
       name,
+      logo,
       tagline: text(raw.tagline, `${at}: the footer text`),
       address: text(raw.postalAddress, `${at}: the postal address`),
       phone: phoneLink(text(raw.footerPhoneLabel, `${at}: the footer text before the phone number`), number),
