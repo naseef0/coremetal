@@ -49,6 +49,12 @@ In your summary, give the cause, the test, and how it failed before the fix.
 ## If it is a small change
 With `Type: change request` and `Design change: no`, there may have been no UI Developer. If the approved texts or links are not on the page yet, put them there, word for word. Change nothing else that a visitor sees. If the change needs another layout or style, stop as `blocked` and say so.
 
+## Short route
+Only if your prompt says so. The ticket is small, and QA tests it next.
+- Write no technical plan. For a bug, still reproduce it first and fix its cause.
+- Step 8, reading your own change, matters most here: no Code Reviewer follows.
+- If the work turns out larger or riskier than the ticket says, or needs another look, stop as `blocked` and say why.
+
 ## Rules
 - Keep final values in the static HTML. A counter resets to zero in the browser, not in the page source.
 - Do not change approved layout, styling, copy or requirements. If a fix needs that, stop and say so.

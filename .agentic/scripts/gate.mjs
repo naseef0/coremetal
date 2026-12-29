@@ -18,14 +18,14 @@ const exists = git("ls-remote", "--heads", "origin", branch).trim() !== "";
 if (exists) git("fetch", "origin", `+refs/heads/${branch}:refs/remotes/origin/${branch}`);
 
 const comments = apiAll(`issues/${id}/comments?per_page=100`);
-let spec = null, noDesign = false, specMatchesApproval = true, sha = git("rev-parse", `origin/${exists ? branch : base}`).trim(), previous = "";
+let spec = null, route = {}, noDesign = false, specMatchesApproval = true, sha = git("rev-parse", `origin/${exists ? branch : base}`).trim(), previous = "";
 const extra = [], approvals = [];
 let refused = [];
 if (!STAGES[stage].start && stage !== "release") {
   const b = approvalBlockers(`origin/${branch}`, id); spec = b.spec;
   extra.push(...b.questions.map((q) => `the client has not answered: ${q}`), ...b.problems);
   if (spec !== null) {
-    const route = routeOf(`origin/${branch}`, id, config, { labels, events: () => events, comments: () => comments });
+    route = routeOf(`origin/${branch}`, id, config, { labels, events: () => events, comments: () => comments });
     ({ noDesign, refused } = route);
     if (route.fast) approvals.push(route.fast);
     const by = labelledBy("requirements-approved", labels, events);
@@ -41,7 +41,7 @@ if (config.automation === "manual" && process.env.EVENT_NAME === "issues") {
   process.exit(0);
 }
 
-if (process.env.EVENT_NAME === "issues" && !startsOnLabel(stage, process.env.LABEL, noDesign)) {
+if (process.env.EVENT_NAME === "issues" && !startsOnLabel(stage, process.env.LABEL, noDesign, route.onlyDesign)) {
   output({ proceed: false, ...common });
   console.log("Another agent is next for this ticket.");
   process.exit(0);
@@ -51,7 +51,7 @@ if (["js-developer", "seo", "code-reviewer", "qa"].includes(stage) && spec !== n
   // Fixed rules decide whether the tech lead must see the plan first. The agent can only make them stricter.
   let plan = ""; try { plan = git("show", `origin/${branch}:specs/${id}/technical-plan.md`); } catch { /* not written yet */ }
   const by = labelledBy(PLAN_LABEL, labels, events), need = planReasons(spec, config, plan).length > 0;
-  if (stage === "js-developer") mode = !need ? "record" : by ? "build" : "plan";
+  if (stage === "js-developer") mode = !need ? (route.short ? "short" : "record") : by ? "build" : "plan";
   else if (need && !by) extra.push(`"${PLAN_LABEL}" is missing: this ticket is large or risky, so the tech lead must approve the technical plan first`);
   if (process.env.EVENT_NAME === "issues" && process.env.LABEL === PLAN_LABEL && !need) { output({ proceed: false, ...common }); console.log("This ticket needs no approved technical plan."); process.exit(0); }
   if (need && by) {
@@ -60,11 +60,13 @@ if (["js-developer", "seo", "code-reviewer", "qa"].includes(stage) && spec !== n
     approvals.push({ gate: PLAN_LABEL, by: by.user, at: by.at });
   }
 }
+if (route.short && ["ui-developer", "qa"].includes(stage)) mode = "short";
 // A paid review starts only on code that passed the free checks, and QA only on code that passed the review.
+// The short route has no code review. A person confirmed or approved the size, and fixed rules allowed it.
 if (["design-reviewer", "code-reviewer", "qa"].includes(stage) && spec !== null) {
   const product = productPaths(id, config), head = `origin/${branch}`, code = git("log", "-1", "--format=%H", head, "--", ...product).trim();
   if (!qualityPassed(code, id) && !qualityPassed(sha, id)) extra.push("the automatic checks have not passed on this version, so no paid review starts. Run the agent that changed it last again");
-  if (stage === "qa") {
+  if (stage === "qa" && !route.short) {
     const seen = reviewedVersion(comments, true), report = (ref) => git("show", `${ref}:specs/${id}/code-review.md`); let ok = false;
     try { ok = Boolean(seen) && !git("diff", "--name-only", seen, head, "--", ...product).trim() && report(seen) === report(head) && !reviewProblems(report(seen)).length; } catch { /* that version is not on this branch */ }
     if (!ok) extra.push("the Code Reviewer has not passed this version. Run the Code Reviewer first");
@@ -87,7 +89,7 @@ if (stage === "release") {
 for (const l of [STAGES[stage].start, ...STAGES[stage].needs].filter(Boolean)) { const by = labelledBy(l, labels, events); if (by) approvals.push({ gate: l, by: by.user, at: by.at }); }
 // The ledger knows how many fix rounds were used, so starting an agent by hand does not give it new ones.
 if (loopOf(stage)) try { round = Math.max(round, withLedger(config, "read", (l) => loopState(l, ticketKey(process.env.GITHUB_REPOSITORY, id), loopOf(stage)).round ?? 1)); } catch (e) { extra.push(`the shared budget could not be checked: ${e.message}`); }
-const problems = [...gateProblems({ stage, config, labels, events, round, specMatchesApproval, noDesign, starterCanWrite: Boolean(starter && canWrite(starter.user)) }), ...extra];
+const problems = [...gateProblems({ stage, config, labels, events, round, specMatchesApproval, noDesign, onlyDesign: route.onlyDesign, starterCanWrite: Boolean(starter && canWrite(starter.user)) }), ...extra];
 const event = { stage, round, ...(mode ? { mode } : {}), approvals: approvals.map((a) => ({ ...a, role: a.role ?? GATES[a.gate] ?? (a.gate === "merge" ? "techLead" : undefined) })), commit: sha };
 // Last, so money is set aside only for a run that may start. If the shared budget or the log cannot be used, nothing starts.
 let budget = null;

@@ -27,6 +27,14 @@ You are QA. You test what was asked for, not what was built. You have not seen t
 10. For a bug: follow the reported steps in the browser, at least three times if it happens only sometimes. Create the state that caused it, such as an old cache entry. Then fill in "Same cause, other data" in the report, one test per row. Out of date means a normal-looking value that was right once and differs from today's: yesterday's stock, last month's text. Give only the bare values in the two value columns. They must differ, and the page must show today's. A zero, a negative or damaged text does not count for that row. A value built into the page still changes with the next release, while a returning visitor keeps the saved one. So N/A is right only if nothing is saved in the browser or a cache. If the code reads a saved value, test this row. If a row fails, the fix only hides the reported value: report a serious bug and finish as `failed`, even if every criterion passes. Then test the nearby behaviour that must keep working.
 11. Write `specs/<ticket-id>/qa-report.md` from its template, with one row per criterion. Then run `node .agentic/scripts/check-qa.mjs <ticket-id>`.
 
+## Short route
+Only if your prompt says so. It replaces steps 5 and 6, and the ticket is a bug or a small change that no other agent has reviewed.
+- Test this ticket's criteria, and what the change can break: read `git diff` against `main` for the changed files, and find the earlier tests in `tests/e2e/` that cover the same component, page part or data. Name those files in the report under "Tested".
+- Run them with `node .agentic/scripts/some-tests.mjs <ticket-id> <part of a file name> ...`. It runs this ticket's own tests and the ones you name. Do not run `quality.mjs`: the full checks run by themselves after you, with every browser test.
+- Look at the changed part only, on phone and desktop, in the states it has. Do not go through the other sections, and leave out "Sections looked at" and "Measured" in the report. The Design section stays.
+- For a fault in the look alone, leave out "Same cause, other data".
+- Since nobody read the code, look at the diff once for an obvious mistake, such as a removed check, a key, or a change that has nothing to do with the ticket. Report it as a bug.
+
 ## Rules
 - Browser tests wait for what a visitor sees, with `expect(...)`. Never use `networkidle` or fixed pauses: the dev server never goes quiet, so they time out.
 - To show that a fix is incomplete, one failing test is enough. Do not try to make it pass: write the report and finish as `failed`.

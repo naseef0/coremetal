@@ -1,6 +1,6 @@
 // What goes back to which agent, how often, and what a person must decide first. Pure rules, except for approvalBlockers.
 import { createHash } from "node:crypto";
-import { FAST_LABEL, PLAN_LABEL, STAGES, approvedSpec, draftProblems, field, git, isApprover, labelledBy, skipsDesign, specFingerprint, wantsAnalytics, parseSpec, parseRejection, qaProblems, section, specProblems, table, tableRows } from "./lib.mjs";
+import { FAST_LABEL, PLAN_LABEL, STAGES, approvedSpec, draftProblems, field, git, isApprover, labelledBy, skipsDesign, specFingerprint, changesModel, lookOnly, wantsAnalytics, wantsSeo, parseSpec, parseRejection, qaProblems, section, specProblems, table, tableRows } from "./lib.mjs";
 
 /** The agents that change the product, in the order they work. */
 export const BUILDERS = ["ui-developer", "js-developer", "seo"];
@@ -49,30 +49,41 @@ export function fastLaneProblems(md, config) {
   const f = config.fastLane, { ids, pages } = parseSpec(md), one = (k) => { const v = field(md, k); return v.length === 1 ? v[0] : ""; }, p = [];
   if (!f?.enabled) return ["the fast lane is off in .agentic/config.json"];
   if (!f.types.includes(one("Type"))) p.push(`only for: ${f.types.join(", ")}`);
-  if (one("Design change") !== "no") p.push('it needs "- Design change: no"');
+  if (one("Design change") !== "no" && !lookOnly(md)) p.push('it needs "- Design change: no", or a design change with "- Behaviour change: no" and no tracking');
   if (one("Shop level") !== "none") p.push("it touches a shop");
   if (pages.length > f.pages) p.push(`${pages.length} pages, and at most ${f.pages} are allowed`);
   if (ids.length > f.criteria) p.push(`${ids.length} acceptance criteria, and at most ${f.criteria} are allowed`);
-  if (!/^no change\.?$/i.test(section(md, "SEO") ?? "")) p.push("titles, headings or search terms change");
-  if (wantsAnalytics(md)) p.push("it has tracking");
-  if (section(md, "Content model")) p.push("it changes what editors can edit in Sanity");
+  if (changesModel(md)) p.push("it changes what editors can edit in Sanity");
   return [...p, ...planReasons(md, config)];
 }
+const isBug = (md) => { const t = field(md, "Type"); return t.length > 0 && t.every((v) => v === "bug"); };
+/** Why a ticket cannot take the short route: one agent fixes it, then QA tests it. The same answer from the requirements alone, for every script that asks. */
+export function shortProblems(md, config) {
+  if (!isBug(md)) return fastLaneProblems(md, config);
+  return [...(skipsDesign(md) || lookOnly(md) ? [] : ["it may change both the look and how something works"]), ...(changesModel(md) ? ["it changes what editors can edit in Sanity"] : []), ...planReasons(md, config)];
+}
 /**
- * Whether a ticket skips the design steps: a bug without a design change, or a small ticket in the fast lane.
+ * Which agents a ticket needs.
+ * noDesign: the JS Developer builds it, without the design steps. onlyDesign: the UI Developer alone builds it.
+ * short: no Design Reviewer and no Code Reviewer. seo: the SEO agent runs. A large or risky bug keeps the Code Reviewer.
  * The size must be confirmed by someone on the list, for exactly these requirements, and before they were approved. So a ticket whose design work has begun cannot leave the normal route.
  * events and comments are functions, because most tickets never need them.
  */
 export function routeOf(ref, id, config, { labels, events, comments }) {
   const spec = show(ref, `specs/${id}.md`);
-  if (spec === null) return { noDesign: false, refused: [] };
-  if (skipsDesign(spec)) return { noDesign: true, refused: [] };
-  if (!labels.includes(FAST_LABEL)) return { noDesign: false, refused: [] };
+  const full = { noDesign: false, onlyDesign: false, short: false, seo: true, refused: [] };
+  if (spec === null) return full;
+  if (isBug(spec)) {
+    const short = !shortProblems(spec, config).length, noDesign = skipsDesign(spec), onlyDesign = short && !noDesign;
+    return { noDesign, onlyDesign, short, seo: noDesign || onlyDesign ? wantsSeo(spec) : true, refused: [] };
+  }
+  if (!labels.includes(FAST_LABEL)) return full;
   const all = events(), by = labelledBy(FAST_LABEL, labels, all), approved = labelledBy("requirements-approved", labels, all), role = config.fastLane?.confirmedBy, refused = fastLaneProblems(spec, config);
   if (!by || !isApprover(config, role, by.user)) refused.push(`"${FAST_LABEL}" was not added by someone on the ${role} list`);
   else if (approvedSpec(comments(), by.at) !== specFingerprint(ref, id)) refused.push(`"${FAST_LABEL}" was added for another version of the requirements`);
   else if (!approved || Date.parse(by.at) > Date.parse(approved.at)) refused.push(`"${FAST_LABEL}" must be added before "requirements-approved"`);
-  return { noDesign: !refused.length, fast: refused.length ? null : { gate: FAST_LABEL, by: by.user, at: by.at, role }, refused };
+  if (refused.length) return { ...full, refused };
+  return { noDesign: !lookOnly(spec), onlyDesign: lookOnly(spec), short: true, seo: wantsSeo(spec), fast: { gate: FAST_LABEL, by: by.user, at: by.at, role }, refused };
 }
 export const planVersion = (plan) => createHash("sha256").update(plan).digest("hex");
 export function planProblems(plan) {
@@ -97,8 +108,8 @@ export function qaFaults(spec, report, code = "") {
 }
 export const checkFaults = (stage, names) => (names.length ? names : ["The quality checks failed"]).map((n) => ({ source: "checks", by: stage, key: hash(`checks|${n}`), text: String(n).slice(0, 4000) }));
 
-/** Faults go to agents that work on this ticket. A bug without a design change has no UI Developer or SEO agent. */
-export const ownersOf = (faults, { noDesign }) => { const own = (s) => noDesign && s !== "business-analyst" ? "js-developer" : s, all = faults.map((f) => own(f.by)); return [...BUILDERS, "business-analyst"].filter((b) => all.includes(b)); };
+/** Faults go to agents that work on this ticket. A small one has one builder, and the SEO agent only if the ticket asks for it. */
+export const ownersOf = (faults, { noDesign, onlyDesign, seo }) => { const own = (s) => s === "business-analyst" || (s === "seo" && seo) ? s : onlyDesign ? "ui-developer" : noDesign ? "js-developer" : s, all = faults.map((f) => own(f.by)); return [...BUILDERS, "business-analyst"].filter((b) => all.includes(b)); };
 
 /** Remembers in the shared ledger how often each fault was seen in a row. Returns the faults that stayed after too many fixes. */
 export function trackFaults(l, { key, loop, source, faults, same }) {
@@ -113,9 +124,9 @@ export function saveLoop(l, key, loop, change) { l.tickets ??= {}; const t = (l.
 export function clearLoops(l, key, names) { const t = l.tickets?.[key]; for (const n of names) if (t?.loops) delete t.loops[n]; if (t?.loops && !Object.keys(t.loops).length) delete t.loops; if (t && !Object.keys(t).length) delete l.tickets[key]; }
 
 /** The agents that work until a person is asked again. */
-export function stagesAhead(gate, { noDesign, planOpen }) {
-  const code = ["js-developer", ...(noDesign ? [] : ["seo"]), "code-reviewer", "qa"];
-  if (gate === "requirements-approved" && !noDesign) return ["ui-developer", "design-reviewer"];
+export function stagesAhead(gate, { noDesign, onlyDesign, short, seo, planOpen }) {
+  const code = [onlyDesign ? "ui-developer" : "js-developer", ...((noDesign || onlyDesign) && !seo ? [] : ["seo"]), ...(short ? [] : ["code-reviewer"]), "qa"];
+  if (gate === "requirements-approved" && !noDesign && !onlyDesign) return ["ui-developer", "design-reviewer"];
   if (gate === "merge") return ["release"];
   if (gate === PLAN_LABEL) return code;
   return planOpen ? ["js-developer plan"] : code;

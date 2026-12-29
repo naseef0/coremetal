@@ -5,7 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { asData, changedCode, checkName, git, isNone, parseSpec, productPaths, qaProblems, readConfig, readRun, reviewProblems, reviewedVersion, saveRun, section, specProblems, testedVersion, ticketId, trackingSetting, wantsAnalytics } from "./lib.mjs";
-import { openQuestions } from "./loop.mjs";
+import { openQuestions, shortProblems } from "./loop.mjs";
 
 const MET = "Met", NOT = "Not met", PERSON = "Needs a person";
 const cell = (t) => String(t).replace(/\|/g, "/").replace(/\s*\n\s*/g, "; ").trim().slice(0, 600);
@@ -36,13 +36,13 @@ export function checklist(e, { id, merged }) {
   // From one check: passed, failed, left out, or never run. A check that did not run is never evidence.
   const check = (item, name, note) => { const r = find(name); return r?.status === "pass" ? [item, MET, `Final check "${checkName(r)}" passed${note ? `. ${note(r)}` : ""}`] : r?.status === "skipped" ? [item, PERSON, `The check was left out: ${r.detail || "no reason given"}`] : [item, NOT, r ? `Final check "${checkName(r)}" failed` : `The final check "${name}" has no result`]; };
   const failed = results.filter((r) => r?.status === "fail").map(checkName);
-  const spec = e.spec ?? "", qa = e.qa ? qaProblems(spec, e.qa, e.code ?? "") : ["there is no QA report"];
-  const review = e.review ? reviewProblems(e.review) : ["there is no code review"], bugs = [...review.map((p) => `code review: ${p}`), ...bugProblems(e.qa)];
+  const spec = e.spec ?? "", qa = e.qa ? qaProblems(spec, e.qa, e.code ?? "", undefined, e.small) : ["there is no QA report"];
+  const unread = !e.review && e.small, review = unread ? [] : e.review ? reviewProblems(e.review) : ["there is no code review"], bugs = [...review.map((p) => `code review: ${p}`), ...bugProblems(e.qa)];
   const asked = openQuestions(e.questions), questions = [...asked.start, ...asked.launch], open = spec ? specProblems(spec) : ["there are no requirements"];
   return [
     ["Merged version passes all quality checks", ...(right && q.passed === true && !failed.length ? [MET, `${results.length} final checks on ${merged.slice(0, 7)}`] : [NOT, !right ? "The final checks have no result for this version" : `Failed: ${list(failed) || "unknown"}`])],
     bound(["Every acceptance criterion has a passing test", ...(qa.length ? [NOT, list(qa)] : [MET, `${parseSpec(spec).ids.length} criteria pass in the QA report`])], "QA", e.tested),
-    bound(bound(["No serious bugs open", ...(bugs.length ? [NOT, list(bugs)] : [MET, "Code review and QA report"])], "the code review", e.reviewed), "QA", e.tested),
+    bound(bound(["No serious bugs open", ...(bugs.length ? [NOT, list(bugs)] : unread ? [PERSON, "The QA report names none. This small ticket had no code review, so the tech lead read the change at the merge"] : [MET, "Code review and QA report"])], "the code review", e.reviewed), "QA", e.tested),
     check("Works on phone and desktop", "browser tests", () => "They run in both sizes"),
     check("Lighthouse on phone and desktop", "Lighthouse", (r) => `Measured before release: ${String(r.detail ?? "").split("\n").filter(Boolean).slice(0, 10).join("; ") || "no scores saved"}`),
     check("Search engines and AI crawlers can read every page", "SEO and GEO"),
@@ -124,7 +124,7 @@ export function gather({ id, config, merged, previous, quality, comments = [], h
   // What this merge brought in, also when the ticket's branch was old.
   let code = ""; try { code = git("diff", "--name-only", "--diff-filter=d", "-z", previous, merged).split("\0").filter((f) => /\.[jt]sx?$/.test(f) && !/(^|\/)(tests|\.agentic|\.github)\/|\.test\./.test(f)).map((f) => show(merged, f)).join("\n"); } catch { /* no evidence */ }
   let tag = ""; try { tag = git("describe", "--tags", "--exact-match", "--match", "ready-*", previous).trim(); } catch { /* never released */ }
-  return { evidence: { spec, qa: at("qa-report.md"), review: at("code-review.md"), seo: at("seo-report.md"), analytics: at("analytics-report.md"), questions: at("client-questions.md"), quality, code: changedCode(id, merged), tested: proof({ id, version: testedVersion(comments), head, merged, previous, file: "qa-report.md", paths: ["."] }), reviewed: proof({ id, version: reviewedVersion(comments, true), head, merged, previous, file: "code-review.md", paths: productPaths(id, config) }) }, settings: settingNames({ code, spec, before: show(previous, example), now: show(merged, example) }), tag };
+  return { evidence: { spec, small: Boolean(spec) && !shortProblems(spec, config).length, qa: at("qa-report.md"), review: at("code-review.md"), seo: at("seo-report.md"), analytics: at("analytics-report.md"), questions: at("client-questions.md"), quality, code: changedCode(id, merged), tested: proof({ id, version: testedVersion(comments), head, merged, previous, file: "qa-report.md", paths: ["."] }), reviewed: proof({ id, version: reviewedVersion(comments, true), head, merged, previous, file: "code-review.md", paths: productPaths(id, config) }) }, settings: settingNames({ code, spec, before: show(previous, example), now: show(merged, example) }), tag };
 }
 
 /** The only thing the agent reads: short, and marked as data. */

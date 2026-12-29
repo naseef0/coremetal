@@ -1,9 +1,9 @@
 // Reports the result and starts or requests the next step. Env: STAGE, ISSUE, ROUND, SHA, QUALITY, PUBLISH, DEFAULT_BRANCH
 import fs from "node:fs";
 import path from "node:path";
-import { changedCode, designFaults, untestedData, FAST_LABEL, FEEDBACK_MARK, GATES, PLAN_LABEL, RUN_DIR, STAGES, STOP_LABEL, api, apiAll, checkName, comment, dispatch, fence, gh, git, nextStep, offeredPlanNote, offeredSpecNote, pendingStages, pullRequest, qaProblems, readConfig, runLimit, reviewProblems, reviewedNote, sectionProblems, skipsDesign, specFingerprint, stopText, testedNote, ticketId, trackingProblems } from "./lib.mjs";
+import { changedCode, designFaults, untestedData, FAST_LABEL, FEEDBACK_MARK, GATES, PLAN_LABEL, RUN_DIR, STAGES, STOP_LABEL, api, apiAll, checkName, comment, dispatch, fence, gh, git, nextStep, offeredPlanNote, offeredSpecNote, pendingStages, pullRequest, qaProblems, readConfig, runLimit, reviewProblems, reviewedNote, sectionProblems, skipsDesign, lookOnly, wantsSeo, specFingerprint, stopText, testedNote, ticketId, trackingProblems } from "./lib.mjs";
 import { RESUME_HELP, closeRun, ticketKey, withLedger } from "./ledger.mjs";
-import { approvalBlockers, checkFaults, clearLoops, designFaultsOf, fastLaneProblems, forecast, loopOf, loopState, maxRounds, ownersOf, planProblems, planReasons, planVersion, qaFaults, reviewFaults, routeOf, saveLoop, stagesAhead, trackFaults } from "./loop.mjs";
+import { approvalBlockers, checkFaults, clearLoops, designFaultsOf, forecast, loopOf, loopState, maxRounds, ownersOf, planProblems, planReasons, planVersion, qaFaults, reviewFaults, routeOf, saveLoop, shortProblems, stagesAhead, trackFaults } from "./loop.mjs";
 const { MODE: mode = "", STAGE: stage, SHA: sha, QUALITY: quality, PUBLISH: publish } = process.env;
 const id = ticketId(process.env.ISSUE), round = Number(process.env.ROUND || 1), config = readConfig();
 const json = (f) => { try { return JSON.parse(fs.readFileSync(path.join(RUN_DIR, f), "utf8")); } catch { return null; } };
@@ -17,9 +17,9 @@ let qa = [], untested = [], design = null;
 // faults: what must be fixed, each with the agent that caused it. small: worth fixing in the same visit.
 let faults = [], small = [];
 const at = (file) => { try { git("fetch", "--quiet", "origin", sha); return git("show", `${sha}:${file}`); } catch { return ""; } };
-const spec = stage === "site-planner" ? "" : at(`specs/${id}.md`), noDesign = Boolean(spec) && routeOf(sha, id, config, { labels: (api(`issues/${id}`).labels ?? []).map((l) => l.name), events: () => apiAll(`issues/${id}/events?per_page=100`), comments: () => apiAll(`issues/${id}/comments?per_page=100`) }).noDesign;
+const spec = stage === "site-planner" ? "" : at(`specs/${id}.md`), route = spec ? routeOf(sha, id, config, { labels: (api(`issues/${id}`).labels ?? []).map((l) => l.name), events: () => apiAll(`issues/${id}/events?per_page=100`), comments: () => apiAll(`issues/${id}/comments?per_page=100`) }) : {}, { noDesign = false, onlyDesign = false, short = false } = route;
 if (stage === "qa" && result.status !== "error") {
-  try { git("fetch", "--quiet", "origin", sha); const report = git("show", `${sha}:specs/${id}/qa-report.md`); const code = changedCode(id, sha); let sections = null; try { sections = JSON.parse(at(`specs/${id}/evidence/sections.json`)); } catch { /* no comparison was made */ } qa = qaProblems(git("show", `${sha}:specs/${id}.md`), report, code, sections); faults = qaFaults(spec, report, code); small = [...designFaultsOf(report, "qa", "should fix"), ...reviewFaults(at(`specs/${id}/code-review.md`), "should fix")]; untested = untestedData(report); if (!reviewProblems(report, "Design").some((p) => !/ must be fixed$/.test(p))) design = designFaults(report); } catch { qa = ["the QA report is missing"]; }
+  try { git("fetch", "--quiet", "origin", sha); const report = git("show", `${sha}:specs/${id}/qa-report.md`); const code = changedCode(id, sha); let sections = null; try { sections = JSON.parse(at(`specs/${id}/evidence/sections.json`)); } catch { /* no comparison was made */ } qa = qaProblems(git("show", `${sha}:specs/${id}.md`), report, code, sections, !shortProblems(spec, config).length); faults = qaFaults(spec, report, code); small = [...designFaultsOf(report, "qa", "should fix"), ...reviewFaults(at(`specs/${id}/code-review.md`), "should fix")]; untested = untestedData(report); if (!reviewProblems(report, "Design").some((p) => !/ must be fixed$/.test(p))) design = designFaults(report); } catch { qa = ["the QA report is missing"]; }
 }
 if (["ui-developer", "design-reviewer"].includes(stage) && result.status !== "error") {
   try {
@@ -29,7 +29,7 @@ if (["ui-developer", "design-reviewer"].includes(stage) && result.status !== "er
     if (reviewProblems(report, "Design").some((p) => !/ must be fixed$/.test(p))) throw new Error();
     design = designFaults(report);
     if (stage === "design-reviewer") { faults = designFaultsOf(report, stage); small = designFaultsOf(report, stage, "should fix"); }
-    if (sectionProblems(report).length) lines.push("The design report does not list every section, so parts of the page may not have been looked at.");
+    if (!onlyDesign && sectionProblems(report).length) lines.push("The design report does not list every section, so parts of the page may not have been looked at.");
   } catch { lines.push("The design report is missing or cannot be read, so nobody has listed the design problems. Look closely before you approve."); }
 }
 let review = [], reviewed = "";
@@ -37,9 +37,9 @@ if (stage === "code-reviewer" && result.status !== "error") {
   try { git("fetch", "--quiet", "origin", sha); const report = git("show", `${sha}:specs/${id}/code-review.md`); review = reviewProblems(report); faults = reviewFaults(report); small = reviewFaults(report, "should fix"); if (["passed", "failed"].includes(result.status) && /^[0-9a-f]{40}$/.test(sha)) reviewed = sha; } catch { review = ["the report is missing"]; }
 }
 let pending = [], tracking = [];
-if (["js-developer", "seo"].includes(stage) && result.status !== "error") {
+if ((["js-developer", "seo"].includes(stage) || (stage === "ui-developer" && onlyDesign)) && result.status !== "error") {
   git("fetch", "--quiet", "origin", sha);
-  pending = pendingStages(git("show", `${sha}:specs/${id}.md`), id, (file) => Number(git("log", "-1", "--format=%ct", sha, "--", file).trim() || 0), noDesign);
+  pending = pendingStages(git("show", `${sha}:specs/${id}.md`), id, (file) => Number(git("log", "-1", "--format=%ct", sha, "--", file).trim() || 0), (noDesign || onlyDesign) && !route.seo);
 }
 if (stage === "js-developer" && result.status === "done" && mode !== "plan" && spec) {
   const file = `specs/${id}/analytics-report.md`; let then = "";
@@ -62,7 +62,7 @@ if (money && loop && result.status !== "error") try {
 const plan = stage === "js-developer" ? at(`specs/${id}/technical-plan.md`) : "", planBad = plan ? planProblems(plan) : ["the technical plan is missing"], reasons = spec ? planReasons(spec, config, plan) : [];
 const planOpen = stage === "js-developer" && mode !== "build" && reasons.length > 0 && Boolean(plan) && (mode !== "plan" || !planBad.length);
 const ready = stage === "business-analyst" && result.status !== "error" ? approvalBlockers(sha, id) : { questions: [], launch: [], problems: [] };
-let next = nextStep({ stage, pending, tracking, status: result.status, quality, qa, review, faults, owners: ownersOf(faults, { noDesign }), waiting, stuck, round, maxRounds: maxRounds(config), mode, planOpen, blockers: [...ready.questions, ...ready.problems] });
+let next = nextStep({ stage, pending, tracking, status: result.status, quality, qa, review, faults, onlyDesign, short, owners: ownersOf(faults, route), waiting, stuck, round, maxRounds: maxRounds(config), mode, planOpen, blockers: [...ready.questions, ...ready.problems] });
 if (!money && next.action === "run") next = { action: "stop", reason: "the cost could not be saved in the shared budget" };
 const people = (role) => config.approvers[role].map((u) => `@${u}`).join(" ");
 const pr = pullRequest(id, "open");
@@ -79,8 +79,12 @@ if (next.action === "approve") {
   git("fetch", "--quiet", "origin", sha);
   lines.push(`${people(GATES[next.gate])} please review${pr ? ` ${pr.url}` : ""}. To approve, add the \`${next.gate}\` label. To send it back, comment \`/reject ${{ "business-analyst": stage, "js-developer": stage }[stage] ?? "ui-developer"}: what is wrong\`.`);
   if (next.gate === PLAN_LABEL) lines.push(`The technical plan is \`specs/${id}/technical-plan.md\`. It needs approval because of: ${reasons.join(", ")}.\n\n${fence(plan.slice(0, 6000))}${plan.length > 6000 ? "\n\nThis is only the first part. Read the whole file before you approve: the approval covers all of it." : ""}`);
-  if (next.gate === "requirements-approved" && skipsDesign(git("show", `${sha}:specs/${id}.md`))) lines.push("This is a bug with no design change. If you approve it, the UI Developer and design approval are skipped, and the JS Developer is next. If the look should change, send it back.");
-  else if (next.gate === "requirements-approved" && !fastLaneProblems(spec, config).length) lines.push(`**This ticket is small enough for the fast lane.** It then skips the UI Developer, the Design Reviewer, design approval and the SEO agent. The merge and release approvals stay. To confirm the size, ${people(config.fastLane.confirmedBy)} adds the \`${FAST_LABEL}\` label first, and then \`requirements-approved\` is added. Without it, the ticket takes the normal route.`);
+  if (next.gate === "requirements-approved") {
+    const small = !shortProblems(spec, config).length, chain = [lookOnly(spec) ? "UI Developer" : "JS Developer", ...(wantsSeo(spec) ? ["SEO and GEO"] : []), "QA"].join(" → "), what = `${lookOnly(spec) ? "Only the look changes" : "Nothing changes in the design"}, so these agents are enough: **${chain}**. The Design Reviewer, design approval and the Code Reviewer are skipped, and the merge approval stays`;
+    if (short) lines.push(`**This is a small bug, so it takes the short route.** ${what}. If that is wrong, send it back.`);
+    else if (skipsDesign(spec)) lines.push("This is a bug with no design change. If you approve it, the UI Developer and design approval are skipped, and the JS Developer is next. It is large or risky, so the Code Reviewer stays. If the look should change, send it back.");
+    else if (small) lines.push(`**This ticket is small enough for the fast lane.** ${what}. To confirm the size, ${people(config.fastLane.confirmedBy)} adds the \`${FAST_LABEL}\` label first, and then \`requirements-approved\` is added. Without it, the ticket takes the normal route.`);
+  }
   if (next.warning) lines.push(`Note: ${next.warning}.`);
 }
 if (next.action === "answer") {
@@ -90,7 +94,7 @@ if (next.action === "answer") {
   lines.push("Write the answers in a comment on this ticket, then start the Business Analyst again from the Actions tab.");
 }
 if (ready.launch.length) lines.push(`Not needed to start, but needed before launch:\n\n${fence(ready.launch.join("\n"))}`);
-if (stage === "js-developer" && result.status !== "error" && mode !== "build" && planBad.length) lines.push(`About the technical plan: ${planBad.join("; ")}.`);
+if (stage === "js-developer" && result.status !== "error" && !["build", "short"].includes(mode) && planBad.length) lines.push(`About the technical plan: ${planBad.join("; ")}.`);
 if (next.owner) lines.push(`${people("productOwner")} to change the requirements, comment \`/reject business-analyst: what is wrong\`.`);
 if (design) lines.push(design.length ? `**Design problems found:**\n\n${fence(design.join("\n"))}` : "**Design problems found:** none.");
 if (next.action === "review") lines.push(`${people("productOwner")} the draft sheet is \`specs/${id}/planning/architecture-sheet.xlsx\`${pr ? ` in ${pr.url}` : ""}. Review it with the client. Upload the corrected file to the same place on branch \`agent/${id}\`, with its rows set to Approved, then add the \`agent-ready\` label. For a new draft, comment \`/reject site-planner: what is wrong\`.`);
@@ -106,11 +110,12 @@ if (next.action === "escalate") { gh("issue", "edit", id, "--add-label", STOP_LA
 const filled = { filled: `The Sanity test dataset is filled: ${Number(process.env.FILLED_DOCUMENTS) || 0} documents. Any that already existed were left as they are.`, "no-token": "The Sanity test dataset was not filled, because the secret `SANITY_TEST_TOKEN` is not set.", failed: "The Sanity test dataset could not be filled. The reason is in the log of the step \"Fill the Sanity test dataset\"." }[process.env.FILLED];
 if (stage === "js-developer" && filled) lines.push(filled);
 // The design lead sees the design before the paid review. A first design waits for them; a repaired one is shown and goes on.
-const shown = next.action === "run" && next.stage === "design-reviewer", hold = shown && first.round === 1;
+const shown = next.action === "run" && (next.stage === "design-reviewer" || (stage === "ui-developer" && onlyDesign && next.stage !== stage)), hold = shown && !onlyDesign && first.round === 1;
 if (shown) {
   let files = []; try { files = git("ls-tree", "--name-only", sha, `specs/${id}/screenshots/`).split("\n").filter((f) => /^specs\/\d+\/screenshots\/[\w-]+\.png$/.test(f)); } catch { /* said below */ }
   const url = (f) => `${process.env.GITHUB_SERVER_URL ?? "https://github.com"}/${process.env.GITHUB_REPOSITORY}/blob/${sha}/${f}`, name = (f) => path.basename(f, ".png");
   lines.push(files.length ? `**The design${files.length > 8 ? `, the first 8 of ${files.length} pictures` : ""}:**\n\n${files.slice(0, 8).map((f) => `<details><summary>${name(f)}</summary>\n\n[![${name(f)}](${url(f)}?raw=true)](${url(f)})\n</details>`).join("\n")}` : "**The design has no screenshots.** Look at the site itself before you go on.");
+  if (onlyDesign) lines.push(`This is a small design fix, so the next agent starts without a design approval. If it looks wrong, comment \`/reject ui-developer: what is wrong\`.`);
   if (hold) lines.push(`${people("designLead")} look at the design before the review is paid for. If the direction is right, start ${STAGES[first.stage].title} from the Actions tab with ticket ${id}. If not, comment \`/reject ui-developer: what is wrong\`. This is not the approval yet: that comes after the review.`);
 }
 if (next.action === "run") {
@@ -121,11 +126,11 @@ if (next.action === "run") {
 }
 if (faults.length && result.status !== "error" && next.action !== "merge" && !next.gate) {
   // Checks report their details, so the agent need not run them again to see what is wrong.
-  const all = checksFailed && faults[0].source === "checks" ? failed.length ? failed.map((r) => ({ by: stage, text: `${r.name}\n${r.detail}` })) : faults : faults, own = (f) => ownersOf([f], { noDesign })[0];
+  const all = checksFailed && faults[0].source === "checks" ? failed.length ? failed.map((r) => ({ by: stage, text: `${r.name}\n${r.detail}` })) : faults : faults, own = (f) => ownersOf([f], route)[0];
   const part = (s) => { const must = all.filter((f) => own(f) === s), extra = small.filter((f) => own(f) === s); return must.length ? `${STAGES[s].title}:\n\n${fence([...must.map((f) => `MUST FIX: ${f.text}`), ...extra.map((f) => `If quick and safe: ${f.text}`)].join("\n\n"))}` : ""; };
   lines.push(`**Fix list, round ${round}**\n\n${Object.keys(STAGES).map(part).filter(Boolean).join("\n\n")}`);
 }
-if (money && ["approve", "merge"].includes(next.action)) money.lines.push(forecast(money.book, stagesAhead(next.gate ?? "merge", { noDesign, planOpen: Boolean(spec) && planReasons(spec, config).length > 0 && !(api(`issues/${id}`).labels ?? []).some((l) => l.name === PLAN_LABEL) }), (s) => runLimit(config, s)));
+if (money && ["approve", "merge"].includes(next.action)) money.lines.push(forecast(money.book, stagesAhead(next.gate ?? "merge", { ...route, planOpen: Boolean(spec) && planReasons(spec, config).length > 0 && !(api(`issues/${id}`).labels ?? []).some((l) => l.name === PLAN_LABEL) }), (s) => runLimit(config, s)));
 lines.push(...(money?.lines ?? ["The cost of this run could not be saved in the shared budget. The amount set aside for it stays counted."]));
 const cost = !Number.isFinite(result.costUsd) ? "" : `\n\nTime: ${Number.isFinite(result.minutes) ? result.minutes : "?"} minutes. Cost: $${result.costUsd.toFixed(2)}, ${Number.isInteger(result.turns) ? result.turns : "?"} turns${result.tokens ? `, ${["new", "cached", "written"].map((k) => `${Number(result.tokens[k]) || 0} ${k}`).join(", ")} tokens` : ""}.${Number(result.tokens?.cached) + Number(result.tokens?.new) > 0 ? ` Read from the cache: ${Math.round((100 * Number(result.tokens.cached)) / (Number(result.tokens.cached) + Number(result.tokens.new)))}%.` : ""}${/^claude-[a-z\d-]{1,40}$/.test(result.model ?? "") ? ` Model: ${result.model}.` : ""}`;
 const slow = Array.isArray(result.slow) && result.slow.length ? `\n\n**Slow steps:**\n\n${fence(result.slow.slice(0, 10).map((s) => String(s).slice(0, 120)).join("\n"))}` : "";

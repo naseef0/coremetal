@@ -392,7 +392,7 @@ export function sharedValueProblems(files, siteUrl = "") {
 export const modelFor = (config, stage, round = 1, fixes = "") => (round > 1 && fixes.split("\n").includes(`${STAGES[stage].title}:`) && config.modelsAfterFailure?.[stage]) || config.models?.[stage];
 
 /** Decides whether a stage may start. Returns a list of reasons it may not. */
-export function gateProblems({ stage, config, labels, events, starterCanWrite, round = 1, specMatchesApproval = true, noDesign = false }) {
+export function gateProblems({ stage, config, labels, events, starterCanWrite, round = 1, specMatchesApproval = true, noDesign = false, onlyDesign = false }) {
   const problems = validateConfig(config);
   if (!config.deploymentChecked) problems.push("deploymentChecked is false: confirm that merging and tagging deploy nothing, then set it to true");
   if (labels.includes(STOP_LABEL)) problems.push(`the "${STOP_LABEL}" label is on this ticket; remove it to let agents continue`);
@@ -403,7 +403,8 @@ export function gateProblems({ stage, config, labels, events, starterCanWrite, r
     else if (!starterCanWrite) problems.push(`"${start}" was not added by someone with write access`);
   }
   if (noDesign && ["ui-developer", "design-reviewer"].includes(stage)) problems.push("this ticket changes nothing in the design, so the JS Developer is next");
-  for (const label of STAGES[stage].needs.filter((l) => !(noDesign && l === "design-approved"))) {
+  if (onlyDesign && stage === "js-developer") problems.push("this ticket changes only how something looks, so the UI Developer is next");
+  for (const label of STAGES[stage].needs.filter((l) => !((noDesign || onlyDesign) && l === "design-approved"))) {
     const by = labelledBy(label, labels, events);
     const role = GATES[label];
     if (!by) problems.push(`"${label}" is missing`);
@@ -456,14 +457,19 @@ export function parseRejection(text) {
   return stage && reason.trim().length >= 10 ? { stage, reason: reason.trim() } : null;
 }
 /** Who may send work back now, and to which agents. Before the merge, the product owner can always reopen the requirements. */
-export function rejectionRights({ config, user, labels, merged, noDesign = false }) {
+export function rejectionRights({ config, user, labels, merged, noDesign = false, onlyDesign = false }) {
+  // A small design fix has no design approval, so the tech lead or the design lead sends it back.
+  if (onlyDesign && !merged && labels.includes("requirements-approved")) {
+    const agents = ["business-analyst", "ui-developer"], lead = ["techLead", "designLead"].some((r) => isApprover(config, r, user));
+    return { role: "techLead", agents: lead ? agents : isApprover(config, "productOwner", user) ? ["business-analyst"] : [], open: agents };
+  }
   const now = rejectionTarget({ labels, merged, noDesign }), role = STAGES[now].rejectedBy, plan = labels.includes("plan-ready") ? ["site-planner"] : [], early = ["business-analyst", ...plan];
   const agents = { productOwner: now === "site-planner" ? plan : early, designLead: ["business-analyst", "ui-developer"], techLead: ["business-analyst", ...(noDesign ? [] : ["ui-developer"]), "js-developer", ...(noDesign ? [] : ["seo"])], releaseOwner: ["release"] };
   return { role, agents: isApprover(config, role, user) ? agents[role] : !merged && isApprover(config, "productOwner", user) ? agents.productOwner : [], open: agents[role] };
 }
 /** What a rejection does. Returns { problem } or { stage, reason, clears }. */
-export function rejection({ config, user, text, labels, merged, noDesign }) {
-  const { role, agents, open } = rejectionRights({ config, user, labels, merged, noDesign });
+export function rejection({ config, user, text, labels, merged, noDesign, onlyDesign }) {
+  const { role, agents, open } = rejectionRights({ config, user, labels, merged, noDesign, onlyDesign });
   if (!agents.length) return { problem: `At this point only someone on the ${role} list can reject.` };
   const help = `Write it like this:\n\n\`/reject ${open.at(-1)}: what is wrong and what you expect\`\n\nAgents you can name now: ${agents.map((a) => `\`${a}\``).join(", ")}. The reason needs at least 10 characters.`, r = parseRejection(text);
   if (!r) return { problem: `A rejection needs an agent and a reason. ${help}` };
@@ -534,9 +540,15 @@ export const field = (md, name) => [...md.matchAll(new RegExp(`^\\s*-\\s*${name}
 const all = (values, want) => values.length > 0 && values.every((v) => v === want);
 /** A bug that changes nothing visual skips the UI Developer and design approval. If in doubt, it does not. */
 export const skipsDesign = (md) => all(field(md, "Type"), "bug") && all(field(md, "Design change"), "no");
+/** Only the look changes, nothing works differently. If in doubt, it does not count. Tracking is always the JS Developer's work. */
+export const lookOnly = (md) => all(field(md, "Design change"), "yes") && all(field(md, "Behaviour change"), "no") && !wantsAnalytics(md);
+/** Whether editors get other things to edit in Sanity. "No change" is an answer for a change request. */
+export const changesModel = (md) => { const s = section(md, "Content model"); return s !== null && !isNone(s) && !/^no change\.?$/i.test(s); };
+/** Whether the ticket itself asks for other titles, headings or search terms. */
+export const wantsSeo = (md) => { const s = section(md, "SEO"); return s !== null && !isNone(s) && !/^no change\.?$/i.test(s); };
 /** With two agents listening to the same label, only one may start. */
-export const startsOnLabel = (stage, label, noDesign) =>
-  stage === "ui-developer" ? !noDesign : stage === "js-developer" ? label === PLAN_LABEL || label === (noDesign ? "requirements-approved" : "design-approved") : true;
+export const startsOnLabel = (stage, label, noDesign, onlyDesign = false) =>
+  stage === "ui-developer" ? !noDesign : stage === "js-developer" ? !onlyDesign && (label === PLAN_LABEL || label === (noDesign ? "requirements-approved" : "design-approved")) : true;
 
 /** The setting that holds the tracking ID, such as GTM_ID. */
 export const trackingSetting = (md) => (wantsAnalytics(md) && section(md, "Analytics").match(/Setting name:\s*`?([A-Z][A-Z0-9_]*_ID)`?/i)?.[1]) || null;
@@ -590,7 +602,7 @@ export function specProblems(md, { draft = false } = {}) {
     if (!["yes", "no"].includes(field(md, "Design change")[0])) problems.push('a bug needs "- Design change: yes" or "- Design change: no"');
     for (const k of ["Steps", "Expected", "Actual"]) if (!new RegExp(`^\\s*-\\s*${k}:\\s*\\S`, "im").test(section(md, "Bug") ?? "")) problems.push(`section "Bug" needs a "- ${k}:" line`);
   }
-  if (field(md, "Content source").includes("sanity") && !field(md, "Type").includes("bug") && !/^\|\s*(?!name\b|-)\w+\s*\|\s*(document|singleton|block|object)\s*\|/im.test(section(md, "Content model") ?? ""))
+  if (field(md, "Content source").includes("sanity") && !field(md, "Type").includes("bug") && !(field(md, "Type").includes("change request") && /^no change\.?$/i.test(section(md, "Content model") ?? "")) && !/^\|\s*(?!name\b|-)\w+\s*\|\s*(document|singleton|block|object)\s*\|/im.test(section(md, "Content model") ?? ""))
     problems.push('Sanity needs a "Content model" section with one row for each type');
   if (section(md, "SEO") !== null) problems.push(...seoPlanProblems(md));
   if (wantsAnalytics(md)) {
@@ -654,7 +666,8 @@ export const untestedData = (report) => [...report.matchAll(/^\|\s*(Reported|Mis
 /** An agent writes the report, and this ends up in a comment that later agents trust. So never repeat its text. */
 const verdict = (r) => (!r ? "not tested" : /^(FAIL|BLOCKED|N\/A)$/i.test(r) ? r.toUpperCase() : "not PASS, FAIL or BLOCKED");
 // sections: what screenshots.mjs --evidence saved, or null if it saved nothing. Without it, the report's word counts.
-export function qaProblems(spec, report, code = "", sections) {
+// small: the ticket is small enough for the short route, where QA looks only at what the ticket touches.
+export function qaProblems(spec, report, code = "", sections, small = false) {
   const problems = [];
   const rows = new Map(), bare = (v) => v.match(/\d[\d.,]*/)?.[0].replace(/[.,]$/, "") ?? v.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
   for (const m of report.matchAll(/^\|\s*(AC-\d+)\s*\|\s*([^|]*?)\s*\|\s*([^|]*?)\s*\|/gm)) {
@@ -669,9 +682,9 @@ export function qaProblems(spec, report, code = "", sections) {
   }
   problems.push(...reviewProblems(report, "Design").map((p) => `design: ${p}`));
   // A bug fix changes one thing, so the whole page need not be looked at again.
-  if (!field(spec, "Type").includes("bug")) problems.push(...sectionProblems(report, { qa: true, sections }).map((p) => `design: ${p}`));
-  // A fix can hide the reported value and leave its cause.
-  if (field(spec, "Type").includes("bug")) for (const kind of ["Reported", "Missing", "Damaged", "Out of date"]) {
+  if (!small && !field(spec, "Type").includes("bug")) problems.push(...sectionProblems(report, { qa: true, sections }).map((p) => `design: ${p}`));
+  // A fix can hide the reported value and leave its cause. A fault in the look alone has no value.
+  if (field(spec, "Type").includes("bug") && !lookOnly(spec)) for (const kind of ["Reported", "Missing", "Damaged", "Out of date"]) {
     const [, value, today, result, why] = report.match(new RegExp(`^\\|[ \\t]*${kind}[ \\t]*\\|([^|\\r\\n]*)\\|([^|\\r\\n]*)\\|([^|\\r\\n]*)\\|([^|\\r\\n]*)\\|`, "im"))?.map((c) => c.trim()) ?? [];
     if (!/^(PASS|N\/A)$/i.test(result ?? "")) problems.push(`"${kind}" data is ${verdict(result)}`);
     else if (/n\/a/i.test(result) && /\b(localStorage|sessionStorage|indexedDB)\b|document\.cookie/.test(code)) problems.push(`"${kind}" data is not tested, but the changed code reads values saved in the browser`);
@@ -696,8 +709,8 @@ export const draftProblems = (sheets) => sheets.flatMap(({ name, csv }) => {
 });
 
 /** SEO runs once per approved design. committed(path) gives the time of the last commit, or 0. */
-export function pendingStages(md, id, committed, noDesign = skipsDesign(md)) {
-  if (noDesign) return [];
+export function pendingStages(md, id, committed, noSeo = skipsDesign(md)) {
+  if (noSeo) return [];
   const since = Math.max(committed(`specs/${id}.md`), committed(`specs/${id}/content.csv`), committed(`specs/${id}/screenshots`));
   return ["seo"].filter((s) => { const at = committed(`specs/${id}/${s}-report.md`); return !at || at < since; });
 }
@@ -749,8 +762,8 @@ export function sectionProblems(report, { qa = false, sections } = {}) {
   return problems;
 }
 
-/** What happens after a stage and its checks. */
-export function nextStep({ stage, status, quality, qa = [], review = [], faults = [], owners = [], waiting = [], stuck = [], tracking = [], round, maxRounds, pending = [], mode = "", planOpen = false, blockers = [] }) {
+/** What happens after a stage and its checks. onlyDesign, short: the ticket's route, see routeOf in loop.mjs. */
+export function nextStep({ stage, status, quality, qa = [], review = [], faults = [], owners = [], waiting = [], stuck = [], tracking = [], round, maxRounds, pending = [], mode = "", planOpen = false, blockers = [], onlyDesign = false, short = false }) {
   const ok = quality === "success" || quality === "skipped";
   if (status === "error") return { action: "stop", reason: "the agent did not finish" };
   if (status === "blocked" && stage !== "qa") return { action: "stop", reason: "the agent is blocked" };
@@ -764,6 +777,7 @@ export function nextStep({ stage, status, quality, qa = [], review = [], faults 
   if (stage === "site-planner") return { action: "review" };
   if (stage === "business-analyst") return blockers.length ? { action: "answer", reason: "the requirements cannot be approved yet" } : { action: "approve", gate: "requirements-approved" };
   // No paid review of work that fails the free checks.
+  if (stage === "ui-developer" && onlyDesign) return ok ? { action: "run", stage: pending[0] ?? "qa", waiting: [], round } : retry([stage], checks);
   if (stage === "ui-developer") return ok ? { action: "run", stage: "design-reviewer", round } : retry([stage], checks);
   if (stage === "design-reviewer") {
     const mine = faults.filter((f) => f.by !== "business-analyst"), left = mine.length ? `${mine.length} fault(s) that must be fixed remain after ${round - 1} fix rounds` : "";
@@ -773,7 +787,7 @@ export function nextStep({ stage, status, quality, qa = [], review = [], faults 
   if (stage === "js-developer" && mode === "plan") return planOpen ? { action: "approve", gate: PLAN_LABEL } : { action: "stop", reason: "the technical plan is missing or not complete" };
   if (stage === "js-developer" && planOpen) return { action: "approve", gate: PLAN_LABEL, warning: ok ? "" : checks };
   if (stage === "js-developer" && ok && tracking.length) return retry([stage, ...others], tracking.join("; "));
-  if (["js-developer", "seo"].includes(stage)) return ok ? { action: "run", stage: others[0] ?? pending.find((s) => s !== stage) ?? "code-reviewer", waiting: others.slice(1), round } : retry([stage, ...others], checks);
+  if (["js-developer", "seo"].includes(stage)) return ok ? { action: "run", stage: others[0] ?? pending.find((s) => s !== stage) ?? (short ? "qa" : "code-reviewer"), waiting: others.slice(1), round } : retry([stage, ...others], checks);
   // A report that cannot be used is the reviewer's own fault, so it goes back to the reviewer.
   if (stage === "code-reviewer") return ok && status === "passed" && !review.length ? { action: "run", stage: "qa", round } : retry(owners.length ? owners : [stage], review.length ? `Code review: ${review.join("; ")}` : "the code review found something that must be fixed");
   if (stage === "qa") {

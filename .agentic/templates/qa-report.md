@@ -2,6 +2,7 @@
 
 - Commit tested: <sha>
 - Sizes tested: phone 390x844, desktop 1440x900
+- Tested: all browser tests | <this ticket's tests, and the earlier ones that touch the same part>
 
 ## Results
 Result is PASS, FAIL or BLOCKED. One row per criterion.

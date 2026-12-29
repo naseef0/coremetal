@@ -3,6 +3,7 @@
 - Ticket: <id>
 - Type: new site | conversion | change request | bug
 - Design change: yes | no
+- Behaviour change: yes | no
 - Pages: /, /about
 - Approved copy: specs/<id>/content.csv, word for word
 - Content source: sheet | sanity
@@ -35,7 +36,7 @@ Only if the client sent no pictures. Remove this section otherwise. The client's
 | --- | --- | --- |
 
 ## Content model
-Only for Sanity. Remove this section otherwise. Type is document, singleton, block or object.
+Only for Sanity. Remove this section otherwise. Bugs, and changes that leave the fields as they are: replace all of this with `No change`. Type is document, singleton, block or object.
 | Name | Type | Fields editors can change | Refers to | Used on |
 | --- | --- | --- | --- | --- |
 
