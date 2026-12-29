@@ -7,13 +7,13 @@ import { spawn, spawnSync } from "node:child_process";
 import { agentMinutes, modelFor, BANNED_TOOLS, DATA_RULE, ROOT, RUN_DIR, STAGES, appPath, envValues, git, hostsFor, loginRules, publicSettings, readConfig, readRun, redact, runLimit, safeFile, sandboxSettings, saveRun, stepsIn, commandsRunning, stopCause, stopText, ticketHosts, ticketId, withoutKeys, withoutLogins } from "./lib.mjs";
 import { startProxy } from "./public-proxy.mjs";
 import { notesInput } from "./release-doc.mjs";
-import { orders, target } from "./site-test.mjs";
+import { getsPassword, mayTest, orders, target } from "./site-test.mjs";
 const stage = process.env.STAGE, config = readConfig();
 // The site test can also be for the whole site or a web address. Only that last one may open the websites on its list.
 const site = stage === "site-test" ? target(process.env.WHAT || process.env.ISSUE) : null, id = site ? site.id ?? "0" : ticketId(process.env.ISSUE);
 if (site && site.kind !== "address") delete config.network?.[stage];
-if (site?.kind === "address" && !hostsFor(stage, config).includes(site.host)) throw new Error(`${site.host} is not on the list under network, "${stage}" in .agentic/config.json`);
-const sitePassword = site?.kind === "address" ? process.env.SITE_TEST_PASSWORD ?? "" : "";
+if (site?.kind === "address" && !mayTest(config, site.host)) throw new Error(`${site.host} is not on the list with "test": true under network, "${stage}" in .agentic/config.json`);
+const sitePassword = site?.kind === "address" && getsPassword(config, site.host) ? process.env.SITE_TEST_PASSWORD ?? "" : "";
 const schema = {
   type: "object", additionalProperties: false, required: ["status", "summary"],
   properties: { status: { enum: ["done", "passed", "failed", "blocked"] }, summary: { type: "string", description: "What you did and what the reviewer should look at. Under 200 words." } },

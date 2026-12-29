@@ -4,7 +4,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { FAST_LABEL, GATES, RUN_DIR, STAGES, STOP_LABEL, api, apiAll, comment, envValues, appPath, gh, git, hostsFor, isApprover, output, quiet, readConfig, readRun, redact, runLimit, saveRun, secretValues, stopText, ticketId, validateConfig } from "./lib.mjs";
+import { FAST_LABEL, GATES, RUN_DIR, STAGES, STOP_LABEL, api, apiAll, comment, envValues, appPath, gh, git, isApprover, output, quiet, readConfig, readRun, redact, runLimit, saveRun, secretValues, stopText, ticketId, validateConfig } from "./lib.mjs";
 import { closeRun, log, reserve, runId, settle, withLedger } from "./ledger.mjs";
 
 export const STAGE = "site-test", OUT = path.join(RUN_DIR, "site-test-out"), MAX_ISSUES = 20;
@@ -27,11 +27,16 @@ export function orders(t, { forms = false, password = false } = {}) {
   if (t.kind === "full") return "Test the whole site, on this machine.";
   return `Test the website ${t.url} . ${forms ? "A person confirmed that this is a test site, and that its forms may be sent, with made-up data." : "Only look: send no form."}${password ? " Its password is in the environment variable SITE_PASSWORD, for that site's own password page only. Never write it anywhere." : ""}`;
 }
+/** A listed website is only for loading files, unless "test": true. Only the one with "password": true gets the test site's password. */
+export const listed = (config, host) => (config.network?.[STAGE] ?? []).find((n) => n.host === host);
+export const mayTest = (config, host) => listed(config, host)?.test === true;
+export const getsPassword = (config, host) => mayTest(config, host) && listed(config, host).password === true;
 /** Reasons not to start. */
 export function startProblems({ t, config, actor, forms, wantsComment, label, labels }) {
   const problems = validateConfig(config);
   if (!Object.keys(config.approvers ?? {}).some((role) => isApprover(config, role, actor))) problems.push(`${actor} is not on any list of approvers in .agentic/config.json`);
-  if (t.kind === "address" && !hostsFor(STAGE, config).includes(t.host)) problems.push(`${t.host} is not on the list. Add it, and every other host that its pages load files from, under network, "${STAGE}" in .agentic/config.json`);
+  if (t.kind === "address" && !mayTest(config, t.host)) problems.push(`${t.host} is not on the list of sites to test. Add it with "test": true, and every other host that its pages load files from without it, under network, "${STAGE}" in .agentic/config.json`);
+  if ((config.network?.[STAGE] ?? []).filter((n) => n.password === true).length > 1) problems.push('only one website may have "password": true, because there is one password');
   const bare = (h) => h.replace(/^www\./, ""), live = (() => { try { return bare(new URL(config.site.url).hostname); } catch { return ""; } })();
   if (forms && t.kind !== "address") problems.push("sending forms can only be ticked for a web address. On this machine, forms are always answered by the test itself");
   if (forms && t.kind === "address" && bare(t.host) === live) problems.push(`${t.host} is the live site, so its forms may not be sent`);
