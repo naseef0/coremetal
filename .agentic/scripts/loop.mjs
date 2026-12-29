@@ -50,7 +50,8 @@ export function fastLaneProblems(md, config) {
   if (!f?.enabled) return ["the fast lane is off in .agentic/config.json"];
   if (!f.types.includes(one("Type"))) p.push(`only for: ${f.types.join(", ")}`);
   if (one("Design change") !== "no" && !lookOnly(md)) p.push('it needs "- Design change: no", or a design change with "- Behaviour change: no" and no tracking');
-  if (one("Shop level") !== "none") p.push("it touches a shop");
+  // The level describes the site, not the change. A catalogue without a cart takes no money.
+  if (!["none", "catalogue"].includes(one("Shop level"))) p.push("the site has a full shop, or its shop level is unclear");
   if (pages.length > f.pages) p.push(`${pages.length} pages, and at most ${f.pages} are allowed`);
   if (ids.length > f.criteria) p.push(`${ids.length} acceptance criteria, and at most ${f.criteria} are allowed`);
   if (changesModel(md)) p.push("it changes what editors can edit in Sanity");
