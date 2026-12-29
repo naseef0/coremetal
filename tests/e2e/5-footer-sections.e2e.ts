@@ -79,7 +79,13 @@ for (const width of WIDTHS) {
       p.dataset.before = "";
       p.textContent = "Core Metal";
       p.style.cssText = "margin:48px 0 0 -0.04em;font-size:clamp(3rem,15vw,16rem);line-height:.85;font-weight:800;letter-spacing:-.04em;white-space:nowrap";
+      const footer = row.closest("footer");
       row.replaceWith(p);
+      // The logo came with this ticket, and so did the classes that make room for it beside "Cookie settings"
+      footer?.querySelectorAll("img").forEach((e) => e.remove());
+      const cookies = footer?.querySelector("#cookie-settings")?.closest("li"), legal = cookies?.closest("ul");
+      if (cookies) cookies.className = "";
+      if (legal) legal.className = "flex flex-wrap gap-x-6";
     });
     const before = await measure();
     const expected = { row: Math.min(Math.max(width * 0.15, 48), 256) * 0.85, above: 48, below: 32 };
@@ -119,6 +125,28 @@ for (const width of WIDTHS) {
       if (i) expect(s.left - (found.shapes[i - 1]?.right ?? 0), `gap before ${ORDER[i]}`).toBeGreaterThan(2);
     });
     expect(found.scroll).toBeLessThanOrEqual(width);
+  });
+
+  test(`AC-6: the footer shows one logo, whole and clear of the texts, at ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await open(page);
+    const logo = page.locator("footer img:visible");
+    await expect(logo).toHaveCount(1);
+    await logo.scrollIntoViewIfNeeded();
+    await expect.poll(() => logo.evaluate((e) => (e as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+    const found = await logo.evaluate((e) => {
+      const img = e as HTMLImageElement, b = img.getBoundingClientRect(), footer = img.closest("footer");
+      const covered = [...(footer?.querySelectorAll("p, address > *, a, button, h2, h3, svg") ?? [])].filter((o) => {
+        const r = o.getBoundingClientRect();
+        return r.width > 0 && r.left < b.right && r.right > b.left && r.top < b.bottom && r.bottom > b.top;
+      }).map((o) => o.textContent);
+      return { alt: img.getAttribute("alt"), off: Math.abs(b.width / b.height / (img.naturalWidth / img.naturalHeight) - 1), left: b.left, right: b.right, covered };
+    });
+    expect(found.alt).toBe("");
+    expect(found.off).toBeLessThan(0.02);
+    expect(found.left).toBeGreaterThanOrEqual(0);
+    expect(found.right).toBeLessThanOrEqual(width);
+    expect(found.covered).toEqual([]);
   });
 }
 
